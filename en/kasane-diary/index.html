@@ -64,11 +64,22 @@
 <link rel="icon" href="../../kasane-diary/img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;700;800&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;700;800&display=swap"><style>.reveal{opacity:1;transform:none}</style></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;700;800&family=Fraunces:opsz,wght@9..144,600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;700;800&family=Fraunces:opsz,wght@9..144,600&display=swap"><style>.reveal{opacity:1;transform:none}</style></noscript>
 <link rel="stylesheet" href="../../assets/site.css?v=20261110">
+<style>
+/* 2.0 の紙と墨(本体 src/ui/theme.ts の PAPER)。このページだけ共通の site.css を上書き */
+body.kasane { --bg:#F6F3EE; --bg-glow-1:transparent; --bg-glow-2:transparent; --ink:#1C1B19; --mute:#57534C; --faint:#8B857C; --glass:#FBF9F5; --glass-line:#D9D3CA; --nav:rgba(246,243,238,.86); --radius:8px; font-family:var(--font); }
+body.kasane .display, body.kasane h2, body.kasane h3 { font-family:"Fraunces", Georgia, serif; font-weight:600; letter-spacing:.02em; }
+body.kasane .display { line-height:1.22; }
+body.kasane .btn { border-radius:6px; background:var(--accent); box-shadow:none; }
+body.kasane .tag, body.kasane .chips span { border-radius:4px; }
+body.kasane .glass { backdrop-filter:none; -webkit-backdrop-filter:none; }
+body.kasane .glass.use img { border-radius:6px; }
+</style>
+
 </head>
-<body class="light" style="--accent:#D96C3D">
+<body class="light kasane" style="--accent:#D96C3D">
 <header class="nav">
   <div class="nav-in">
     <a class="brand" href="./"><img src="../../kasane-diary/img/icon.png" alt="">Kasane Diary</a>
@@ -92,7 +103,7 @@
   </section>
 
   <section class="feature" id="features">
-    <div class="text reveal"><span class="tag">Every morning</span><h2>Short sleeves<br>or long?</h2><p>In the morning, the top of the home screen shows today's high and low, with photos from days that were about as warm. From the evening, tomorrow's temperature shows up too, so you can pick clothes the night before.</p></div>
+    <div class="text reveal"><span class="tag">Every morning</span><h2>Short sleeves<br>or long?</h2><p>In the morning, the top of the home screen shows today's high and low, with photos from days that were about as warm. Below it, last year's photo from today, large. From the evening, tomorrow's temperature shows up too, so you can pick clothes the night before.</p></div>
     <div class="visual reveal"><div class="phone"><img src="./img/app-07.webp" alt="Home screen with today's temperature and photos from days that were about as warm" loading="lazy"></div></div>
   </section>
   <section class="feature flip">
@@ -100,16 +111,16 @@
     <div class="visual reveal"><div class="phone"><video src="./img/parapara.mp4" poster="./img/app-02.webp" muted loop playsinline preload="none" data-autoplay aria-label="Flipping through the same days across years, day by day"></video></div></div>
   </section>
   <section class="feature">
-    <div class="text reveal"><span class="tag">Search by temperature</span><h2>What did they wear<br>when it was this warm?</h2><p>See photos from past days that were about as warm as today. Your own record becomes a guide for what to wear and when to switch seasons.</p></div>
+    <div class="text reveal"><span class="tag">Search by temperature</span><h2>What did they wear<br>when it was this warm?</h2><p>See large photos from past days that were about as warm as today, tomorrow, or a temperature you choose. Each photo shows that day's temperature, so your own record becomes a guide for what to wear and when to switch seasons.</p></div>
     <div class="visual reveal"><div class="phone"><img src="./img/app-04.webp" alt="Search past days by temperature" loading="lazy"></div></div>
   </section>
   <section class="feature flip">
-    <div class="text reveal"><span class="tag">Automatic</span><h2>Temperature and<br>weather, added for you.</h2><p>Just take or pick today's photo. Place, temperature and weather are added for you, in °C or °F. Today, last week, last month, last year and 2 years ago on one page. If there's no photo on that exact day, the closest day within 3 days is shown.</p></div>
+    <div class="text reveal"><span class="tag">Automatic</span><h2>Temperature and<br>weather, added for you.</h2><p>Just take or pick today's photo. Place, temperature and weather are added for you, in °C or °F. The calendar shows a month of photos with each day's temperature. Swipe a page left or right to move between days; the same day in past years and "the last time you were here" appear as photos too. If there's no photo on that exact day, the closest day within 3 days is shown.</p></div>
     <div class="visual reveal"><div class="phone"><img src="./img/app-05.webp" alt="A month of photos with each day's temperature" loading="lazy"></div></div>
   </section>
   <section class="feature">
-    <div class="text reveal"><span class="tag">Import</span><h2>Start from your<br>past photos.</h2><p>Import past photos from your camera roll and the temperature of each day is added afterwards (2 years free). Your 3-year diary starts on day one. Screenshots are skipped.</p></div>
-    <div class="visual reveal"><div class="phone"><img src="./img/app-01.webp" alt="Today's page" loading="lazy"></div></div>
+    <div class="text reveal"><span class="tag">Import</span><h2>Start from your<br>past photos.</h2><p>Import one photo a day from your camera roll, and the temperature of each day is added afterwards (2 years free). On day one, last year and the year before are already there. Screenshots are skipped.</p></div>
+    <div class="visual reveal"><div class="phone"><img src="./img/app-01.webp" alt="After importing, photos from the same day last year and 2 years ago" loading="lazy"></div></div>
   </section>
 
   <section class="block" id="uses">
@@ -123,7 +134,7 @@
     <div class="glass reveal"><h3>Pick the right photo for each day (Pro)</h3><p>Choose kids, pets, sky, or "looks like this sample" (a garden bed, a houseplant, the view from your window), and the import picks the matching photo from each day. Photos are analyzed on your device only.</p></div>
     <div class="glass reveal"><h3>Send it to your family as a video</h3><p>Turn a flip-through into a video, just as you see it on screen (stacked with past years, at your speed), and send it to family. Even a whole year fits in 5 minutes. You can also share a day's page as one image with the same day from past years.</p></div>
     <div class="glass reveal"><h3>Last time you were here</h3><p>Pages from a trip show the pages from your earlier visits to the same place, so you can see how much the kids have grown since last time. Not shown for everyday places like home.</p></div>
-    <div class="glass reveal"><h3>Pick a theme color</h3><p>Choose your diary's color like picking a cover. Vermilion, Leaf and Sea are free; Mustard, Wisteria, Sakura, Chestnut, Ink and Night are Pro colors with gradients, also applied to shared images and videos.</p></div>
+    <div class="glass reveal"><h3>Pick a theme color</h3><p>Choose your diary's color like picking a cover. Vermilion, Leaf and Sea are free; Mustard, Wisteria, Sakura, Chestnut, Ink and Night are Pro colors that change the paper too (kraft paper for Chestnut, gray for Ink, dark for Night), also applied to shared images and videos.</p></div>
     <div class="glass reveal"><h3>Your photos stay on your phone</h3><p>No account needed. Photos and records are stored only on your device and are never sent to a server.</p></div>
   </div>
 

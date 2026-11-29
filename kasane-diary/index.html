@@ -65,11 +65,22 @@
 <link rel="icon" href="./img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;700;800&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;700;800&display=swap"><style>.reveal{opacity:1;transform:none}</style></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;700;800&family=Zen+Kaku+Gothic+New:wght@500;700&family=Shippori+Mincho:wght@600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;700;800&family=Zen+Kaku+Gothic+New:wght@500;700&family=Shippori+Mincho:wght@600&display=swap"><style>.reveal{opacity:1;transform:none}</style></noscript>
 <link rel="stylesheet" href="../assets/site.css?v=20261110">
+<style>
+/* 2.0 の紙と墨(本体 src/ui/theme.ts の PAPER)。このページだけ共通の site.css を上書き */
+body.kasane { --bg:#F6F3EE; --bg-glow-1:transparent; --bg-glow-2:transparent; --ink:#1C1B19; --mute:#57534C; --faint:#8B857C; --glass:#FBF9F5; --glass-line:#D9D3CA; --nav:rgba(246,243,238,.86); --radius:8px; font-family:"Zen Kaku Gothic New", "Hiragino Sans", sans-serif; }
+body.kasane .display, body.kasane h2, body.kasane h3 { font-family:"Shippori Mincho", "Hiragino Mincho ProN", serif; font-weight:600; letter-spacing:.02em; }
+body.kasane .display { line-height:1.22; }
+body.kasane .btn { border-radius:6px; background:var(--accent); box-shadow:none; }
+body.kasane .tag, body.kasane .chips span { border-radius:4px; }
+body.kasane .glass { backdrop-filter:none; -webkit-backdrop-filter:none; }
+body.kasane .glass.use img { border-radius:6px; }
+</style>
+
 </head>
-<body class="light" style="--accent:#D96C3D">
+<body class="light kasane" style="--accent:#D96C3D">
 <header class="nav">
   <div class="nav-in">
     <a class="brand" href="./"><img src="./img/icon.png" alt="">かさね日記</a>
@@ -93,7 +104,7 @@
   </section>
 
   <section class="feature" id="features">
-    <div class="text reveal"><span class="tag">毎朝</span><h2>けさは半袖?<br>長袖?</h2><p>朝はホームのいちばん上に、きょうの最高・最低の気温と、同じくらいの気温だった日の写真が並びます。夕方からはあしたの気温も出るので、前の晩のうちに服を決めておけます。</p></div>
+    <div class="text reveal"><span class="tag">毎朝</span><h2>けさは半袖?<br>長袖?</h2><p>朝はホームのいちばん上に、きょうの最高・最低の気温と、同じくらいの気温だった日の写真が並びます。その下には、去年のきょうの写真を大きく。夕方からはあしたの気温も出るので、前の晩のうちに服を決めておけます。</p></div>
     <div class="visual reveal"><div class="phone"><img src="./img/app-07.webp" alt="きょうの気温と、同じくらいの気温だった日の写真が並ぶホーム" loading="lazy"></div></div>
   </section>
 
@@ -103,18 +114,18 @@
   </section>
 
   <section class="feature">
-    <div class="text reveal"><span class="tag">気温でさがす</span><h2>この気温の日、<br>なに着てた?</h2><p>今日と同じくらいの気温だった日の写真を、これまでの記録から並べて見られます。毎朝の服選びや衣替えの目安に。</p></div>
+    <div class="text reveal"><span class="tag">気温でさがす</span><h2>この気温の日、<br>なに着てた?</h2><p>きょうやあした、または自分で決めた気温と同じくらいだった日の写真を、これまでの記録から大きく並べます。どの写真にもその日の気温が重なっているので、毎朝の服選びや衣替えの目安に。</p></div>
     <div class="visual reveal"><div class="phone"><img src="./img/app-04.webp" alt="気温で過去の日をさがす画面" loading="lazy"></div></div>
   </section>
 
   <section class="feature flip">
-    <div class="text reveal"><span class="tag">貼るだけ</span><h2>ひと月を、<br>ひと目に。</h2><p>きょうの 1 枚を撮るか選ぶだけ。場所・気温・天気は自動で付きます。きょう・先週・先月・去年・2 年前の同じ日が一枚の頁に。その日に写真が無ければ、前後 3 日でいちばん近い日を出します。</p></div>
+    <div class="text reveal"><span class="tag">貼るだけ</span><h2>ひと月を、<br>ひと目に。</h2><p>きょうの 1 枚を撮るか選ぶだけ。場所・気温・天気は自動で付きます。こよみには、ひと月の写真がその日の気温といっしょに並びます。頁は左右に払って前後の日へ。去年・2 年前の同じ日や「前にここに来たとき」も写真で並び、その日に写真が無ければ、前後 3 日でいちばん近い日を出します。</p></div>
     <div class="visual reveal"><div class="phone"><img src="./img/app-05.webp" alt="ひと月の写真とその日の気温が並ぶこよみ" loading="lazy"></div></div>
   </section>
 
   <section class="feature">
-    <div class="text reveal"><span class="tag">取り込み</span><h2>過去の写真から、<br>始められる。</h2><p>カメラロールの過去の写真をまとめて取り込み、当時の気温を後から付けます(無料で 2 年分)。始めた日から 3 年日記になります。スクリーンショットは選びません。</p></div>
-    <div class="visual reveal"><div class="phone"><img src="./img/app-01.webp" alt="きょうの頁" loading="lazy"></div></div>
+    <div class="text reveal"><span class="tag">取り込み</span><h2>過去の写真から、<br>始められる。</h2><p>カメラロールの過去の写真から 1 日 1 枚を選んで取り込み、当時の気温を後から付けます(無料で 2 年分)。入れたその日に、去年・2 年前の同じ日が並びます。スクリーンショットは選びません。</p></div>
+    <div class="visual reveal"><div class="phone"><img src="./img/app-01.webp" alt="取り込みのあと、去年・2 年前の同じ日の写真が並んだところ" loading="lazy"></div></div>
   </section>
 
   <section class="block" id="uses">
@@ -128,7 +139,7 @@
     <div class="glass reveal"><h3>「何の日記?」で 1 枚を選ぶ(Pro)</h3><p>子ども・ペット・空、または見本に似たもの(ビオトープや鉢植え、いつもの景色など)を選ぶと、取り込みのときにその日の写真の中からテーマに合う 1 枚を選びます。写真の中身の判定は端末の中だけで行います。</p></div>
     <div class="glass reveal"><h3>動画や画像にして家族に送る</h3><p>ぱらぱらを、画面で見ているまま(前の年とかさねて・速さも)動画にして、LINE などで送れます。1 年ぶんでも 5 分に収めます。きょうや好きな日の頁を、去年・2 年前と並べた 1 枚の画像にもできます。</p></div>
     <div class="glass reveal"><h3>前にここに来たとき</h3><p>旅行先の頁には、同じ場所に前に来たときの頁が並びます。「前に来たときは、こんなに小さかったね」がすぐに見られます。家の近くなど、いつもの場所では出しません。</p></div>
-    <div class="glass reveal"><h3>テーマカラーを選べる</h3><p>日記の表紙を選ぶように、9 色からアプリの色を選べます。朱・若葉・海は無料、山吹・藤・桜・栗・墨・夜はグラデーションの Pro の色で、共有する画像や動画もその色になります。</p></div>
+    <div class="glass reveal"><h3>テーマカラーを選べる</h3><p>日記の表紙を選ぶように、9 色からアプリの色を選べます。朱・若葉・海は無料。山吹・藤・桜・栗・墨・夜は Pro の色で、紙の色ごと替わります(栗はクラフト紙、墨は灰色の紙、夜は暗い紙)。共有する画像や動画もその色になります。</p></div>
     <div class="glass reveal"><h3>写真は端末の中だけ</h3><p>アカウント登録は不要。写真と記録は端末内にだけ保存され、外部のサーバーには送られません。</p></div>
   </div>
 
