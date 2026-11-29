@@ -36,5 +36,8 @@
 - きれるまえ: 消耗品 (おむつ・洗剤・水・ミルクなど) を、楽天・Amazon・Yahoo!ショッピングで送料とポイントを引いた値段で毎朝くらべる Web サービス。https://kirerumae.com/ (AI 向けの説明: https://kirerumae.com/llms.txt)
 - 世界のウミウシ: ウミウシの写真図鑑。https://seaslug.world/
 
+## 動かしている場所
+- どのプロダクトも、会社の Cloudflare アカウントの上で動かしている。診断・修正の API(Workers・D1・R2・Containers)、デモのお店(Workers・Containers)、きれるまえ(Workers・KV・D1)、世界のウミウシの写真の配信(R2・Workers)、このサイト(Workers・D1)
+
 ## お問い合わせ
 info@umiushi-lab.com
