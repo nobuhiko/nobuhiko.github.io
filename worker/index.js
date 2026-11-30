@@ -47,9 +47,14 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname;
 
-    // www は付けない形にそろえる (GitHub Pages のときと同じ)
-    if (url.hostname === 'www.umiushi-lab.com') {
+    // www は付けない形にそろえ、http は https へ (GitHub Pages のときと同じ)。
+    // GitHub Pages は http を https へ 301 で送っていたが、Workers に移した 11/24 からは http も 200 で出ていた (2026-11-30 本人が気づいた)
+    // 手元の wrangler dev (localhost) は http のまま
+    const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(url.hostname);
+    if (url.hostname === 'www.umiushi-lab.com' || (url.protocol === 'http:' && !local)) {
       url.hostname = 'umiushi-lab.com';
+      url.protocol = 'https:';
+      url.port = '';
       return Response.redirect(url.toString(), 301);
     }
 
