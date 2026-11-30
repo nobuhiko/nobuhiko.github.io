@@ -1,6 +1,6 @@
 # うみうしラボ (umiushi-lab.com)
 
-> 個人開発のアプリと Web サービスの紹介ページです。いちばん新しいのは、写真日記アプリ「かさね日記」です。
+> 合同会社うみうしラボのアプリと Web サービス、EC-CUBE・WordPress のプラグインの紹介ページです。いちばん新しいのは、写真日記アプリ「かさね日記」です。
 
 ## かさね日記 (iPhone・Android の写真日記アプリ)
 
@@ -35,6 +35,14 @@
 - EC-CUBE と PHP のバージョン対応表(PHP2Shell に当たるかの確かめ方): https://umiushi-lab.com/shisa/ec-cube-php/
 - きれるまえ: 消耗品 (おむつ・洗剤・水・ミルクなど) を、楽天・Amazon・Yahoo!ショッピングで送料とポイントを引いた値段で毎朝くらべる Web サービス。https://kirerumae.com/ (AI 向けの説明: https://kirerumae.com/llms.txt)
 - 世界のウミウシ: ウミウシの写真図鑑。https://seaslug.world/
+
+## 会社
+- 商号: 合同会社うみうしラボ (Umiushi Lab LLC)
+- 代表: 代表社員 木元 伸彦
+- 所在地: 〒160-0022 東京都新宿区新宿一丁目36番2号 新宿第七葉山ビル3階
+- 設立: 2026年11月6日
+- 法人番号: 8011103018219
+- 特定商取引法に基づく表記: https://umiushi-lab.com/tokushoho.html
 
 ## お問い合わせ
 info@umiushi-lab.com
