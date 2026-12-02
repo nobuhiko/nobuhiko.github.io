@@ -11,7 +11,7 @@
    "name": "脆弱性を AI で診断・修正するプラグイン",
    "description": "カスタマイズがあってバージョンアップできない EC-CUBE のお店を AI が調べ、見つけた脆弱性を店主の承認で直すプラグイン。バージョンアップも承認で行い、お店が開かなければ、その場で元に戻します。",
    "applicationCategory": "SecurityApplication",
-   "operatingSystem": "EC-CUBE 4.0, EC-CUBE 4.1, EC-CUBE 4.2, EC-CUBE 4.3",
+   "operatingSystem": "EC-CUBE 3.0, EC-CUBE 4.0, EC-CUBE 4.1, EC-CUBE 4.2, EC-CUBE 4.3",
    "inLanguage": "ja",
    "url": "https://umiushi-lab.com/shisa/",
    "image": "https://umiushi-lab.com/shisa/og.png",
@@ -114,7 +114,7 @@
      "name": "お店のデータやパスワードは?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "パスワードはお預かりしません。データベースの中身(お客さまの情報)とアクセスのログは読みません。"
+      "text": "パスワードはお預かりしません。データベースの中身(お客さまの情報)とアクセスのログは読みません。点検で読んだプログラムのファイルは、AI(Anthropic の Claude)に送ります。送った内容は、AI の学習には使われません。"
      }
     },
     {
@@ -174,7 +174,7 @@
 <div class="badge green">お店が開かなければ、<br><b>その場で元に戻します</b></div>
 </div>
 <p class="picklabel">オーナーズストアから、無料で入手する</p>
-<div class="pick"><a class="cta" href="https://www.ec-cube.net/products/detail.php?product_id=3703">EC-CUBE 4.2・4.3 のお店</a><a class="cta" href="https://www.ec-cube.net/products/detail.php?product_id=3706">EC-CUBE 4.0・4.1 のお店</a></div>
+<div class="pick three"><a class="cta" href="https://www.ec-cube.net/products/detail.php?product_id=3703">4.2・4.3 のお店</a><a class="cta" href="https://www.ec-cube.net/products/detail.php?product_id=3706">4.0・4.1 のお店</a><a class="cta" href="https://www.ec-cube.net/products/detail.php?product_id=3715">3.0 のお店</a></div>
 </div>
 <a class="video" href="https://www.youtube.com/watch?v=korG8HoW_mg"><img src="explain-thumb.jpg" width="1280" height="720" alt="説明の動画の一場面。なぜ最新にできないのかを管理画面で説明している"><span>▶ 2 分の動画を見る</span></a>
 </div></div></div>
@@ -196,9 +196,10 @@
 
 <section class="gray"><div class="wrap">
 <h2 class="t">更新も、点検も、承認ひとつで</h2>
-<div class="two">
+<div class="two three">
 <div id="ec-cube-4-3"><h3>4.2・4.3 のお店は、<em>4.3 の最新まで</em></h3><p>最新版でも、中の部品は古くなります。承認ひとつで入れ替えます。4.2 → 4.3 は、PHP 8.1 以上のお店です。</p></div>
 <div id="ec-cube-4-1"><h3>4.0・4.1 のお店は、<em>4.1 へ</em></h3><p>4.0 のお店を、4.1 へ上げます。カスタマイズの中も、同じように調べて直します。</p></div>
+<div id="ec-cube-3-0"><h3>3.0 のお店は、<em>部品を入れ替えて</em></h3><p>もう修正の出ない Twig・Symfony などを、修正を移植した部品に入れ替えます。入れ替えたあとは PHP 7.4 でも動きます。</p></div>
 </div>
 </div></section>
 
@@ -261,7 +262,7 @@
 
 <section class="gray" id="faq"><div class="wrap">
 <h2 class="t">よくある質問</h2>
-<details><summary>お店のデータやパスワードは?</summary><p>パスワードはお預かりしません。データベースの中身(お客さまの情報)とアクセスのログは読みません。</p></details>
+<details><summary>お店のデータやパスワードは?</summary><p>パスワードはお預かりしません。データベースの中身(お客さまの情報)とアクセスのログは読みません。点検で読んだプログラムのファイルは、AI(Anthropic の Claude)に送ります。送った内容は、AI の学習には使われません。</p></details>
 <details><summary>1 回ですべて直りますか?</summary><p>直せるものは、承認すれば直る形まで出します。残りは「続けて点検」で片付けます(最初の点検から 7 日のあいだ、回数は使いません)。</p></details>
 <details><summary>直せないものは、どうなりますか?</summary><p>いまできる守りを入れて、残っている危なさを報告に書きます。制作会社やサーバー会社にそのまま渡せる文も付けます。</p></details>
 <details><summary>セキュリティ診断(脆弱性診断)とは、何が違いますか?</summary><p>多くの診断は、報告書にまとめる所までです。このプラグインは、その先の「直す」までを行います。</p></details>
@@ -286,7 +287,7 @@
 
 <section class="end" id="store"><div class="wrap">
 <h2 class="t">まずは、無料の点検から</h2>
-<div class="pick"><a class="cta" href="https://www.ec-cube.net/products/detail.php?product_id=3703">EC-CUBE 4.2・4.3 のお店</a><a class="cta" href="https://www.ec-cube.net/products/detail.php?product_id=3706">EC-CUBE 4.0・4.1 のお店</a></div>
+<div class="pick three"><a class="cta" href="https://www.ec-cube.net/products/detail.php?product_id=3703">4.2・4.3 のお店</a><a class="cta" href="https://www.ec-cube.net/products/detail.php?product_id=3706">4.0・4.1 のお店</a><a class="cta" href="https://www.ec-cube.net/products/detail.php?product_id=3715">3.0 のお店</a></div>
 <a class="sub2" href="https://ec-cube-demo43.umiushi-lab.com/admin/shisa/diagnosis">先に、デモのお店で試す</a>
 </div></section>
 <div class="bar"><a href="#store">無料で入手する(かんたん点検 0 円)</a></div>

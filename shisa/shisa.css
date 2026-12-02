@@ -106,7 +106,8 @@ details p{margin:0;padding:0 16px 14px 52px;font-size:15px}
 .two > div{background:#fff;border-top:12px solid var(--y);padding:20px 22px}
 .two h3{margin:0;font-size:clamp(21px,3vw,32px);font-weight:900;line-height:1.4}.two h3 em{font-style:normal;color:var(--r)}
 .two p{margin:8px 0 0;font-size:15px}
-@media(max-width:760px){.two{grid-template-columns:1fr}}
+.two.three{grid-template-columns:1fr 1fr 1fr}.two.three h3{font-size:clamp(21px,2.4vw,27px)}.two.three h3 em{white-space:nowrap}
+@media(max-width:760px){.two,.two.three{grid-template-columns:1fr}}
 
 /* ---- 枠: 上の帯・パンくず・フッター(どのページも同じ) ---- */
 header.top{background:var(--k);color:#fff;font-size:13px;font-weight:700}
@@ -149,7 +150,9 @@ main.doc{padding:28px 0 56px}
 .pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pick .cta{margin-top:6px;font-size:clamp(15px,1.8vw,18px);padding:14px 8px}
 .end .pick{max-width:640px;margin:8px auto 0}
 #wordpress .demo{margin-left:0}
-@media(max-width:420px){.pick{grid-template-columns:1fr}}
+.pick.three{grid-template-columns:1fr 1fr 1fr}.end .pick.three .cta{margin:6px 0 0;max-width:none}
+@media(max-width:560px){.pick.three{grid-template-columns:1fr 1fr}.pick.three .cta:nth-child(3){grid-column:1/-1}}
+@media(max-width:420px){.pick,.pick.three{grid-template-columns:1fr}}
 /* ---- 事例 ---- */
 .cases{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
 .case{border:3px solid var(--k);border-radius:8px;padding:16px 18px;background:#fff;display:flex;flex-direction:column}
