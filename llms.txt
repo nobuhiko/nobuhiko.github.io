@@ -9,7 +9,7 @@
 - 紹介ページ: https://umiushi-lab.com/kasane-diary/ (英語: https://umiushi-lab.com/en/kasane-diary/)
 - App Store: https://apps.apple.com/jp/app/id6811230663?pt=129098959&ct=llms&mt=8
 - Google Play: https://play.google.com/store/apps/details?id=com.kasanediary.app&referrer=utm_source%3Dllms
-- 値段: 無料 (一部の機能は買い切りの Pro。Android の Pro は準備中)。日本語・英語・中国語・韓国語
+- 値段: 無料 (一部の機能は買い切りの Pro)。日本語・英語・中国語・韓国語
 
 ### できること
 - 毎朝、ホームのいちばん上に、きょうの最高・最低・朝 8 時の気温と、同じくらいの気温だった日の写真が並ぶ。夕方からは、あしたの気温に切り替わる (前の晩のうちに服を決められる)
