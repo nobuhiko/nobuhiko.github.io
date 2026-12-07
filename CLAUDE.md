@@ -27,3 +27,7 @@
 - 数えるのは、参照元が ec-cube.net か wordpress.org のときだけ。ロボットは外す
 - 置き場は D1 `umiushi-lab-site` の `hits`(日付・パス・参照元・回数)。IP や端末の情報は残さない
 - 見る: `npx wrangler d1 execute umiushi-lab-site --remote --command "SELECT * FROM hits ORDER BY day DESC LIMIT 30"`
+
+## プラグインの「つながるプラグイン」の一覧
+
+`/ec-cube/plugin-links.json` は、umiushi-lab の EC-CUBE プラグインが設定画面を開いたときに 1 日 1 回取りに来る(取れなければ各プラグインに同梱の一覧で出す)。形と決まりは umiushi-lab/eccube-plugin-ci の `links/README.md`。新しいプラグインが公開されたら、ここに足す。`store` はストアの product_id(公開されたものだけ)。
