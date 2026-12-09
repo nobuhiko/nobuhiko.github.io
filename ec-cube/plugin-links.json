@@ -8,27 +8,33 @@
   },
   "Receipt42": {
    "name": "領収書",
-   "icon": "fa-file-text-o"
+   "icon": "fa-file-text-o",
+   "store": 3742
   },
   "GuestMypage42": {
    "name": "ゲストのマイページ",
-   "icon": "fa-user"
+   "icon": "fa-user",
+   "store": 3739
   },
   "AccountingLink": {
    "name": "会計連携",
-   "icon": "fa-calculator"
+   "icon": "fa-calculator",
+   "store": 3733
   },
   "AdminMcp": {
    "name": "AI アシスタント連携",
-   "icon": "fa-commenting"
+   "icon": "fa-commenting",
+   "store": 3732
   },
   "Aio": {
    "name": "AIO",
-   "icon": "fa-globe"
+   "icon": "fa-globe",
+   "store": 3736
   },
   "RecommendBlock": {
    "name": "置くだけレコメンド",
-   "icon": "fa-th-large"
+   "icon": "fa-th-large",
+   "store": 3740
   }
  },
  "links": {
