@@ -88,7 +88,7 @@
 - 特定商取引法に基づく表記: https://umiushi-lab.com/tokushoho.html
 - お問い合わせ: info@umiushi-lab.com
 - 公式外部リンク:
-  - EC-CUBE インテグレートパートナー: https://www.ec-cube.net/integrate/partner/partner.php?partner_id=8135
+  - EC-CUBE インテグレートパートナー: https://www.ec-cube.net/integrate/partner/partner.php?partner_id=3060
   - EC-CUBE オーナーズストア (うみうしラボ): https://www.ec-cube.net/products/list.php?partner_id=3060
   - EC-CUBE オーナーズストア (個人開発分): https://www.ec-cube.net/products/list.php?partner_id=690
   - WordPress.org プロフィール: https://profiles.wordpress.org/umiushilab/
