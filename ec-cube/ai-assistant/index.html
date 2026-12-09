@@ -39,7 +39,8 @@
 .doc .pair a:hover{box-shadow:0 0 0 2px rgba(23,48,77,.4)}
 .doc .pair b{font-size:15px}
 .doc .pair q{quotes:"「" "」";align-self:flex-start;background:#EEF2F5;border-radius:12px 12px 12px 2px;padding:6px 12px;font-size:14px}
-.doc .pair small{margin-top:auto;font-size:13px;color:#5F7284}
+.doc .pair small{font-size:13px;color:#5F7284}
+.doc .pair small:last-child{margin-top:auto}
 .doc kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;background:#EEF2F5;border-radius:4px;padding:1px 6px;word-break:break-all}
 </style>
 </head>
@@ -80,12 +81,15 @@
 
   <h2>ほかのプラグインと一緒に入れると、聞けることが増えます</h2>
   <div class="glass">
-    <p>同じお店に入っていれば、設定なしでつながります。どれも見るだけです。</p>
+    <p>同じお店に入っていれば、設定なしでつながります。</p>
     <div class="pair">
       <a href="https://www.ec-cube.net/products/detail.php?product_id=3733"><b>マネーフォワード クラウド会計 連携</b><q>今月の仕訳で、送り漏れはある?</q><q>注文番号 1234 は、どの仕訳に入った?</q><small>49,800 円(税込) ストアで見る →</small></a>
       <a href="https://www.ec-cube.net/products/detail.php?product_id=3730"><b>返品申請</b><q>対応待ちの返品は何件?</q><q>今月、返品が多い商品と理由は?</q><small>19,800 円(税込) ストアで見る →</small></a>
       <a href="https://www.ec-cube.net/products/detail.php?product_id=3736"><b>AIO</b><q>先週、ChatGPT や Claude はどれくらい来た?</q><q>商品フィードで止まっている商品はある?</q><small>19,800 円(税込) ストアで見る →</small></a>
       <a href="https://www.ec-cube.net/products/detail.php?product_id=3740"><b>置くだけレコメンド</b><q>この商品と一緒に買われているものは?</q><small>14,800 円(税込) ストアで見る →</small></a>
+      <a href="https://www.ec-cube.net/products/detail.php?product_id=3751"><b>問い合わせの受信箱</b><q>返事を待たせている問い合わせは?</q><q>この問い合わせに、返事の下書きを書いて</q><small>下書きを置くだけで、お客様には送りません</small><small>9,800 円(税込) ストアで見る →</small></a>
+      <a href="https://www.ec-cube.net/products/detail.php?product_id=3750"><b>レビュー</b><q>星が低いレビューを、理由ごとにまとめて</q><small>9,800 円(税込) ストアで見る →</small></a>
+      <a href="https://www.ec-cube.net/products/detail.php?product_id=3746"><b>お届け日カレンダー</b><q>次の発送日はいつ?</q><q>年末年始の休みは?</q><small>9,800 円(税込) ストアで見る →</small></a>
     </div>
     <p>つながっているものは、管理画面の「設定 → AI アシスタント連携」に出ます。</p>
   </div>
@@ -93,7 +97,7 @@
   <h2>しくみと、安心して使うための決まり</h2>
   <div class="glass">
     <ul>
-      <li><b>読み取りだけ。</b>AI が使える機能は、データを見るものだけです。注文・商品・会員を書き換える機能はありません。</li>
+      <li><b>読み取りだけ。</b>AI が使える機能は、データを見るものだけです。注文・商品・会員を書き換える機能はありません。例外は、問い合わせの受信箱に返事の下書きを置くことだけで、お客様には送られません。</li>
       <li><b>見せる範囲を、店主さんが選ぶ。</b>AI をつなぐとき、お店の管理画面で「商品・在庫」「売上・KPI の集計」「受注・出荷」「会員」「プラグインの一覧」から選んで許可します。有効期限も選べて、許可はいつでも取り消せます。</li>
       <li><b>はじめは個人情報なしで。</b>「商品・在庫」と「売上・KPI の集計」には、お客様の個人情報は入りません。まずはこの 2 つで試すのがおすすめです。</li>
       <li><b>作り手のサーバーを通りません。</b>データは、お店から店主さんの AI のアプリへ直接流れます。考えるのは店主さんの AI で、AI の利用料は店主さんの契約に乗ります。</li>

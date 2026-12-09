@@ -35,6 +35,21 @@
    "name": "置くだけレコメンド",
    "icon": "fa-th-large",
    "store": 3740
+  },
+  "InquiryInbox42": {
+   "name": "問い合わせの受信箱",
+   "icon": "fa-envelope-o",
+   "store": 3751
+  },
+  "Review42": {
+   "name": "レビュー",
+   "icon": "fa-star",
+   "store": 3750
+  },
+  "DeliveryCalendar42": {
+   "name": "お届け日カレンダー",
+   "icon": "fa-calendar",
+   "store": 3746
   }
  },
  "links": {
@@ -54,6 +69,14 @@
    {
     "code": "AdminMcp",
     "gives": "対応待ちの返品を AI に聞ける"
+   },
+   {
+    "code": "InquiryInbox42",
+    "gives": "返品の申請も問い合わせと同じ箱に入る"
+   },
+   {
+    "code": "Review42",
+    "gives": "低い評価の横に返品の理由が出る"
    }
   ],
   "Receipt42": [
@@ -64,6 +87,10 @@
    {
     "code": "RefundRequest42",
     "gives": "返品した分を引いて出す"
+   },
+   {
+    "code": "InquiryInbox42",
+    "gives": "問い合わせから領収書を出し直す"
    }
   ],
   "GuestMypage42": [
@@ -75,6 +102,14 @@
    {
     "code": "Receipt42",
     "gives": "ゲストも領収書を出せる"
+   },
+   {
+    "code": "InquiryInbox42",
+    "gives": "ゲストも注文から問い合わせできる"
+   },
+   {
+    "code": "Review42",
+    "gives": "ゲストもマイページからレビューを書ける"
    }
   ],
   "AccountingLink": [
@@ -103,6 +138,18 @@
    {
     "code": "RecommendBlock",
     "gives": "一緒に買われている商品を聞ける"
+   },
+   {
+    "code": "InquiryInbox42",
+    "gives": "未対応の問い合わせを聞けて、返事の下書きを任せられる"
+   },
+   {
+    "code": "Review42",
+    "gives": "届いたレビューと低い評価を聞ける"
+   },
+   {
+    "code": "DeliveryCalendar42",
+    "gives": "次の発送日と休みを聞ける"
    }
   ],
   "Aio": [
@@ -113,6 +160,14 @@
    {
     "code": "AdminMcp",
     "gives": "AI の来訪と点検の結果を AI に聞ける"
+   },
+   {
+    "code": "Review42",
+    "gives": "星と感想を AI 検索に渡す"
+   },
+   {
+    "code": "DeliveryCalendar42",
+    "gives": "商品フィードに、発送までの日数をカレンダーどおりに出す"
    }
   ],
   "RecommendBlock": [
@@ -123,6 +178,51 @@
    {
     "code": "AdminMcp",
     "gives": "一緒に買われている商品を AI に聞ける"
+   }
+  ],
+  "InquiryInbox42": [
+   {
+    "code": "RefundRequest42",
+    "gives": "返品の申請も同じ箱に入る"
+   },
+   {
+    "code": "Receipt42",
+    "gives": "問い合わせから領収書を出し直す",
+    "route": "receipt42_admin_issue"
+   },
+   {
+    "code": "GuestMypage42",
+    "gives": "ゲストも注文から問い合わせ",
+    "route": "guest_mypage42_history"
+   },
+   {
+    "code": "AdminMcp",
+    "gives": "返事の下書きを AI が書く"
+   }
+  ],
+  "Review42": [
+   {
+    "code": "Aio",
+    "gives": "星と感想を AI 検索に渡す",
+    "route": "aio_product_md"
+   },
+   {
+    "code": "GuestMypage42",
+    "gives": "ゲストもマイページから書ける"
+   },
+   {
+    "code": "RefundRequest42",
+    "gives": "低い評価の横に返品の理由が出る"
+   },
+   {
+    "code": "AdminMcp",
+    "gives": "低い評価を AI にまとめてもらえる"
+   }
+  ],
+  "DeliveryCalendar42": [
+   {
+    "code": "AdminMcp",
+    "gives": "次の発送日と休みを AI に聞ける"
    }
   ]
  }
