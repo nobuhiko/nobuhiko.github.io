@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap">
-<link rel="stylesheet" href="shisa.css?v=20261209a">
+<link rel="stylesheet" href="shisa.css?v=20261209b">
 </head>
 <body class="page-lp">
 <header class="top"><div class="wrap"><span class="name">脆弱性を AI で診断・修正するプラグイン</span><a class="lab" href="../">うみうしラボ</a></div></header>
@@ -69,12 +69,12 @@
 <div id="ec-cube-3-0"><h3>3.0 のお店は、<em>部品を入れ替えて</em></h3><p>もう修正の出ない Twig・Symfony などを、修正を移植した部品に入れ替えます。入れ替えたあとは PHP 7.4 でも動きます。</p></div>
 </div>
 <div class="scroll"><table class="tbl" aria-label="対応バージョンの一覧">
-<thead><tr><th>EC-CUBE</th><th>できること</th><th>PHP の目安</th><th>入手先</th></tr></thead>
+<thead><tr><th>EC-CUBE</th><th>できること</th><th>入手先</th></tr></thead>
 <tbody>
-<tr><th>4.2・4.3 系</th><td>4.3 最新へのバージョンアップ、公式修正・部品の更新、カスタマイズの診断と修正</td><td>4.2 は 7.4〜8.1、4.3 へは 8.1 以上(<a href="ec-cube-php/">対応表</a>)</td><td><a href="https://www.ec-cube.net/products/detail.php?product_id=3703">4.2・4.3 用</a></td></tr>
-<tr><th>4.0・4.1 系</th><td>4.0 → 4.1 の更新、公式修正・部品の更新、カスタマイズの診断と修正</td><td>7.3〜7.4</td><td><a href="https://www.ec-cube.net/products/detail.php?product_id=3706">4.0・4.1 用</a></td></tr>
-<tr><th>3.0 系</th><td>修正を移植した部品(Twig・Symfony 等)への入れ替え、カスタマイズの診断と修正</td><td>入れ替え後は 7.4 でも動作</td><td><a href="https://www.ec-cube.net/products/detail.php?product_id=3715">3.0 用</a></td></tr>
-<tr><th>2 系</th><td>本プラグインの対象外(4.2 / 4.3 への移行にはデータ移行プラグインを用意しています)</td><td>—</td><td><a href="https://www.ec-cube.net/products/detail.php?product_id=3189">データ移行プラグイン</a></td></tr>
+<tr><th>4.2・4.3 系</th><td>4.3 の最新へ上げる(4.2 → 4.3 は PHP 8.1 以上)、公式の修正と部品の入れ替え、カスタマイズの点検と直し(<a href="ec-cube-php/">PHP 対応表</a>)</td><td><a href="https://www.ec-cube.net/products/detail.php?product_id=3703">4.2・4.3 用</a></td></tr>
+<tr><th>4.0・4.1 系</th><td>4.0 → 4.1 へ上げる(PHP 7.3〜7.4)、公式の修正と部品の入れ替え、カスタマイズの点検と直し</td><td><a href="https://www.ec-cube.net/products/detail.php?product_id=3706">4.0・4.1 用</a></td></tr>
+<tr><th>3.0 系</th><td>修正を移植した部品(Twig・Symfony など)へ入れ替える(入れ替え後は PHP 7.4 でも動く)、カスタマイズの点検と直し</td><td><a href="https://www.ec-cube.net/products/detail.php?product_id=3715">3.0 用</a></td></tr>
+<tr><th>2 系</th><td>このプラグインの対象外です。4.2・4.3 へ移すときはデータ移行プラグインを使います</td><td><a href="https://www.ec-cube.net/products/detail.php?product_id=3189">データ移行プラグイン</a></td></tr>
 </tbody></table></div>
 </div></section>
 
@@ -118,14 +118,14 @@
 </div></section>
 
 <section id="compare"><div class="wrap">
-<h2 class="t">脆弱性診断やバージョンアップ外注との違い</h2>
-<div class="scroll"><table class="tbl" aria-label="ほかの対策との比較">
-<thead><tr><th>比べたいこと</th><th class="hl">本プラグイン</th><th>一般的な脆弱性診断</th><th>バージョンアップ外注</th><th>WAF</th></tr></thead>
+<h2 class="t">セキュリティ診断や外注との違い</h2>
+<div class="scroll"><table class="tbl" aria-label="ほかの対策との違い">
+<thead><tr><th>やり方</th><th>どこまでやるか</th><th>向いているとき</th></tr></thead>
 <tbody>
-<tr><th>どこまでやるか</th><td class="hl">診断・修正案の作成・承認による適用・開かなければ自動戻しまで</td><td>調査と報告書の提出まで(修正は別途)</td><td>移行設計・改修・動作確認まで</td><td>攻撃通信の遮断(プログラムの弱点自体は残る)</td></tr>
-<tr><th>カスタマイズ部分</th><td class="hl">コードの中まで読み、弱点の修正案を提示</td><td>診断対象になるが、直しは制作会社へ別途依頼</td><td>制作会社が個別に調査して改修</td><td>既知の攻撃パターンのみ遮断</td></tr>
-<tr><th>料金のめやす</th><td class="hl">かんたん点検 0 円 / 点検と直し 初回 50,000 円〜</td><td>サイト規模に応じた診断費用</td><td>改修規模に応じた個別見積もり</td><td>月額利用料</td></tr>
-<tr><th>向いている場面</th><td class="hl">更新できず止まっているお店を、まず安全に直して上げたいとき</td><td>第三者の診断報告書が監査・提出に必要なとき</td><td>デザイン刷新や 2 系からの大規模移行</td><td>通信レベルの常時防御を足したいとき</td></tr>
+<tr class="hl"><th>このプラグイン</th><td>カスタマイズの中まで調べて直す案を出し、承認で直す(開かなければ元に戻す)。かんたん点検 0 円、点検と直し初回 50,000 円〜</td><td>カスタマイズがあって更新できないお店を、まず安全に直したいとき</td></tr>
+<tr><th>セキュリティ診断</th><td>調べて報告書にまとめる所まで。直しは制作会社へ別に頼む</td><td>監査や提出のために、第三者の報告書がいるとき</td></tr>
+<tr><th>バージョンアップの外注</th><td>制作会社が設計・改修・確認まで行う(規模に応じた見積もり)</td><td>見た目の作り直しや、2 系からの大きな移行のとき</td></tr>
+<tr><th>WAF</th><td>攻撃の通信を止める。プログラムの弱点そのものは残る</td><td>通信の守りを常時足したいとき</td></tr>
 </tbody></table></div>
 </div></section>
 
@@ -136,7 +136,7 @@
 <div class="p"><h3>毎日の見張り</h3><div class="yen">50,000<small> 円 / 月</small></div><p class="note">1 回の点検と直しのあとに申し込めます</p><ul><li>新しい脆弱性のお知らせを、その日のうちに確かめます</li><li>いつでも解約できます</li></ul></div>
 </div>
 <div class="free">プラグインを入れるのと、かんたん点検は無料です</div>
-<p class="small">無料のかんたん点検は、本体・プラグイン・PHP の状態確認まで。コードの中までの診断と修正は有料プランで行います。お支払いはクレジットカード(Stripe)です。</p>
+<p class="small">無料のかんたん点検は、本体・プラグイン・PHP の状態を確かめる所まで。コードの中まで調べて直すのは有料プランです。お支払いはクレジットカード(Stripe)です。</p>
 </div></section>
 
 <section id="safety"><div class="wrap">
@@ -144,10 +144,10 @@
 <div class="scroll"><table class="tbl" aria-label="データの扱いと安全性">
 <tbody>
 <tr><th>読むもの</th><td>本体・プラグイン・カスタマイズのプログラムファイル、設定ファイル(鍵やパスワードの値は伏せて読みます)、PHP のバージョンと設定</td></tr>
-<tr><th>読まないもの</th><td>データベースの中身(お客さまの情報・注文など)とアクセスログ。管理画面のパスワードはお預かりしません</td></tr>
-<tr><th>AI への送信と学習</th><td>有料点検で読んだプログラムファイルは AI(Anthropic 社の Claude)に送ります。<strong>契約条件により、送った内容は AI の学習には使われません</strong></td></tr>
-<tr><th>変更時の安全策</th><td>承認を押すまでプログラムは変えません。書き換え前にバックアップを取り、お店が開かなければその場で元に戻します</td></tr>
-<tr><th>置かれるファイル</th><td>接続時に公開フォルダへ署名付き指示を受けるファイルを置きます。プラグインを削除すると同時に消えます(<a href="terms.html">利用規約 6 条</a>)</td></tr>
+<tr><th>読まないもの</th><td>データベースの中身(お客さまの情報・注文など)とアクセスのログ。管理画面のパスワードはお預かりしません</td></tr>
+<tr><th>AI への送信</th><td>有料の点検で読んだプログラムファイルは、AI(Anthropic の Claude)に送ります。<strong>送った内容は、AI の学習には使われません</strong></td></tr>
+<tr><th>直すときの安全策</th><td>承認を押すまでプログラムは変えません。書き換える前にバックアップを取り、お店が開かなければその場で元に戻します</td></tr>
+<tr><th>お店に置くファイル</th><td>API とつなぐと、公開フォルダに指示を受けるためのファイルを置きます。プラグインを消すと同時に消えます(<a href="terms.html">利用規約 6 条</a>)</td></tr>
 </tbody></table></div>
 </div></section>
 
@@ -155,7 +155,7 @@
 <h2 class="t">できること、できないこと</h2>
 <div class="can">
 <div class="o"><h3>できること</h3><ul><li>公式の修正が入っているかを確かめる</li><li>カスタマイズの中の弱点を探して、承認で直す</li><li>調べた範囲と、見ていない所を報告に書く</li></ul></div>
-<div class="x"><h3>できないこと(保証しないこと)</h3><ul><li>弱点が「無い」と言い切ること</li><li>まだ知られていない弱点(ゼロデイ)を防ぐこと</li><li>サーバーの PHP の入れ替え</li><li>専門の人による脆弱性診断・保守契約・法令や基準(PCI DSS 等)への適合保証の代替</li></ul></div>
+<div class="x"><h3>できないこと(保証しないこと)</h3><ul><li>弱点が「無い」と言い切ること</li><li>まだ知られていない弱点を防ぐこと</li><li>サーバーの PHP の入れ替え</li><li>専門の人による脆弱性診断や、保守の契約に代わること(PCI DSS などの基準への適合も保証しません)</li></ul></div>
 </div>
 <p class="small">AI を使っているので、まちがえることもあります。だから、変える前に見せて、承認を待ちます。詳しくは<a href="terms.html">利用規約(7 条・8 条)</a>をご覧ください。</p>
 </div></section>

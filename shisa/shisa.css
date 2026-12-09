@@ -196,7 +196,7 @@ body.theme-wp .hero .cta,body.theme-wp .end .cta{border-bottom-color:#111}
 .tbl{border:3px solid var(--k);background:#fff}
 .tbl th,.tbl td{border:1px solid var(--k);padding:10px 12px;font-size:14px;line-height:1.6;text-align:left;vertical-align:top}
 .tbl thead th{background:var(--y);color:var(--yk);text-align:center;font-weight:900}
-.tbl tbody th{background:var(--gray);width:11em;font-weight:900}
-.tbl td.hl,.tbl thead th.hl{background:var(--pale);color:var(--k);font-weight:700}
-@media(max-width:760px){.tbl th,.tbl td{font-size:13px;padding:8px 7px}.tbl tbody th{width:7.5em}}
+.tbl tbody th{background:var(--gray);width:10.5em;font-weight:900}
+.tbl td.hl,.tbl thead th.hl,.tbl tr.hl th,.tbl tr.hl td{background:var(--pale);color:var(--k);font-weight:700}
+@media(max-width:760px){.tbl th,.tbl td{font-size:13px;padding:8px 7px}.tbl tbody th{width:6.2em}}
 @media(max-width:380px){.doc thead th{white-space:normal}.doc th,.doc td{padding:7px 5px;font-size:12px}.sheet td:first-child{white-space:normal}.sheet{padding:10px}}

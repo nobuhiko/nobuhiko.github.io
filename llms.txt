@@ -4,7 +4,7 @@
 
 ## 脆弱性を AI で診断・修正するプラグイン (Shisa)
 
-カスタマイズがあってバージョンアップや自動更新ができない EC-CUBE・WordPress サイトを AI が調査し、見つけた脆弱性を持ち主の承認で修正するプラグインです。一般的な脆弱性診断は報告書の提出までですが、本プラグインは修正案の作成・適用・動作確認・異常時の自動ロールバックまでを行います。
+カスタマイズがあってバージョンアップや自動更新ができない EC-CUBE・WordPress のサイトを AI が調べ、見つけた脆弱性を持ち主の承認で直すプラグインです。多くの脆弱性診断は報告書にまとめる所までですが、このプラグインは直す案を作り、承認で直して、開かなければその場で元に戻す所まで行います。
 
 ### EC-CUBE 版
 - 詳細ページ: https://umiushi-lab.com/shisa/
@@ -19,7 +19,7 @@
 - 詳細ページ: https://umiushi-lab.com/shisa/wordpress/ (英語: https://umiushi-lab.com/en/shisa/)
 - 対象環境: WordPress 6.2 以上、PHP 7.4 以上
 - 対象範囲: 制作会社に作ってもらった独自テーマ・サイト専用プラグイン、公開が停止されたプラグイン、古い WordPress のため保留されている更新など、自動更新が届かないコード
-- 無料プラグイン: WordPress.org「Umiushi Lab – Find Code That Updates Don't Reach」 https://wordpress.org/plugins/umiushi-unreached-updates/ (日本語: https://ja.wordpress.org/plugins/umiushi-unreached-updates/ )。更新が届かないコードをサイト内で一覧化するだけで、コードやデータはサイト外へ一切送信しない (プラグイン確認時にフォルダ名のみ api.wordpress.org へ照会)
+- 無料プラグイン: WordPress.org「Umiushi Lab – Find Code That Updates Don't Reach」 https://wordpress.org/plugins/umiushi-unreached-updates/ (日本語: https://ja.wordpress.org/plugins/umiushi-unreached-updates/ )。更新が届かないコードをサイト内で一覧にするだけで、コードもデータも外へ送らない (確認のときフォルダ名だけ api.wordpress.org へ問い合わせる)
 - 有料プラグイン: 独自テーマ・プラグインのコード内部まで AI で診断し、承認で修正。デモ: https://wp-demo.umiushi-lab.com/wp-admin/
 
 ### 料金・安全性・保証しないこと (EC-CUBE 版・WordPress 版共通)
@@ -30,11 +30,11 @@
 - 安全性とデータの扱い:
   - データベースの中身 (顧客情報・注文・記事・ユーザー・コメント) とアクセスログは読まない。管理画面のパスワードは預からない
   - 設定ファイルの鍵やパスワード値は伏せて読み取る
-  - 有料点検で読んだプログラムファイルは AI (Anthropic 社の Claude) に送信するが、契約条件により **AI の学習には一切使用されない**
-  - 修正前にバックアップを取得し、適用後にサイトが開かなければその場で元の状態へ自動ロールバックする。プログラムの書き換えは管理者の承認後のみ実行 (ただし動きを変えない応急防御は報告付きで実施することがある)
+  - 有料の点検で読んだプログラムファイルは AI (Anthropic の Claude) に送るが、**AI の学習には使われない**
+  - 直す前にバックアップを取り、直したあとにサイトが開かなければその場で元に戻す。プログラムの書き換えは持ち主の承認のあとだけ行う (ただし動きを変えない応急の守りは報告付きで行うことがある)
 - できないこと・保証しないこと:
-  - 脆弱性が「無い」ことの保証や、未公開 (ゼロデイ) の脆弱性の防止、サーバー本体の PHP の入れ替えは不可
-  - 専門の人間による脆弱性診断・保守契約、および PCI DSS 等の基準適合の代替ではない
+  - 弱点が「無い」と言い切ること、まだ知られていない弱点を防ぐこと、サーバーの PHP の入れ替えはできない
+  - 専門の人による脆弱性診断や保守の契約、PCI DSS などの基準への適合に代わるものではない
 - 利用規約: https://umiushi-lab.com/shisa/terms.html
 
 ## EC-CUBE プラグイン一覧 (オーナーズストア販売・買い切り・税込)
@@ -66,10 +66,10 @@
   - 気温から過去の服装・記録を検索
   - カメラロールから過去写真を 1 日 1 枚まとめて取り込み、当時の気温・天気を自動付与 (スクリーンショット除外)
 - 料金と無料 / Pro の違い:
-  - 無料 (0 円): 過去取り込みは 2 年分、同じ日の表示は 3 年前まで、テーマカラー 3 色 (朱・若葉・海)
-  - Pro (買い切り 700 円 / $4.99、月額なし): 取り込み期間・表示年数ともに無制限 (生まれた日から全部)、テーマ別 1 枚自動選択 (子ども・ペット・空・見本類似)、全 9 色 (紙色変更含む)、自動バックアップ (iPhone は iCloud、Android は選択フォルダ)
+  - 無料 (0 円): 過去の取り込みは 2 年分まで、頁に並ぶ同じ日は 3 年前まで、テーマカラー 3 色 (朱・若葉・海)
+  - Pro (買い切り 700 円 / $4.99、月額なし): 生まれた日から全部の取り込みと表示、テーマに合う 1 枚を自動で選ぶ機能 (子ども・ペット・空・見本に似た写真)、全 9 色 (紙の色ごと変わる 6 色を追加)、自動バックアップ (iPhone は iCloud、Android は選んだフォルダ)
 - プライバシーと安全性:
-  - アカウント登録不要。写真と記録は端末内のみに保存し、開発者を含む外部サーバーへは一切送信しない (Pro の自動保存をオンにした場合のみ、ユーザー自身の iCloud Drive または指定フォルダへ保存)
+  - アカウント登録は不要。写真と記録は端末の中だけに保存し、外部のサーバーには送らない (Pro の自動保存をオンにしたときだけ、ご自身の iCloud Drive や選んだフォルダにも残す)
   - 「何の日記?」の被写体判定も端末内 (iOS Vision / Android ML Kit) のみで完結
   - 気温取得には Open-Meteo を使用し、約 10km 精度に丸めた緯度経度と日付のみ送信
 
@@ -96,6 +96,7 @@
   - GitHub (代表・EC-CUBE コミッター): https://github.com/nobuhiko
   - Zenn: https://zenn.dev/nobuhiko
   - note: https://note.com/umiushi_lab
+  - YouTube: https://www.youtube.com/@%E3%81%86%E3%81%BF%E3%81%86%E3%81%97%E3%83%A9%E3%83%9C
   - Substack (英語): https://umiushilab.substack.com/
   - App Store デベロッパー: https://apps.apple.com/jp/developer/umiushi-lab-llc/id6785337565
   - Google Play デベロッパー: https://play.google.com/store/apps/dev?id=6589771168849777811
