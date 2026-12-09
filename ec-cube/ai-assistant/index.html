@@ -33,6 +33,13 @@
 .doc .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .doc .row .btn.sub{background:#fff;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
 .doc ol li{margin:6px 0}
+.doc .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+@media (max-width:640px){.doc .pair{grid-template-columns:1fr}}
+.doc .pair a{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px rgba(23,48,77,.14);color:inherit;text-decoration:none}
+.doc .pair a:hover{box-shadow:0 0 0 2px rgba(23,48,77,.4)}
+.doc .pair b{font-size:15px}
+.doc .pair q{quotes:"「" "」";align-self:flex-start;background:#EEF2F5;border-radius:12px 12px 12px 2px;padding:6px 12px;font-size:14px}
+.doc .pair small{margin-top:auto;font-size:13px;color:#5F7284}
 .doc kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;background:#EEF2F5;border-radius:4px;padding:1px 6px;word-break:break-all}
 </style>
 </head>
@@ -69,6 +76,18 @@
       </tbody>
     </table></div>
     <p>上の 11 個は、4.4 の本体と同じ名前です。お店を 4.4 に上げたあとも、AI への聞き方を変えずに使えます。EC-CUBE はアクセス数を持たないので、転換率やカゴ落ちは出せません。</p>
+  </div>
+
+  <h2>ほかのプラグインと一緒に入れると、聞けることが増えます</h2>
+  <div class="glass">
+    <p>同じお店に入っていれば、設定なしでつながります。どれも見るだけです。</p>
+    <div class="pair">
+      <a href="https://www.ec-cube.net/products/detail.php?product_id=3733"><b>マネーフォワード クラウド会計 連携</b><q>今月の仕訳で、送り漏れはある?</q><q>注文番号 1234 は、どの仕訳に入った?</q><small>49,800 円(税込) ストアで見る →</small></a>
+      <a href="https://www.ec-cube.net/products/detail.php?product_id=3730"><b>返品申請</b><q>対応待ちの返品は何件?</q><q>今月、返品が多い商品と理由は?</q><small>19,800 円(税込) ストアで見る →</small></a>
+      <a href="https://www.ec-cube.net/products/detail.php?product_id=3736"><b>AIO</b><q>先週、ChatGPT や Claude はどれくらい来た?</q><q>商品フィードで止まっている商品はある?</q><small>19,800 円(税込) ストアで見る →</small></a>
+      <a href="https://www.ec-cube.net/products/detail.php?product_id=3740"><b>置くだけレコメンド</b><q>この商品と一緒に買われているものは?</q><small>14,800 円(税込) ストアで見る →</small></a>
+    </div>
+    <p>つながっているものは、管理画面の「設定 → AI アシスタント連携」に出ます。</p>
   </div>
 
   <h2>しくみと、安心して使うための決まり</h2>

@@ -41,7 +41,7 @@
 
 一覧ページ: https://umiushi-lab.com/#ec-cube-plugins / デモ店舗: https://ec-cube-demo43.umiushi-lab.com/
 
-- AI アシスタント連携プラグイン (4.2・4.3 用): 39,800 円。ChatGPT・Claude・Copilot・Muse 等から MCP 経由で売上・受注・在庫・KPI を自然言語で確認できる。読み取り専用で書き換え不可、開発元サーバー非経由。専用ページ: https://umiushi-lab.com/ec-cube/ai-assistant/ / ストア: https://www.ec-cube.net/products/detail.php?product_id=3732
+- AI アシスタント連携プラグイン (4.2・4.3 用): 39,800 円。ChatGPT・Claude・Copilot・Muse 等から MCP 経由で売上・受注・在庫・KPI を自然言語で確認できる。読み取り専用で書き換え不可、開発元サーバー非経由。同じ店にマネーフォワード クラウド会計 連携・返品申請・AIO・置くだけレコメンドの各プラグインが入っていれば、仕訳の送り漏れ、返品の対応待ち、AI の来訪、一緒に買われた商品も聞ける。専用ページ: https://umiushi-lab.com/ec-cube/ai-assistant/ / ストア: https://www.ec-cube.net/products/detail.php?product_id=3732
 - データ移行プラグイン (4.2・4.3 用): 55,000 円。EC-CUBE 2.x / 3.x / 4.0 / 4.1 から会員・商品・カテゴリ・受注データを移行。https://www.ec-cube.net/products/detail.php?product_id=3189
 - マネーフォワード クラウド会計 連携プラグイン (4.2・4.3 用): 49,800 円。売上を仕訳データ化して漏れ・重複なく連携。https://www.ec-cube.net/products/detail.php?product_id=3733
 - 返品申請プラグイン: 19,800 円。マイページからの返品申請と管理画面での受付・CSV 出力。4.2・4.3 用 https://www.ec-cube.net/products/detail.php?product_id=3730 / 4.0・4.1 用 https://www.ec-cube.net/products/detail.php?product_id=3731
