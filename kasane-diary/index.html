@@ -79,6 +79,13 @@ body.kasane .btn { border-radius:6px; background:var(--accent); box-shadow:none;
 body.kasane .tag, body.kasane .chips span { border-radius:4px; }
 body.kasane .glass { backdrop-filter:none; -webkit-backdrop-filter:none; }
 body.kasane .glass.use img { border-radius:6px; }
+body.kasane .plan-wrap { overflow-x:auto; }
+body.kasane .plan-table { width:100%; border-collapse:collapse; font-size:15px; background:var(--glass); border:1px solid var(--glass-line); border-radius:var(--radius); overflow:hidden; }
+body.kasane .plan-table th, body.kasane .plan-table td { padding:14px 16px; border-bottom:1px solid var(--glass-line); text-align:left; vertical-align:top; }
+body.kasane .plan-table tr:last-child th, body.kasane .plan-table tr:last-child td { border-bottom:0; }
+body.kasane .plan-table thead th { font-weight:700; color:var(--ink); background:rgba(28,27,25,.03); }
+body.kasane .plan-table tbody th { font-weight:700; color:var(--mute); width:11em; }
+@media (max-width:560px) { body.kasane .plan-table { font-size:14px; } body.kasane .plan-table th, body.kasane .plan-table td { padding:10px 10px; } body.kasane .plan-table tbody th { width:7.5em; } }
 </style>
 
 </head>
@@ -97,7 +104,7 @@ body.kasane .glass.use img { border-radius:6px; }
       <h1 class="display">去年の今日、<br>この子<br>なに着てた?</h1>
       <p class="lead">1 日 1 枚の写真に、その日の気温と天気が自動で付く 3 年日記。去年・2 年前の同じ日と重ねてぱらぱらめくれて、気温で過去の写真をさがせます。入れたら、まず取り込み。数分で去年の今日が並びます。</p>
       <div class="cta"><a class="btn" href="https://apps.apple.com/jp/app/id6811230663?pt=129098959&amp;ct=lp&amp;mt=8">App Store でダウンロード</a><a class="btn" href="https://play.google.com/store/apps/details?id=com.kasanediary.app&amp;hl=ja&amp;referrer=utm_source%3Dlp">Google Play で手に入れよう</a></div>
-      <p class="note">無料(一部の機能は買い切りの Pro)。日本語・英語・中国語・韓国語。</p>
+      <p class="note">無料(一部の機能は買い切りの Pro 700 円)。日本語・英語・中国語・韓国語。</p>
     </div>
     <div class="stage">
       <div class="phone back"><img src="./img/app-02.webp" alt="去年・2年前と重ねてぱらぱら"></div>
@@ -144,8 +151,25 @@ body.kasane .glass.use img { border-radius:6px; }
     <div class="glass reveal"><h3>前にここに来たとき</h3><p>旅行先の頁には、同じ場所に前に来たときの頁が並びます。「前に来たときは、こんなに小さかったね」がすぐに見られます。家の近くなど、いつもの場所では出しません。</p></div>
     <div class="glass reveal"><h3>テーマカラーを選べる</h3><p>日記の表紙を選ぶように、9 色からアプリの色を選べます。朱・若葉・海は無料。山吹・藤・桜・栗・墨・夜は Pro の色で、紙の色ごと替わります(栗はクラフト紙、墨は灰色の紙、夜は暗い紙)。共有する画像や動画もその色になります。</p></div>
     <div class="glass reveal"><h3>スマホが壊れても残る(Pro)</h3><p>日記を自動で残し、新しいスマホで戻せます。iPhone は iCloud に、Android は選んだフォルダ(Google ドライブなど)に。</p></div>
-    <div class="glass reveal"><h3>写真は端末の中だけ</h3><p>アカウント登録は不要。写真と記録は端末内にだけ保存され、外部のサーバーには送られません。</p></div>
+    <div class="glass reveal"><h3>写真は端末の中だけ</h3><p>アカウント登録は不要。写真と記録は端末内にだけ保存され、開発者を含む外部のサーバーには送られません(Pro の自動保存をオンにした場合のみ、ご自身の iCloud や選んだフォルダに保存されます)。</p></div>
   </div>
+
+  <section class="block" id="pricing">
+    <h2 class="reveal">無料と Pro の違い</h2>
+    <p class="reveal" style="color:var(--mute);max-width:44em;margin:-8px 0 24px">基本の 3 年日記と気温での服装検索は無料で使えます。Pro は買い切り(700 円)で、月額料金はかかりません。</p>
+    <div class="plan-wrap reveal"><table class="plan-table" aria-label="無料版と Pro 版の比較">
+      <thead><tr><th>項目</th><th>無料 (0 円)</th><th>Pro (買い切り 700 円)</th></tr></thead>
+      <tbody>
+        <tr><th>毎日の記録・気温つき表示</th><td>○ (毎朝の服装表示・気温検索・ぱらぱら動画共有)</td><td>○ (無料の機能すべて)</td></tr>
+        <tr><th>過去写真の取り込み</th><td>2 年分まで</td><td>期限なし(生まれた日から全部)</td></tr>
+        <tr><th>同じ日の表示年数</th><td>3 年前まで</td><td>記録がある限りすべて</td></tr>
+        <tr><th>「何の日記?」自動選択</th><td>—</td><td>子ども・ペット・空・見本類似を自動選択(端末内判定)</td></tr>
+        <tr><th>テーマカラー</th><td>3 色 (朱・若葉・海)</td><td>全 9 色 (紙の色ごと変わる 6 色を追加)</td></tr>
+        <tr><th>バックアップ</th><td>手動で書き出し・復元</td><td>自動で保存 (iPhone は iCloud、Android は選んだフォルダ)</td></tr>
+        <tr><th>写真の保存先・安全性</th><td colspan="2">アカウント登録不要。写真と記録は端末内のみに保存され、開発者を含む外部サーバーへは送りません(Pro の自動保存オン時のみ、ご自身の iCloud または選んだフォルダへ保存)</td></tr>
+      </tbody>
+    </table></div>
+  </section>
 
   <section class="statement reveal"><h2>こんな方に。</h2>
     <div class="chips"><span>3 歳・4 歳の子の写真が、カメラロールにたまっている方</span><span>子どもの服装で毎朝迷う方、成長の記録も残したい方</span><span>家庭菜園やガーデニングで、季節ごとの育ち方を比べたい方</span><span>自分のコーデ記録・服装記録を気温と一緒に残したい方</span><span>日記は続かないけれど、写真 1 枚なら続けられそうな方</span></div>
@@ -164,7 +188,7 @@ body.kasane .glass.use img { border-radius:6px; }
 
   <section class="block faq" id="faq">
     <h2 class="reveal">よくある質問</h2>
-    <details><summary>写真はどこに保存されますか?</summary><p>すべて端末の中だけに保存されます。外部のサーバーには送られません。「何の日記?」で写真の中身(人の顔や犬・空など)を見るときも、判定は端末の中だけで行います。アプリを削除すると写真と記録も消えます。</p></details>
+    <details><summary>写真はどこに保存されますか?</summary><p>すべて端末の中だけに保存され、開発者を含む外部のサーバーには送られません(Pro の「自動で保存」をオンにした場合のみ、ご自身の iCloud Drive や選んだフォルダに複製を保存します)。「何の日記?」で写真の中身(人の顔や犬・空など)を見るときも、判定は端末の中だけで行います。アプリを削除すると端末内の写真と記録も消えます。</p></details>
     <details><summary>気温はどこから取っていますか?</summary><p>Open-Meteo の天気データを使っています。位置は約 10km の精度に丸めてから問い合わせます。</p></details>
     <details><summary>過去の写真の気温が付きません</summary><p>写真に位置情報がない場合、推測で気温を付けることはしません。頁の詳細で場所(ホーム地点か地名)を選ぶと、その日の気温が付きます。</p></details>
     <details><summary>昔の写真が取り込めません</summary><p>昔の写真が Google フォトや Amazon Photos にしか無いのかもしれません。<a href="#cloud">写真をクラウドに置いている場合</a>をご覧ください。</p></details>
