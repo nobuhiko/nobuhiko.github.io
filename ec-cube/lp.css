@@ -98,4 +98,5 @@
 .doc .lp-list b a{color:inherit}
 .doc .lp-list span{font-size:14px;line-height:1.7}
 .doc .lp-list small{font-size:13px;color:#5F7284;margin-top:auto;padding-top:4px}
-.doc .lp-list small a{margin-right:10px;font-weight:700}
+.doc .lp-list small{display:flex;flex-wrap:wrap;gap:4px 12px}
+.doc .lp-list small a{font-weight:700}
