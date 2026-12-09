@@ -23,26 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap">
 <link rel="stylesheet" href="../../shisa/shisa.css?v=20261202a">
-<style>
-/* このページだけの足し算(文書の形は shisa.css の page-doc を借りる) */
-.doc figure{margin:20px 0 4px}
-.doc figure img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 0 0 1px rgba(23,48,77,.14)}
-.doc figcaption{margin-top:8px;font-size:13px;color:#5F7284}
-.doc .cost{font-size:22px;font-weight:900;margin:16px 0 0}
-.doc .cost small{display:inline;position:static;font-size:13px;font-weight:400;margin-left:4px;color:#5F7284}
-.doc .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.doc .row .btn.sub{background:#fff;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
-.doc ol li{margin:6px 0}
-.doc .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
-@media (max-width:640px){.doc .pair{grid-template-columns:1fr}}
-.doc .pair a{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px rgba(23,48,77,.14);color:inherit;text-decoration:none}
-.doc .pair a:hover{box-shadow:0 0 0 2px rgba(23,48,77,.4)}
-.doc .pair b{font-size:15px}
-.doc .pair q{quotes:"「" "」";align-self:flex-start;background:#EEF2F5;border-radius:12px 12px 12px 2px;padding:6px 12px;font-size:14px}
-.doc .pair small{font-size:13px;color:#5F7284}
-.doc .pair small:last-child{margin-top:auto}
-.doc kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;background:#EEF2F5;border-radius:4px;padding:1px 6px;word-break:break-all}
-</style>
+<link rel="stylesheet" href="../lp.css?v=20261209">
 </head>
 <body class="page-doc">
 <header class="top"><div class="wrap"><a class="name" href="../../#ec-cube-plugins">EC-CUBE プラグイン</a><a class="lab" href="../../">うみうしラボ</a></div></header>
@@ -83,9 +64,9 @@
   <div class="glass">
     <p>同じお店に入っていれば、設定なしでつながります。</p>
     <div class="pair">
-      <a href="https://www.ec-cube.net/products/detail.php?product_id=3733"><b>マネーフォワード クラウド会計 連携</b><q>今月の仕訳で、送り漏れはある?</q><q>注文番号 1234 は、どの仕訳に入った?</q><small>49,800 円(税込) ストアで見る →</small></a>
-      <a href="https://www.ec-cube.net/products/detail.php?product_id=3730"><b>返品申請</b><q>対応待ちの返品は何件?</q><q>今月、返品が多い商品と理由は?</q><small>19,800 円(税込) ストアで見る →</small></a>
-      <a href="https://www.ec-cube.net/products/detail.php?product_id=3736"><b>AIO</b><q>先週、ChatGPT や Claude はどれくらい来た?</q><q>商品フィードで止まっている商品はある?</q><small>19,800 円(税込) ストアで見る →</small></a>
+      <a href="../accounting-link/"><b>マネーフォワード クラウド会計 連携</b><q>今月の仕訳で、送り漏れはある?</q><q>注文番号 1234 は、どの仕訳に入った?</q><small>49,800 円(税込) くわしく →</small></a>
+      <a href="../refund-request/"><b>返品申請</b><q>対応待ちの返品は何件?</q><q>今月、返品が多い商品と理由は?</q><small>19,800 円(税込) くわしく →</small></a>
+      <a href="../aio/"><b>AIO</b><q>先週、ChatGPT や Claude はどれくらい来た?</q><q>商品フィードで止まっている商品はある?</q><small>19,800 円(税込) くわしく →</small></a>
       <a href="https://www.ec-cube.net/products/detail.php?product_id=3740"><b>置くだけレコメンド</b><q>この商品と一緒に買われているものは?</q><small>14,800 円(税込) ストアで見る →</small></a>
       <a href="https://www.ec-cube.net/products/detail.php?product_id=3751"><b>問い合わせの受信箱</b><q>返事を待たせている問い合わせは?</q><q>この問い合わせに、返事の下書きを書いて</q><small>下書きを置くだけで、お客様には送りません</small><small>9,800 円(税込) ストアで見る →</small></a>
       <a href="https://www.ec-cube.net/products/detail.php?product_id=3750"><b>レビュー</b><q>星が低いレビューを、理由ごとにまとめて</q><small>9,800 円(税込) ストアで見る →</small></a>
@@ -114,7 +95,7 @@
       <li>デモのお店の管理画面が開きます(開かないときは、追加したコネクタの「接続」を押します)。ログイン ID <kbd>admin</kbd>、パスワード <kbd>password</kbd> でログインし、見せる範囲を選んで「許可する」を押します。</li>
       <li>チャットの画面で「+」→「コネクタ」から EC-CUBE デモ をオンにして、「今日やることは?」と聞いてみてください。</li>
     </ol>
-    <p>デモのお店は毎日 4:00 に元に戻ります。そのあとは、もう一度「接続」から許可し直してください。Claude の無料プランでは、カスタムコネクタは 1 つまでです。試し終わったら、Claude の設定からこのコネクタを外せます。</p>
+    <p>デモのお店は毎日 4:00 と、30 分使われなかったときに元に戻ります。そのあとは、もう一度「接続」から許可し直してください。Claude の無料プランでは、カスタムコネクタは 1 つまでです。試し終わったら、Claude の設定からこのコネクタを外せます。</p>
     <p>ChatGPT・Microsoft Copilot・Muse でも同じようにつなげます。お店に入れると、管理画面の「設定 → AI アシスタント連携」に、選んだ AI ごとの手順が出ます。</p>
     <figure><img src="./connect.webp" width="1400" height="586" alt="プラグインの設定画面。ChatGPT・Copilot・Claude・Muse から使っている AI を選ぶと、つなぐ手順と、お店の URL のコピーボタンが出る" loading="lazy"><figcaption>お店に入れたあとの設定画面。使っている AI を選ぶと、その AI での手順が出ます。</figcaption></figure>
   </div>

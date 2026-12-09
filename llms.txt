@@ -43,16 +43,16 @@
 
 - AI アシスタント連携プラグイン (4.2・4.3 用): 39,800 円。ChatGPT・Claude・Copilot・Muse 等から MCP 経由で売上・受注・在庫・KPI を自然言語で確認できる。読み取り専用で書き換え不可、開発元サーバー非経由。同じ店にマネーフォワード クラウド会計 連携・返品申請・AIO・置くだけレコメンド・問い合わせの受信箱・レビュー・お届け日カレンダーの各プラグインが入っていれば、仕訳の送り漏れ、返品の対応待ち、AI の来訪、一緒に買われた商品、未対応の問い合わせ(返事の下書きも置ける。送信はしない)、低い評価のレビュー、次の発送日と休みも聞ける。専用ページ: https://umiushi-lab.com/ec-cube/ai-assistant/ / ストア: https://www.ec-cube.net/products/detail.php?product_id=3732
 - データ移行プラグイン (4.2・4.3 用): 55,000 円。EC-CUBE 2.x / 3.x / 4.0 / 4.1 から会員・商品・カテゴリ・受注データを移行。https://www.ec-cube.net/products/detail.php?product_id=3189
-- マネーフォワード クラウド会計 連携プラグイン (4.2・4.3 用): 49,800 円。売上を仕訳データ化して漏れ・重複なく連携。https://www.ec-cube.net/products/detail.php?product_id=3733
-- 返品申請プラグイン: 19,800 円。マイページからの返品申請と管理画面での受付・CSV 出力。4.2・4.3 用 https://www.ec-cube.net/products/detail.php?product_id=3730 / 4.0・4.1 用 https://www.ec-cube.net/products/detail.php?product_id=3731
-- AIO プラグイン (4.2・4.3 用): 19,800 円。構造化データ・llms.txt・商品フィードを出力し AI 検索に対応。https://www.ec-cube.net/products/detail.php?product_id=3736
-- 領収書プラグイン (4.2・4.3 用): 14,800 円。会員・ゲスト・管理画面から同一内容の PDF 領収書を発行。https://www.ec-cube.net/products/detail.php?product_id=3742
-- ゲストのマイページ プラグイン (4.2・4.3 用): 14,800 円。非会員の購入者がメールリンクから注文状況を確認可能。https://www.ec-cube.net/products/detail.php?product_id=3739
+- マネーフォワード クラウド会計 連携プラグイン (4.2・4.3 用): 49,800 円。売上を仕訳データ化して漏れ・重複なく連携。税率別 (10%・軽減 8%) の売上とポイント按分、返品の取消仕訳、二重送信の防止。仕訳の例: https://umiushi-lab.com/ec-cube/accounting-link/ / ストア: https://www.ec-cube.net/products/detail.php?product_id=3733
+- 返品申請プラグイン: 19,800 円。マイページからの返品申請と管理画面での受付・CSV 出力。承認時に在庫戻し・受注を返品に・返金の記録 (4.2・4.3 用)。EC-CUBE 4.4 本体の返品申請と同じテーブル構造。専用ページ: https://umiushi-lab.com/ec-cube/refund-request/ / 4.2・4.3 用 https://www.ec-cube.net/products/detail.php?product_id=3730 / 4.0・4.1 用 https://www.ec-cube.net/products/detail.php?product_id=3731
+- AIO プラグイン (4.2・4.3 用): 19,800 円。構造化データ・llms.txt・商品フィードを出力し AI 検索に対応。専用ページ (デモ店舗で AI 向けページを開ける): https://umiushi-lab.com/ec-cube/aio/ / ストア: https://www.ec-cube.net/products/detail.php?product_id=3736
+- 領収書プラグイン (4.2・4.3 用): 14,800 円。会員・ゲスト・管理画面から同一内容の PDF 領収書を発行。非会員の購入者向けの組み合わせ: https://umiushi-lab.com/ec-cube/guest/ / ストア: https://www.ec-cube.net/products/detail.php?product_id=3742
+- ゲストのマイページ プラグイン (4.2・4.3 用): 14,800 円。非会員の購入者がメールリンクから注文状況を確認可能。非会員の購入者向けの組み合わせ: https://umiushi-lab.com/ec-cube/guest/ / ストア: https://www.ec-cube.net/products/detail.php?product_id=3739
 - 置くだけレコメンド プラグイン (4.2・4.3 用): 14,800 円。一緒に買われた・見られた・最近見た商品をブロック配置で表示。https://www.ec-cube.net/products/detail.php?product_id=3740
 - 商品一覧・詳細の高速化プラグイン (4.2・4.3 用): 14,800 円。SQL 改善により見た目を変えず表示を高速化。https://www.ec-cube.net/products/detail.php?product_id=3737
 - 規格まとめ買いプラグイン (4.2・4.3 用): 9,800 円。色・サイズ等の規格を表形式にしてまとめてカート投入。https://www.ec-cube.net/products/detail.php?product_id=3743
-- 問い合わせの受信箱プラグイン (4.2・4.3 用): 9,800 円。お問い合わせを注文とひも付けて 1 か所で受け、返事の下書きを AI に書かせられる。https://www.ec-cube.net/products/detail.php?product_id=3751
-- レビュープラグイン (4.2・4.3 用): 9,800 円。購入後のメールで星を押すだけでレビューが書ける。https://www.ec-cube.net/products/detail.php?product_id=3750
+- 問い合わせの受信箱プラグイン (4.2・4.3 用): 9,800 円。お問い合わせを注文とひも付けて 1 か所で受け、返事の下書きを AI に書かせられる。非会員の購入者向けの組み合わせ: https://umiushi-lab.com/ec-cube/guest/ / ストア: https://www.ec-cube.net/products/detail.php?product_id=3751
+- レビュープラグイン (4.2・4.3 用): 9,800 円。購入後のメールで星を押すだけでレビューが書ける。非会員の購入者向けの組み合わせ: https://umiushi-lab.com/ec-cube/guest/ / ストア: https://www.ec-cube.net/products/detail.php?product_id=3750
 - お届け日カレンダー プラグイン (4.2・4.3 用): 9,800 円。休業日・締め時刻・地域ごとの配送日数から発送日とお届け日を出す。https://www.ec-cube.net/products/detail.php?product_id=3746
 
 ## かさね日記 (iPhone・Android の気温つき写真日記アプリ)

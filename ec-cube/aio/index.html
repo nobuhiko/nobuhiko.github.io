@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIO プラグイン for EC-CUBE 4.2 / 4.3 | ChatGPT・Claude にお店を正しく読んでもらう | うみうしラボ</title>
+<meta name="description" content="EC-CUBE の商品を、AI が読む形(llms.txt・商品ごとの Markdown・商品フィード)でも出すプラグイン。デモのお店で、AI が読むページを実際に開けます。買い切り 19,800 円(税込)。">
+<meta property="og:title" content="AIO プラグイン for EC-CUBE 4.2 / 4.3">
+<meta property="og:description" content="EC-CUBE の商品を、AI が読む形でも出す。デモのお店で、AI が読むページを実際に開けます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://umiushi-lab.com/ec-cube/aio/">
+<meta property="og:site_name" content="うみうしラボ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://umiushi-lab.com/ec-cube/aio/feed.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://umiushi-lab.com/ec-cube/aio/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"AIO プラグイン for EC-CUBE 4.2 / 4.3","applicationCategory":"BusinessApplication","operatingSystem":"EC-CUBE 4.2, EC-CUBE 4.3","description":"EC-CUBE の商品を、AI が読む形(構造化データ・llms.txt・商品ごとの Markdown・商品フィード)でも出すプラグイン。","url":"https://umiushi-lab.com/ec-cube/aio/","image":"https://umiushi-lab.com/ec-cube/aio/feed.webp","offers":{"@type":"Offer","price":"19800","priceCurrency":"JPY","url":"https://www.ec-cube.net/products/detail.php?product_id=3736"},"publisher":{"@type":"Organization","name":"合同会社うみうしラボ","url":"https://umiushi-lab.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"うみうしラボ","item":"https://umiushi-lab.com/"},{"@type":"ListItem","position":2,"name":"EC-CUBE プラグイン","item":"https://umiushi-lab.com/#ec-cube-plugins"},{"@type":"ListItem","position":3,"name":"AIO プラグイン","item":"https://umiushi-lab.com/ec-cube/aio/"}]}]}
+</script>
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon-32.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="../../shisa/shisa.css?v=20261202a">
+<link rel="stylesheet" href="../lp.css?v=20261209">
+</head>
+<body class="page-doc">
+<header class="top"><div class="wrap"><a class="name" href="../../#ec-cube-plugins">EC-CUBE プラグイン</a><a class="lab" href="../../">うみうしラボ</a></div></header>
+<main class="doc"><div class="wrap">
+<h1>AI にも読める形で、お店を出す</h1>
+  <p class="lead">AIO プラグイン for EC-CUBE 4.2 / 4.3。ChatGPT や Claude がお店を調べに来たとき、商品・価格・在庫・送料を取り違えずに読める形でも出します。</p>
+  <p class="cost">19,800 円<small>(税込)・買い切り、月額なし</small></p>
+  <p class="row"><a class="btn" href="https://www.ec-cube.net/products/detail.php?product_id=3736">オーナーズストアで見る</a><a class="btn sub" href="#demo">デモのお店で開いてみる</a></p>
+
+  <h2>同じ商品を、AI はこう読みます</h2>
+  <div class="lp-flow">
+    <div class="lp-sheet">
+      <h3>人が見る商品ページ</h3>
+      <dl>
+        <dt><b>彩のジェラートCUBE</b></dt><dd></dd>
+        <dt>フレーバー</dt><dd>バニラ ▾</dd>
+        <dt>サイズ</dt><dd>64cm × 64cm ▾</dd>
+        <dt class="sum">価格</dt><dd class="sum">5,500 円〜</dd>
+      </dl>
+    </div>
+    <i aria-hidden="true">→</i>
+    <div class="lp-sheet">
+      <h3>AI が読むページ <kbd>/aio/products/1.md</kbd></h3>
+<pre>
+| 規格           | 価格      | 在庫 |
+| バニラ / 64cm  | 121,000 円 | あり |
+| 抹茶 / 32mm    | 53,900 円  | あり |
+| チョコ / 16mm  | 5,500 円   | あり |
+
+## 一緒に買われている商品
+## レビュー  星 4.7(3 件)</pre>
+    </div>
+  </div>
+  <p><small>規格を選ばないと分からない価格と在庫を、表にして渡します。公開するのは、店頭で誰でも見られる情報だけです。</small></p>
+
+  <h2 id="demo">デモのお店で開いてみる</h2>
+  <div class="pair">
+    <a href="https://ec-cube-demo43.umiushi-lab.com/llms.txt"><b>llms.txt</b><span>お店の入口。商品・送料・支払いへの道案内</span><small><kbd>/llms.txt</kbd> →</small></a>
+    <a href="https://ec-cube-demo43.umiushi-lab.com/aio/products/1.md"><b>商品 1 件</b><span>規格ごとの価格と在庫、一緒に買われている商品、レビュー</span><small><kbd>/aio/products/1.md</kbd> →</small></a>
+    <a href="https://ec-cube-demo43.umiushi-lab.com/aio/shop.md"><b>お買い物の決まり</b><span>送料・お支払い・返品</span><small><kbd>/aio/shop.md</kbd> →</small></a>
+    <a href="https://ec-cube-demo43.umiushi-lab.com/aio/feed/google.xml"><b>商品フィード(Google)</b><span>規格ごとに 1 行</span><small><kbd>/aio/feed/google.xml</kbd> →</small></a>
+  </div>
+  <p><small>管理画面(ID <kbd>admin</kbd>、パスワード <kbd>password</kbd>)の「設定 → AI 対策(AIO)」で、点検の結果と AI の来訪も見られます。デモのお店は毎日 4:00 と、30 分使われなかったときに元に戻ります。</small></p>
+
+  <h2>商品フィードは、URL を貼るだけ</h2>
+  <figure><img src="./feed.webp" width="1400" height="367" alt="管理画面の商品フィード。Google・Meta・LINE ヤフー・ChatGPT などの AI の 4 枚のカードに、出す商品の数、URL のコピーボタン、止まっている商品の数が並ぶ" loading="lazy"><figcaption>出し先ごとに、URL と「止まっている」商品が出ます。</figcaption></figure>
+
+  <h2>入れた直後から動くもの</h2>
+  <div class="lp-two">
+    <div><h3><span class="tag ok">オン</span> 入れるだけ</h3><ul><li>商品ページの構造化データ</li><li>購入フォームの入力欄の目印</li><li>llms.txt と AI 向けのページ</li><li>商品フィード(Google・Meta・LINE ヤフー・ACP)</li><li>AI の来訪の記録</li></ul></div>
+    <div><h3><span class="tag new">オフ</span> 選んでオンに</h3><ul><li>お客様の AI からの問い合わせ(<kbd>/mcp/shop</kbd>)</li><li>カートに入れた状態で開くリンク</li></ul><p><small>テンプレートは書き換えません。デザインを直したお店でも、そのまま効きます。</small></p></div>
+  </div>
+
+  <h2>しないこと</h2>
+  <ul>
+    <li>AI による注文と支払い(カートに入れるところまで)</li>
+    <li>AI の答えにお店が出ることの約束</li>
+    <li>Cloudflare などのボット対策が AI を止めていないかの確認(それぞれの管理画面で)</li>
+  </ul>
+
+  <h2>ほかのプラグインと一緒に入れると</h2>
+  <div class="pair">
+    <a href="https://www.ec-cube.net/products/detail.php?product_id=3740"><b>置くだけレコメンド</b><span>AI にも「一緒に買われている商品」を伝える</span><small>14,800 円(税込) ストアで見る →</small></a>
+    <a href="https://www.ec-cube.net/products/detail.php?product_id=3750"><b>レビュー</b><span>星と感想を AI 検索に渡す</span><small>9,800 円(税込) ストアで見る →</small></a>
+    <a href="https://www.ec-cube.net/products/detail.php?product_id=3746"><b>お届け日カレンダー</b><span>商品フィードの発送までの日数を、カレンダーどおりに</span><small>9,800 円(税込) ストアで見る →</small></a>
+    <a href="../ai-assistant/"><b>AI アシスタント連携</b><q>先週、ChatGPT や Claude はどれくらい来た?</q><q>商品フィードで止まっている商品はある?</q><small>39,800 円(税込) くわしく →</small></a>
+  </div>
+
+  <h2>動く環境</h2>
+  <ul>
+    <li><b>EC-CUBE:</b> 4.2 系・4.3 系(4.3.1-p1 と 4.2.3-p2 で確認)</li>
+    <li><b>お店が https で公開されていること</b></li>
+  </ul>
+
+  <h2>入れてみる</h2>
+  <p class="row"><a class="btn" href="https://www.ec-cube.net/products/detail.php?product_id=3736">オーナーズストアで見る</a><a class="btn sub" href="../../#ec-cube-plugins">ほかの EC-CUBE プラグイン</a></p>
+</div></main>
+<footer class="foot"><div class="wrap"><span>© 2026 <a href="../../">合同会社うみうしラボ</a></span><span><a href="../../tokushoho.html">特定商取引法に基づく表記</a></span></div></footer>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YYZQDTEPR0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YYZQDTEPR0');</script>
+</body>
+</html>

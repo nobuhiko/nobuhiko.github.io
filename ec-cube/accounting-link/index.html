@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>マネーフォワード クラウド会計 連携プラグイン for EC-CUBE 4.2 / 4.3 | 売上を仕訳にして送る | うみうしラボ</title>
+<meta name="description" content="EC-CUBE の注文が、マネーフォワード クラウド会計でどんな仕訳になるかを例で見せます。軽減税率とポイントの按分、返品の取消の仕訳、二重に送らないしくみ。買い切り 49,800 円(税込)。">
+<meta property="og:title" content="マネーフォワード クラウド会計 連携プラグイン for EC-CUBE 4.2 / 4.3">
+<meta property="og:description" content="EC-CUBE の注文が、マネーフォワード クラウド会計でどんな仕訳になるか。軽減税率とポイントの按分、返品の取消、二重に送らないしくみ。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://umiushi-lab.com/ec-cube/accounting-link/">
+<meta property="og:site_name" content="うみうしラボ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://umiushi-lab.com/ec-cube/accounting-link/connect.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://umiushi-lab.com/ec-cube/accounting-link/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"マネーフォワード クラウド会計 連携プラグイン for EC-CUBE 4.2 / 4.3","applicationCategory":"BusinessApplication","operatingSystem":"EC-CUBE 4.2, EC-CUBE 4.3","description":"EC-CUBE の売上を仕訳にして、マネーフォワード クラウド会計へ送るプラグイン。軽減税率とポイントの按分、返品の取消の仕訳、二重送信の防止。","url":"https://umiushi-lab.com/ec-cube/accounting-link/","image":"https://umiushi-lab.com/ec-cube/accounting-link/connect.webp","offers":{"@type":"Offer","price":"49800","priceCurrency":"JPY","url":"https://www.ec-cube.net/products/detail.php?product_id=3733"},"publisher":{"@type":"Organization","name":"合同会社うみうしラボ","url":"https://umiushi-lab.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"うみうしラボ","item":"https://umiushi-lab.com/"},{"@type":"ListItem","position":2,"name":"EC-CUBE プラグイン","item":"https://umiushi-lab.com/#ec-cube-plugins"},{"@type":"ListItem","position":3,"name":"マネーフォワード クラウド会計 連携プラグイン","item":"https://umiushi-lab.com/ec-cube/accounting-link/"}]}]}
+</script>
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon-32.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="../../shisa/shisa.css?v=20261202a">
+<link rel="stylesheet" href="../lp.css?v=20261209">
+</head>
+<body class="page-doc">
+<header class="top"><div class="wrap"><a class="name" href="../../#ec-cube-plugins">EC-CUBE プラグイン</a><a class="lab" href="../../">うみうしラボ</a></div></header>
+<main class="doc"><div class="wrap">
+<h1>EC-CUBE の売上を、マネーフォワードの仕訳に</h1>
+  <p class="lead">マネーフォワード クラウド会計 連携プラグイン for EC-CUBE 4.2 / 4.3。発送した注文を仕訳にして、マネーフォワード クラウド会計へ送ります。</p>
+  <p class="cost">49,800 円<small>(税込)・買い切り、月額なし</small></p>
+  <p class="row"><a class="btn" href="https://www.ec-cube.net/products/detail.php?product_id=3733">オーナーズストアで見る</a><a class="btn sub" href="#example">仕訳の例を見る</a></p>
+
+  <h2 id="example">1 件の注文が、この仕訳になります</h2>
+  <div class="lp-flow">
+    <div class="lp-sheet">
+      <h3>EC-CUBE の注文</h3>
+      <dl>
+        <dt>Tシャツ 1,650 円 × 2 <span class="tag">10%</span></dt><dd>3,300</dd>
+        <dt>コーヒー豆 <span class="tag">軽減 8%</span></dt><dd>1,080</dd>
+        <dt>送料 <span class="tag">10%</span></dt><dd>550</dd>
+        <dt>ポイント利用</dt><dd class="minus">−100</dd>
+        <dt class="sum">合計(クレジットカード)</dt><dd class="sum">4,830</dd>
+      </dl>
+    </div>
+    <i aria-hidden="true">→</i>
+    <div class="lp-sheet">
+      <h3>マネーフォワードの仕訳</h3>
+      <div class="lp-journal">
+        <div><h4>借方</h4><p>売掛金<b>4,830</b><small>補助科目: クレジットカード</small></p></div>
+        <div><h4>貸方</h4><p>売上高<b>3,771</b><small>課税売上 10%</small></p><p>売上高<b>1,059</b><small>課税売上 (軽)8%</small></p></div>
+      </div>
+    </div>
+  </div>
+  <p><small>ポイントは税率ごとの額で分けて引きます(10% から 79 円、8% から 21 円)。金額は税込で送り、消費税はマネーフォワードが税区分から計算します。</small></p>
+
+  <h2>返品は、承認した日に逆の仕訳</h2>
+  <div class="lp-flow">
+    <div class="lp-sheet">
+      <h3>返品を承認</h3>
+      <dl>
+        <dt>Tシャツ 1,650 円 × 1 <span class="tag">10%</span></dt><dd>1,650</dd>
+      </dl>
+    </div>
+    <i aria-hidden="true">→</i>
+    <div class="lp-sheet">
+      <h3>取消の仕訳</h3>
+      <div class="lp-journal">
+        <div><h4>借方</h4><p>売上高<b>1,650</b><small>課税売上-返還等 10%</small></p></div>
+        <div><h4>貸方</h4><p>売掛金<b>1,650</b><small>補助科目: クレジットカード</small></p></div>
+      </div>
+    </div>
+  </div>
+  <p><small>一部の返品は<a href="../refund-request/">返品申請プラグイン</a>から。注文ごとのキャンセルは、このプラグインだけで取り消します。</small></p>
+
+  <h2>何度送っても、二重になりません</h2>
+  <div class="lp-steps"><span class="tag new">未送信</span><i>→</i><span class="tag ok">送信済み</span></div>
+  <div class="lp-steps"><span>あとで受注を直す</span><i>→</i><span class="tag warn">変更あり</span><i>→</i><span>前の仕訳を消して送り直す</span><i>→</i><span class="tag ok">送信済み</span></div>
+  <p><small>送信の途中で切れた仕訳は、自動では送り直しません。仕訳のメモの目印(<kbd>EC-CUBE 2026-12-01|sale|4</kbd>)でマネーフォワードを探して、入っていたかを選びます。</small></p>
+
+  <h2>つなぐのは、API キーを貼るだけ</h2>
+  <figure><img src="./connect.webp" width="1400" height="297" alt="プラグインの設定画面。1 アプリポータルで API キーを新規登録、2「事業者情報」「クラウド会計・確定申告」を選ぶ、3 キーを貼って登録、の 3 つの手順と API キーの入力欄" loading="lazy"></figure>
+  <div class="lp-two">
+    <div><h3>読み込んで合わせるもの</h3><ul><li>事業者と課税形式</li><li>勘定科目と補助科目</li><li>税区分</li></ul></div>
+    <div><h3>簡易課税のお店</h3><ul><li>事業区分を選ぶと、<kbd>課税売上 10% 二種</kbd> の形で送ります</li><li>マネーフォワードと食い違えば、送る前に止めます</li></ul></div>
+  </div>
+
+  <h2>作るもの・作らないもの</h2>
+  <div class="lp-two">
+    <div><h3>作る</h3><ul><li>売上(発送日・注文日・入金日から選ぶ)</li><li>キャンセル・返品の取消</li><li>取込用の CSV(API を使わないとき)</li></ul></div>
+    <div><h3>作らない</h3><ul><li>入金の消し込み</li><li>決済手数料</li><li>仕入</li></ul><p><small>マネーフォワードの銀行明細・決済サービスの連携で片付けます。</small></p></div>
+  </div>
+
+  <h2>ほかのプラグインと一緒に入れると</h2>
+  <div class="pair">
+    <a href="../refund-request/"><b>返品申請</b><span>承認した返品を、取消の仕訳にする</span><small>19,800 円(税込) くわしく →</small></a>
+    <a href="../ai-assistant/"><b>AI アシスタント連携</b><q>今月の仕訳で、送り漏れはある?</q><q>注文番号 1234 は、どの仕訳に入った?</q><small>39,800 円(税込) くわしく →</small></a>
+  </div>
+
+  <h2>動く環境</h2>
+  <ul>
+    <li><b>EC-CUBE:</b> 4.2 系・4.3 系(4.3.1-p1 と 4.2.3 で確認)</li>
+    <li><b>会計:</b> マネーフォワード クラウド会計(法人)・クラウド確定申告(個人)。freee・弥生は <a href="mailto:info@umiushi-lab.com">ご相談ください</a></li>
+    <li><b>自動で送る:</b> cron で毎日(昨日までの 7 日分を作り直して送る)</li>
+  </ul>
+
+  <h2>入れてみる</h2>
+  <p class="row"><a class="btn" href="https://www.ec-cube.net/products/detail.php?product_id=3733">オーナーズストアで見る</a><a class="btn sub" href="../../#ec-cube-plugins">ほかの EC-CUBE プラグイン</a></p>
+</div></main>
+<footer class="foot"><div class="wrap"><span>© 2026 <a href="../../">合同会社うみうしラボ</a></span><span><a href="../../tokushoho.html">特定商取引法に基づく表記</a></span></div></footer>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YYZQDTEPR0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YYZQDTEPR0');</script>
+</body>
+</html>

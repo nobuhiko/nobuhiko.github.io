@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>返品申請プラグイン for EC-CUBE 4.0〜4.3 | 4.4 の本体と同じ返品申請を、いまのお店に | うみうしラボ</title>
+<meta name="description" content="EC-CUBE 4.4 の本体に入る返品申請を、4.0〜4.3 のお店で。申し込みから承認、在庫の戻しと返金の記録までの流れと、4.4 へ移るときのテーブルの対応。買い切り 19,800 円(税込)。">
+<meta property="og:title" content="返品申請プラグイン for EC-CUBE 4.0〜4.3">
+<meta property="og:description" content="EC-CUBE 4.4 の本体に入る返品申請を、4.0〜4.3 のお店で。申し込みから承認、在庫の戻しと返金の記録まで。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://umiushi-lab.com/ec-cube/refund-request/">
+<meta property="og:site_name" content="うみうしラボ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://umiushi-lab.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://umiushi-lab.com/ec-cube/refund-request/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"返品申請プラグイン for EC-CUBE 4.0〜4.3","applicationCategory":"BusinessApplication","operatingSystem":"EC-CUBE 4.0, EC-CUBE 4.1, EC-CUBE 4.2, EC-CUBE 4.3","description":"EC-CUBE 4.4 の本体に入る返品申請を、4.0〜4.3 のお店で使えるようにするプラグイン。","url":"https://umiushi-lab.com/ec-cube/refund-request/","offers":[{"@type":"Offer","name":"4.2・4.3 用","price":"19800","priceCurrency":"JPY","url":"https://www.ec-cube.net/products/detail.php?product_id=3730"},{"@type":"Offer","name":"4.0・4.1 用","price":"19800","priceCurrency":"JPY","url":"https://www.ec-cube.net/products/detail.php?product_id=3731"}],"publisher":{"@type":"Organization","name":"合同会社うみうしラボ","url":"https://umiushi-lab.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"うみうしラボ","item":"https://umiushi-lab.com/"},{"@type":"ListItem","position":2,"name":"EC-CUBE プラグイン","item":"https://umiushi-lab.com/#ec-cube-plugins"},{"@type":"ListItem","position":3,"name":"返品申請プラグイン","item":"https://umiushi-lab.com/ec-cube/refund-request/"}]}]}
+</script>
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon-32.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="../../shisa/shisa.css?v=20261202a">
+<link rel="stylesheet" href="../lp.css?v=20261209">
+</head>
+<body class="page-doc">
+<header class="top"><div class="wrap"><a class="name" href="../../#ec-cube-plugins">EC-CUBE プラグイン</a><a class="lab" href="../../">うみうしラボ</a></div></header>
+<main class="doc"><div class="wrap">
+<h1>4.4 の返品申請を、いまの EC-CUBE で</h1>
+  <p class="lead">返品申請プラグイン for EC-CUBE 4.0〜4.3。EC-CUBE 4.4 の本体に入る返品申請と同じ形で、お客様の申し込みから承認後の片付けまでを管理画面にまとめます。</p>
+  <p class="cost">19,800 円<small>(税込)・買い切り、月額なし</small></p>
+  <p class="row"><a class="btn" href="https://www.ec-cube.net/products/detail.php?product_id=3730">ストアで見る(4.2・4.3)</a><a class="btn sub" href="https://www.ec-cube.net/products/detail.php?product_id=3731">ストアで見る(4.0・4.1)</a></p>
+
+  <h2>申し込みから、片付けまで</h2>
+  <ol class="lp-path">
+    <li><b>申し込む<span class="who">お客様</span></b>マイページの注文から、明細ごとに<small>数・理由・写真や動画</small></li>
+    <li><b>受け取る<span class="who">お店</span></b>メールと「受注管理 → 返品申請」に届く<small>検索・CSV・店のメモ</small></li>
+    <li><b>決める<span class="who">お店</span></b>承認 / 却下 / 追加情報を頼む<small>お客様にメールが届く</small></li>
+    <li><b>片付ける<span class="who">お店</span></b>承認と一緒に、在庫・受注・返金の記録<small>4.2・4.3 用</small></li>
+  </ol>
+  <div class="lp-steps"><span class="tag new">新規申請</span><i>→</i><span class="tag">処理中</span><i>→</i><span class="tag ok">承認済</span><span class="tag">却下</span><span class="tag warn">追加情報依頼</span></div>
+  <p><small>状態の名前と移り方は、4.4 の本体と同じです。</small></p>
+
+  <h2>承認するとき、一緒にやること <span class="tag">4.2・4.3 用</span></h2>
+  <div class="lp-two">
+    <div><h3><span class="tag ok">する</span></h3><ul><li><b>在庫を戻す</b>(「再販する」に印をつけた数だけ)</li><li><b>受注を「返品」に</b>(全部返したとき。ポイントも本体どおり戻る)</li><li><b>送料を返すか選ぶ</b>(全部返したとき)</li><li><b>返金の記録</b>(額・日・方法を、受注のメモにも)</li></ul></div>
+    <div><h3><span class="tag new">しない</span></h3><ul><li>カードの取消などの返金そのもの</li><li>受注の金額の書き換え</li></ul><p><small>お金が動く操作は、決済の管理画面で行います。</small></p></div>
+  </div>
+
+  <h2 id="demo">デモのお店で、両側を試す</h2>
+  <div class="lp-two">
+    <div><h3>お客様として</h3><ol><li><a href="https://ec-cube-demo43.umiushi-lab.com/mypage/login">マイページにログイン</a>(<kbd>demo@example.com</kbd> / <kbd>password</kbd>)</li><li>ご注文履歴 → 発送済みの注文の「詳細」</li><li>商品の横の「返品を申し込む」</li></ol></div>
+    <div><h3>お店として</h3><ol><li><a href="https://ec-cube-demo43.umiushi-lab.com/admin/">管理画面にログイン</a>(<kbd>admin</kbd> / <kbd>password</kbd>)</li><li>受注管理 → 返品申請</li><li>いま出した申請を「承認済」にして、返品の処理を登録</li></ol></div>
+  </div>
+  <p><small>デモのお店は毎日 4:00 と、30 分使われなかったときに元に戻ります。メールは送られません。</small></p>
+
+  <h2>4.4 に上げるとき、そのまま移せます</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>このプラグイン</th><th>4.4 の本体</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>plg_refund_request</kbd></td><td><kbd>dtb_refund_request</kbd>(列は同じ)</td></tr>
+      <tr><td><kbd>plg_refund_request_file</kbd></td><td><kbd>dtb_refund_request_file</kbd>(列は同じ)</td></tr>
+      <tr><td><kbd>plg_refund_request_status</kbd></td><td><kbd>mtb_refund_request_status</kbd>(ID 1〜5 も同じ)</td></tr>
+      <tr><td><kbd>dtb_product.refund_allowed</kbd></td><td>同じ列</td></tr>
+    </tbody>
+  </table></div>
+  <p><small>4.4 は 2026-12-03 時点で開発中の版です。正式版で本体の列が変わったら、ここも直します。</small></p>
+
+  <h2>4.4 の本体より、少し多くできること</h2>
+  <ul>
+    <li>受付期間を決める(発送日から何日まで)</li>
+    <li>商品ごとに、受け付けるかを選ぶ</li>
+    <li>注文した数より多くは申し込めない</li>
+    <li>添付ファイルは公開フォルダの外に置く</li>
+  </ul>
+
+  <h2>2 つの版</h2>
+  <div class="lp-two">
+    <div><h3>4.2・4.3 用</h3><ul><li>上の全部</li><li>会員でないお客様も申し込める(ゲストのマイページと一緒に)</li><li>AI アシスタントから聞ける</li></ul><p><a href="https://www.ec-cube.net/products/detail.php?product_id=3730">ストアで見る →</a></p></div>
+    <div><h3>4.0・4.1 用</h3><ul><li>申し込み・受付・状態の管理・CSV</li><li>4.4 と同じデータの形</li><li>在庫・受注・返金は、承認のあと受注の編集で</li></ul><p><a href="https://www.ec-cube.net/products/detail.php?product_id=3731">ストアで見る →</a></p></div>
+  </div>
+
+  <h2>ほかのプラグインと一緒に入れると</h2>
+  <p><small>4.2・4.3 用のみ。</small></p>
+  <div class="pair">
+    <a href="../guest/"><b>ゲストのマイページ</b><span>会員でないお客様も申し込める</span><small>14,800 円(税込) くわしく →</small></a>
+    <a href="https://www.ec-cube.net/products/detail.php?product_id=3742"><b>領収書</b><span>返品した分を引いて出す</span><small>14,800 円(税込) ストアで見る →</small></a>
+    <a href="../accounting-link/"><b>マネーフォワード クラウド会計 連携</b><span>承認した返品を、取消の仕訳にする</span><small>49,800 円(税込) くわしく →</small></a>
+    <a href="../ai-assistant/"><b>AI アシスタント連携</b><q>対応待ちの返品は何件?</q><q>今月、返品が多い商品と理由は?</q><small>39,800 円(税込) くわしく →</small></a>
+    <a href="https://www.ec-cube.net/products/detail.php?product_id=3751"><b>問い合わせの受信箱</b><span>返品の申請も、問い合わせと同じ箱に入る</span><small>9,800 円(税込) ストアで見る →</small></a>
+    <a href="https://www.ec-cube.net/products/detail.php?product_id=3750"><b>レビュー</b><span>低い評価の横に、返品の理由が出る</span><small>9,800 円(税込) ストアで見る →</small></a>
+  </div>
+
+  <h2>動く環境</h2>
+  <ul>
+    <li><b>4.2・4.3 用:</b> 4.3.1-p1(SQLite・MySQL 8.0・PostgreSQL 14)と 4.2.3-p2 で確認</li>
+    <li><b>4.0・4.1 用:</b> 4.1.2-p5 と 4.0.6-p5 で確認</li>
+  </ul>
+
+  <h2>入れてみる</h2>
+  <p class="row"><a class="btn" href="https://www.ec-cube.net/products/detail.php?product_id=3730">ストアで見る(4.2・4.3)</a><a class="btn sub" href="https://www.ec-cube.net/products/detail.php?product_id=3731">ストアで見る(4.0・4.1)</a></p>
+</div></main>
+<footer class="foot"><div class="wrap"><span>© 2026 <a href="../../">合同会社うみうしラボ</a></span><span><a href="../../tokushoho.html">特定商取引法に基づく表記</a></span></div></footer>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YYZQDTEPR0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YYZQDTEPR0');</script>
+</body>
+</html>
