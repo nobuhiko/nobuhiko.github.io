@@ -286,3 +286,10 @@
   .home .card { padding: 24px 20px 20px; }
   .home .pan.plugins { padding-bottom: 36px; }
 }
+/* EC-CUBE プラグイン: 一覧ページへの入口のカード(2026-12-09) */
+.home .card.all { padding: 0; background: var(--ink); box-shadow: none; }
+.home .card.all a { display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 28px; color: #fff; text-decoration: none; border-radius: 20px; }
+.home .card.all b { font-size: 21px; font-weight: 900; line-height: 1.45; }
+.home .card.all span { font-size: 15px; line-height: 1.85; opacity: .85; }
+.home .card.all i { margin-top: auto; font-style: normal; font-size: 32px; font-weight: 900; color: var(--accent); }
+.home .card.all a:hover i { transform: translateX(4px); transition: transform .2s; }

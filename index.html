@@ -42,7 +42,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@1,500&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@1,500&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap"><style>.reveal{opacity:1;transform:none}</style></noscript>
 <link rel="stylesheet" href="./assets/site.css?v=20261110">
-<link rel="stylesheet" href="./assets/lab.css?v=20261204">
+<link rel="stylesheet" href="./assets/lab.css?v=20261209">
 </head>
 <body>
 <header class="nav">
@@ -108,18 +108,6 @@
       </div>
       <ul class="cards">
         <li class="card">
-          <h4>データ移行プラグイン</h4>
-          <p>古い EC-CUBE(2.x / 3.x / 4.0 / 4.1)から 4.2 / 4.3 へ、会員・商品・カテゴリ・受注を移します。2 系は標準のバックアップをそのまま上げるだけです。</p>
-          <p class="price">55,000 円<small>(税込)</small></p>
-          <p class="act"><a class="btn" href="https://www.ec-cube.net/products/detail.php?product_id=3189">ストアで見る<span class="ver">4.2・4.3</span></a></p>
-        </li>
-        <li class="card">
-          <h4><a href="./ec-cube/refund-request/">返品申請プラグイン</a></h4>
-          <p>お客様がマイページから返品を申し込めます。店は管理画面で受け付けて、状態を管理し、CSV で出せます。4.4 の本体の返品申請と同じデータの形です。</p>
-          <p class="price">19,800 円<small>(税込)</small></p>
-          <p class="act"><a class="btn" href="./ec-cube/refund-request/">くわしく見る</a><a class="btn sub" href="https://www.ec-cube.net/products/detail.php?product_id=3730">ストアで見る<span class="ver">4.2・4.3</span></a><a class="btn sub" href="https://www.ec-cube.net/products/detail.php?product_id=3731">ストアで見る<span class="ver">4.0・4.1</span></a></p>
-        </li>
-        <li class="card">
           <h4><a href="./ec-cube/ai-assistant/">AI アシスタント連携プラグイン</a></h4>
           <p>ChatGPT・Claude・Copilot などの AI に、「今日やることは?」「先月の売上は?」とお店のことを聞けます。AI にできるのはデータを見ることだけです。</p>
           <p class="price">39,800 円<small>(税込)</small></p>
@@ -132,58 +120,25 @@
           <p class="act"><a class="btn" href="./ec-cube/accounting-link/">くわしく見る</a><a class="btn sub" href="https://www.ec-cube.net/products/detail.php?product_id=3733">ストアで見る<span class="ver">4.2・4.3</span></a></p>
         </li>
         <li class="card">
-          <h4><a href="./ec-cube/guest/">領収書プラグイン</a></h4>
-          <p>会員・ゲストのマイページと管理画面から、同じ領収書を PDF で出せます。はじめて出した中身を控えに残すので、何度出しても同じものになります。</p>
-          <p class="price">14,800 円<small>(税込)</small></p>
-          <p class="act"><a class="btn" href="./ec-cube/guest/">くわしく見る</a><a class="btn sub" href="https://www.ec-cube.net/products/detail.php?product_id=3742">ストアで見る<span class="ver">4.2・4.3</span></a></p>
-        </li>
-        <li class="card">
-          <h4><a href="./ec-cube/guest/">ゲストのマイページ プラグイン</a></h4>
-          <p>会員登録をせずに買ったお客様も、メールで届くリンクから自分の注文を見られます。</p>
-          <p class="price">14,800 円<small>(税込)</small></p>
-          <p class="act"><a class="btn" href="./ec-cube/guest/">くわしく見る</a><a class="btn sub" href="https://www.ec-cube.net/products/detail.php?product_id=3739">ストアで見る<span class="ver">4.2・4.3</span></a></p>
-        </li>
-        <li class="card">
-          <h4>置くだけレコメンド プラグイン</h4>
-          <p>ブロックを置くだけで、商品詳細とカートに「一緒に買われている商品」「一緒に見られている商品」「最近見た商品」が出ます。</p>
-          <p class="price">14,800 円<small>(税込)</small></p>
-          <p class="act"><a class="btn" href="https://www.ec-cube.net/products/detail.php?product_id=3740">ストアで見る<span class="ver">4.2・4.3</span></a></p>
-        </li>
-        <li class="card">
           <h4><a href="./ec-cube/aio/">AIO プラグイン</a></h4>
           <p>ChatGPT や Claude などの AI に見つけてもらいやすく、買ってもらいやすい形にお店を整えます。構造化データ・llms.txt・商品フィードを出します。</p>
           <p class="price">19,800 円<small>(税込)</small></p>
           <p class="act"><a class="btn" href="./ec-cube/aio/">くわしく見る</a><a class="btn sub" href="https://www.ec-cube.net/products/detail.php?product_id=3736">ストアで見る<span class="ver">4.2・4.3</span></a></p>
         </li>
         <li class="card">
-          <h4>商品一覧・詳細の高速化プラグイン</h4>
-          <p>商品や規格が増えると重くなる一覧と詳細の SQL を直します。商品 5 万件の一覧が 1.36 秒から 0.30 秒に。見た目は変わりません。</p>
-          <p class="price">14,800 円<small>(税込)</small></p>
-          <p class="act"><a class="btn" href="https://www.ec-cube.net/products/detail.php?product_id=3737">ストアで見る<span class="ver">4.2・4.3</span></a></p>
+          <h4><a href="./ec-cube/refund-request/">返品申請プラグイン</a></h4>
+          <p>お客様がマイページから返品を申し込めます。店は管理画面で受け付けて、承認と一緒に在庫・受注・返金の記録まで片付けます。4.4 の本体と同じデータの形です。</p>
+          <p class="price">19,800 円<small>(税込)</small></p>
+          <p class="act"><a class="btn" href="./ec-cube/refund-request/">くわしく見る</a><a class="btn sub" href="https://www.ec-cube.net/products/detail.php?product_id=3730">ストアで見る<span class="ver">4.2・4.3</span></a><a class="btn sub" href="https://www.ec-cube.net/products/detail.php?product_id=3731">ストアで見る<span class="ver">4.0・4.1</span></a></p>
         </li>
         <li class="card">
-          <h4>規格まとめ買いプラグイン</h4>
-          <p>商品詳細の規格の選び方を表に変えます。色とサイズのマスに数を入れて、まとめてカートに入れられます。</p>
-          <p class="price">9,800 円<small>(税込)</small></p>
-          <p class="act"><a class="btn" href="https://www.ec-cube.net/products/detail.php?product_id=3743">ストアで見る<span class="ver">4.2・4.3</span></a></p>
+          <h4><a href="./ec-cube/guest/">会員でないお客様にも</a></h4>
+          <p>会員登録をせずに買ったお客様も、注文を見て、領収書・返品・問い合わせ・レビューまでできるようにする、5 つのプラグインの組み合わせです。</p>
+          <p class="price">9,800 円〜<small>(税込)・1 つずつ入れられます</small></p>
+          <p class="act"><a class="btn" href="./ec-cube/guest/">くわしく見る</a></p>
         </li>
-        <li class="card">
-          <h4><a href="./ec-cube/guest/">問い合わせの受信箱プラグイン</a></h4>
-          <p>お問い合わせ・注文についての質問・返品の申請が 1 つの箱に入り、横にその人の注文が並びます。返事の下書きは AI に任せられます。</p>
-          <p class="price">9,800 円<small>(税込)</small></p>
-          <p class="act"><a class="btn" href="./ec-cube/guest/">くわしく見る</a><a class="btn sub" href="https://www.ec-cube.net/products/detail.php?product_id=3751">ストアで見る<span class="ver">4.2・4.3</span></a></p>
-        </li>
-        <li class="card">
-          <h4><a href="./ec-cube/guest/">レビュープラグイン</a></h4>
-          <p>届いたころにお願いのメールが 1 通。お客様はメールの星を押すだけで、ログインなしで書けます。</p>
-          <p class="price">9,800 円<small>(税込)</small></p>
-          <p class="act"><a class="btn" href="./ec-cube/guest/">くわしく見る</a><a class="btn sub" href="https://www.ec-cube.net/products/detail.php?product_id=3750">ストアで見る<span class="ver">4.2・4.3</span></a></p>
-        </li>
-        <li class="card">
-          <h4>お届け日カレンダー プラグイン</h4>
-          <p>休業日・締め時刻・地域ごとの配送日数から、発送日とお届け日を出します。</p>
-          <p class="price">9,800 円<small>(税込)</small></p>
-          <p class="act"><a class="btn" href="https://www.ec-cube.net/products/detail.php?product_id=3746">ストアで見る<span class="ver">4.2・4.3</span></a></p>
+        <li class="card all">
+          <a href="./ec-cube/"><b>すべての EC-CUBE プラグイン</b><span>データ移行・レコメンド・お届け日カレンダーなど、ぜんぶを用途ごとに</span><i aria-hidden="true">→</i></a>
         </li>
       </ul>
       <p class="links"><a href="https://www.ec-cube.net/products/list.php?partner_id=3060">うみうしラボのプラグインの一覧</a><a href="https://www.ec-cube.net/products/list.php?partner_id=690">これまでに作ったプラグイン(SEO・パンくずなど)</a></p>

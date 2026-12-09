@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- tools/update-sitemap.py がルートの sitemap.xml から作る。手で直さない -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://umiushi-lab.com/ec-cube/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://umiushi-lab.com/ec-cube/ai-assistant/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://umiushi-lab.com/ec-cube/accounting-link/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://umiushi-lab.com/ec-cube/aio/</loc><lastmod>2026-12-09</lastmod></url>
