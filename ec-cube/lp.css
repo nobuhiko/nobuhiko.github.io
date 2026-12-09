@@ -17,7 +17,8 @@
 .doc .pair b{font-size:15px}
 .doc .pair q{quotes:"「" "」";align-self:flex-start;background:#EEF2F5;border-radius:12px 12px 12px 2px;padding:6px 12px;font-size:14px}
 .doc .pair span{font-size:14px}
-.doc .pair small{margin-top:auto;font-size:13px;color:#5F7284}
+.doc .pair small{font-size:13px;color:#5F7284}
+.doc .pair small:last-child{margin-top:auto}
 
 /* 左から右へ(注文 → 仕訳 など) */
 .doc .lp-flow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;margin:18px 0 4px}
