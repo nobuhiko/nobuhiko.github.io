@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>去年の今日は何℃? きょうの気温を去年・一昨年と比べる | かさね日記</title>
+<meta name="description" content="あなたの街の、きょうの最高・最低気温を、去年・一昨年・3 年前の同じ日と並べて見られます。市区町村名か現在地で調べられて、登録はいりません。気温データは Open-Meteo。">
+<meta property="og:title" content="去年の今日は何℃? きょうの気温を去年・一昨年と比べる">
+<meta property="og:description" content="あなたの街の、きょうの気温を去年・一昨年・3 年前の同じ日と並べて見られます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://umiushi-lab.com/kasane-diary/kion/">
+<meta property="og:image" content="https://umiushi-lab.com/kasane-diary/img/ogp.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://umiushi-lab.com/kasane-diary/kion/">
+<link rel="alternate" hreflang="ja" href="https://umiushi-lab.com/kasane-diary/kion/">
+<link rel="alternate" hreflang="en" href="https://umiushi-lab.com/en/kasane-diary/last-year-today/">
+<link rel="alternate" hreflang="x-default" href="https://umiushi-lab.com/en/kasane-diary/last-year-today/">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "去年の今日は何℃?",
+ "description": "きょうの最高・最低気温を、去年・一昨年・3 年前の同じ日と並べて見られる無料の道具。",
+ "url": "https://umiushi-lab.com/kasane-diary/kion/",
+ "applicationCategory": "UtilitiesApplication",
+ "operatingSystem": "Any",
+ "inLanguage": "ja",
+ "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+ "author": { "@type": "Organization", "name": "合同会社うみうしラボ", "url": "https://umiushi-lab.com/" }
+}
+</script>
+<meta name="apple-itunes-app" content="app-id=6811230663">
+<link rel="icon" href="../img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://archive-api.open-meteo.com" crossorigin>
+<link rel="preconnect" href="https://api.open-meteo.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;700;800&family=Zen+Kaku+Gothic+New:wght@500;700&family=Shippori+Mincho:wght@600&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="../../assets/site.css?v=20261110">
+<link rel="stylesheet" href="./kion.css?v=20261210">
+</head>
+<body class="light kasane" style="--accent:#D96C3D">
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="../"><img src="../img/icon.png" alt="">かさね日記</a>
+    <nav class="pill"><a href="../../en/kasane-diary/last-year-today/" hreflang="en" lang="en">English</a><a href="../">アプリ</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kion-hero">
+    <h1 class="display">去年の今日は、<br>何℃だった?</h1>
+    <p class="lead">あなたの街の、きょうの最高・最低気温を、去年・一昨年・3 年前の同じ日と並べます。けさの服選びや、「去年より寒い?」の答え合わせに。</p>
+  </section>
+
+  <section id="kion" aria-label="気温をくらべる">
+    <form id="kion-form" role="search">
+      <input id="kion-q" type="search" name="q" placeholder="市区町村名(例: 世田谷区、札幌市)" autocomplete="address-level2" aria-label="地名">
+      <button class="go" type="submit">調べる</button>
+      <button id="kion-here" type="button">📍 現在地</button>
+      <input id="kion-date" type="date" aria-label="日付">
+    </form>
+    <div class="kion-chips"><button type="button" data-city="札幌,43.06,141.35">札幌</button><button type="button" data-city="仙台,38.27,140.87">仙台</button><button type="button" data-city="東京,35.69,139.69">東京</button><button type="button" data-city="名古屋,35.18,136.91">名古屋</button><button type="button" data-city="大阪,34.69,135.5">大阪</button><button type="button" data-city="広島,34.39,132.46">広島</button><button type="button" data-city="福岡,33.59,130.4">福岡</button><button type="button" data-city="那覇,26.21,127.68">那覇</button></div>
+    <div id="kion-picks"></div>
+    <p id="kion-status" role="status" aria-live="polite"></p>
+    <div id="kion-out"></div>
+    <p class="attr">気温: <a href="https://open-meteo.com/" rel="noopener">Open-Meteo.com</a>(CC BY 4.0)。きょう・これからの日は予報、過去は再解析データ(約 10km 四方の値)で、気象台の観測値と少し違うことがあります。</p>
+  </section>
+
+  <section class="kion-app">
+    <div>
+      <h2>去年の今日の写真も、<br>気温つきで並べられます。</h2>
+      <p>かさね日記は、スマホにある写真に撮った日の気温を付けて、去年・一昨年の同じ日と重ねて見られる写真日記です。入れたら、まずカメラロールから取り込み。数分で去年の今日、何を着ていたかが並びます。写真は端末の中だけ。</p>
+      <div class="cta"><a class="btn" data-cta="ios" href="https://apps.apple.com/jp/app/id6811230663?pt=129098959&amp;ct=kion&amp;mt=8">App Store でダウンロード</a><a class="btn" data-cta="android" href="https://play.google.com/store/apps/details?id=com.kasanediary.app&amp;hl=ja&amp;referrer=utm_source%3Dkion">Google Play で手に入れよう</a></div>
+      <p class="note">無料(一部の機能は買い切りの Pro 700 円)。<a href="../">アプリの紹介</a></p>
+    </div>
+    <div class="phone"><img src="../img/app-07.webp" alt="きょうの気温と、同じくらいの気温だった日の写真が並ぶ、かさね日記のホーム" loading="lazy"></div>
+  </section>
+
+  <section class="kion-more">
+    <h2>去年と比べると、なにが分かる?</h2>
+    <p>「きょうは寒い」と感じても、去年の同じ日と比べると、実は同じくらいだったということがよくあります。去年のこの日に何を着ていたか、暖房を入れたか、苗を植えたかを思い出すと、ことしの目安になります。</p>
+    <p>3 年分を並べると、その年だけ暖かかったのか、毎年このころはこうなのかも見えてきます。</p>
+
+    <h2>よくある質問</h2>
+    <details><summary>気温はどこから取っていますか?</summary><p>Open-Meteo の天気データです。きょうと、これからの日(2 週間先まで)は予報、過去の日は ERA5 などの再解析データを使います。地点の周り約 10km の値なので、気象台の観測値とは 1〜2℃ ずれることがあります。</p></details>
+    <details><summary>どこまでさかのぼれますか?</summary><p>日付を選べば、1945 年からの同じ日を調べられます。誕生日や記念日の気温を見るのにも使えます。</p></details>
+    <details><summary>現在地は保存されますか?</summary><p>このページは現在地をサーバーに残しません。気温を調べるために、約 10km の精度に丸めた位置を Open-Meteo に送るだけです。最後に調べた場所は、次に開いたときのためにお使いのブラウザの中にだけ覚えておきます。</p></details>
+    <details><summary>結果を人に送れますか?</summary><p>結果の下のボタンから、X・Threads・LINE に送ったり、リンクをコピーしたりできます。リンクを開くと同じ場所・同じ日の比べが出ます。</p></details>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap"><span>© 2026 合同会社うみうしラボ</span><span><a href="../">かさね日記</a> · <a href="../privacy.html">プライバシーポリシー</a> · <a href="../../">うみうしラボのプロダクト</a></span></div></footer>
+<script src="./kion.js?v=20261210"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YYZQDTEPR0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YYZQDTEPR0');</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8e368a03b62f48a98ec3d3205e06c11d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
