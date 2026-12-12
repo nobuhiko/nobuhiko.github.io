@@ -618,7 +618,28 @@
       fl.style.backgroundImage = `url(${tile.toDataURL('image/png')})`; fl.style.backgroundSize = `${T}px ${T}px`;
       document.body.prepend(fl);
       // 底は水面(ページ)より遠いので、スクロールの 3 割だけ動く
-      const move = () => { fl.style.backgroundPositionY = (-scrollY * 0.3).toFixed(1) + 'px'; };
+      // 小物: 文字や箱のじゃまをしないよう、左右のふち寄りに置く。縦は 1500px でひとめぐりして、ページの終わりまでくり返す
+      const pr = document.createElement('div'); pr.className = 'props'; pr.setAttribute('aria-hidden', 'true');
+      const base = (document.querySelector('script[src*="lab.js"]') || {}).src || '', dir = base.replace(/lab\.js.*$/, 'seafloor/');
+      // [絵, 横(画面の幅に対する割合), 縦(px), 幅(px), 回す角度]
+      const PROPS = [['rock', 0.93, 470, 150, 20], ['seagrass', 0.86, 560, 96, -30], ['cowrie', 0.045, 640, 64, 140], ['coral', 0.07, 1010, 120, -25], ['sponge', 0.95, 1180, 130, 70], ['rock', 0.03, 1560, 110, 200], ['seagrass', 0.965, 1700, 110, 80], ['cowrie', 0.9, 1900, 56, -60]];
+      const CYCLE = 1500, small = Math.min(1, Math.max(0.55, innerWidth / 1100));
+      const lay = () => {
+        pr.textContent = '';
+        const need = (document.documentElement.scrollHeight - innerHeight) * 0.3 + innerHeight;
+        for (let k = 0; k * CYCLE < need; k++) for (const [n, fx, y, w, rot] of PROPS) {
+          if (y + k * CYCLE > need + 200) continue;
+          const im = new Image(); im.alt = ''; im.decoding = 'async'; im.src = dir + n + '.webp';
+          // 影はどの小物も同じ右下へ落ちるよう、回した分だけ向きを戻す
+          const r = (rot + k * 47) * Math.PI / 180, sx = 3 * Math.cos(r) + 5 * Math.sin(r), sy = -3 * Math.sin(r) + 5 * Math.cos(r);
+          im.style.cssText = `left:${(fx * 100).toFixed(1)}%;top:${y + k * CYCLE}px;width:${Math.round(w * small)}px;rotate:${rot + k * 47}deg;filter:drop-shadow(${sx.toFixed(1)}px ${sy.toFixed(1)}px 4px rgba(23,48,77,.24))`;
+          pr.appendChild(im);
+        }
+      };
+      fl.after(pr);
+      if (document.readyState === 'complete') lay(); else addEventListener('load', lay); // 最初の表示を待たせない
+      let pz; addEventListener('resize', () => { clearTimeout(pz); pz = setTimeout(lay, 200); });
+      const move = () => { const y = -scrollY * 0.3; fl.style.backgroundPositionY = y.toFixed(1) + 'px'; pr.style.transform = `translateY(${y.toFixed(1)}px)`; };
       move(); if (!reduce) addEventListener('scroll', move, { passive: true });
     }
     const sv = document.createElement('canvas'); sv.className = 'surface'; sv.setAttribute('aria-hidden', 'true');

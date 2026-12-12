@@ -164,6 +164,9 @@
 .home .wander canvas { width: calc(var(--mm) * var(--u) * 1.5); aspect-ratio: 1; }
 /* 底: 真上から見た白い砂と小石(lab.js が描いた 1 枚を敷きつめる)。スクロールより遅く動いて、深さが出る */
 .home .floor { position: fixed; inset: 0; z-index: -1; pointer-events: none; background-repeat: repeat; }
+/* 底に置く小物(岩・海藻・カイメン・貝・サンゴ)。砂といっしょに動く。絵は Flow(Nano Banana 3)で作った透過の WebP */
+.home .props { position: fixed; left: 0; top: 0; width: 100%; height: 0; z-index: -1; pointer-events: none; will-change: transform; }
+.home .props img { position: absolute; height: auto; translate: -50% -50%; }
 /* 水面: 画面ぜんたいに重ねる、ゆらぐ光の網目と押したときの波紋。掛け合わせで重ねるので、白は白のまま、ほかは少し水色に沈む */
 .home .surface { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 6; pointer-events: none; mix-blend-mode: multiply; }
 /* 上からのぞく浅い水槽の見立て: ウミウシは底を這うので、影は体のすぐ下。水面の網目は体の上にもかかる */
