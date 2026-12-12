@@ -162,6 +162,18 @@
 /* 歩くアオウミウシ。動かないとき(動きを減らす設定、スクリプトなし)は見出しの横にいる */
 .home .wander { --mm: 30; --u: clamp(5px, .8vw, 9px); position: absolute; right: 2%; top: 50%; translate: 0 -50%; pointer-events: none; }
 .home .wander canvas { width: calc(var(--mm) * var(--u) * 1.5); aspect-ratio: 1; }
+/* 底: 真上から見た白い砂と小石(lab.js が描いた 1 枚を敷きつめる)。スクロールより遅く動いて、深さが出る */
+.home .floor { position: fixed; inset: 0; z-index: -1; pointer-events: none; background-repeat: repeat; }
+/* 底に置く小物(岩・海藻・カイメン・貝・サンゴ)。砂といっしょに動く。絵は Flow(Nano Banana 3)で作った透過の WebP */
+.home .props { position: fixed; left: 0; top: 0; width: 100%; height: 0; z-index: -1; pointer-events: none; will-change: transform; }
+.home .props img { position: absolute; height: auto; translate: -50% -50%; }
+/* 水面: 画面ぜんたいに重ねる、ゆらぐ光の網目と押したときの波紋。掛け合わせで重ねるので、白は白のまま、ほかは少し水色に沈む */
+.home .surface { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 6; pointer-events: none; mix-blend-mode: multiply; }
+/* 上からのぞく浅い水槽の見立て: ウミウシは底を這うので、影は体のすぐ下。水面の網目は体の上にもかかる */
+.home .wander canvas { filter: drop-shadow(2px 4px 3px rgba(23, 48, 77, .3)); }
+/* アオミノウミウシだけは水面に浮く: 水面より上に出し、影は遠くの底へ大きくぼけて落ちる */
+.lab.home .wander.float { z-index: 7; }
+.home .wander.float canvas { filter: drop-shadow(var(--sx, 30px) var(--sy, 44px) 8px rgba(23, 48, 77, .32)); }
 .lab.home .wander.go { position: fixed; left: 0; top: 0; right: auto; bottom: auto; translate: none; z-index: 5; will-change: transform; }
 .home .wander .hit { position: absolute; left: 50%; top: 50%; width: 46%; height: 46%; translate: -50% -50%; border-radius: 50%; pointer-events: auto; cursor: pointer; touch-action: manipulation; }
 .home .wander.pop canvas { animation: home-pop .45s cubic-bezier(.3, 1.6, .5, 1); }

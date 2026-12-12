@@ -555,6 +555,12 @@
         const v = (mood.v + boost * 85) * slow; x += Math.cos(th) * v * dt; y += Math.sin(th) * v * dt;
         x = Math.max(x0, Math.min(x1, x)); y = Math.max(y0, Math.min(y1, y));
         wander.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -50%)`;
+        // アオミノウミウシは水面に浮く。底の影は、光(画面の上の中ほど)から離れるほど外へずれる
+        const float = it.spec.type === 'glaucus'; wander.classList.toggle('float', float);
+        if (float) {
+          wander.style.setProperty('--sx', (30 + (x / W - 0.5) * 28).toFixed(1) + 'px');
+          wander.style.setProperty('--sy', (44 + (y / H - 0.5) * 20).toFixed(1) + 'px');
+        }
         it.opts.rot = th + Math.PI; it.bend = (turn + mood.bias) * 0.6;
       };
     }
@@ -565,6 +571,123 @@
   if (crawl) {
     const cv = document.createElement('canvas'); crawl.appendChild(cv);
     add(cv, SPECIES.festiva, { len: 0.74, N: 36, x: 0.48 });
+  }
+
+  // --- 水面(トップだけ)。上からのぞく浅い水槽の、水の面。粗い升目で光の網目を計算して、引きのばして重ねる ---
+  if (document.documentElement.classList.contains('home')) {
+    // 底: 白い砂の浅瀬。砂つぶ・小石・貝殻のかけらを 1 枚(つなぎ目なし)に描いて、敷きつめる
+    {
+      const T = 720, dpr = Math.min(2, window.devicePixelRatio || 1), tile = document.createElement('canvas');
+      tile.width = tile.height = T * dpr;
+      const c = tile.getContext('2d'), r = rng(20261212); c.scale(dpr, dpr);
+      // ふちをまたぐ物は反対側にも描いて、つなぎ目を消す
+      const wrap = (x, y, rad, fn) => { for (const ox of [-T, 0, T]) for (const oy of [-T, 0, T]) { if (x + ox < -rad || x + ox > T + rad || y + oy < -rad || y + oy > T + rad) continue; c.save(); c.translate(x + ox, y + oy); fn(); c.restore(); } };
+      const pebble = (rad, seed) => { // いびつな丸
+        const q = rng(seed), n = 9, pts = [];
+        for (let i = 0; i < n; i++) { const a = i / n * TAU, rr = rad * (0.78 + q() * 0.4); pts.push([Math.cos(a) * rr, Math.sin(a) * rr * 0.82]); }
+        c.beginPath();
+        for (let i = 0; i < n; i++) { const p0 = pts[i], p1 = pts[(i + 1) % n], mx = (p0[0] + p1[0]) / 2, my = (p0[1] + p1[1]) / 2; if (!i) c.moveTo(mx, my); else c.quadraticCurveTo(p0[0], p0[1], mx, my); }
+        const p0 = pts[0], p1 = pts[1]; c.quadraticCurveTo(p0[0], p0[1], (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2); c.closePath();
+      };
+      for (let i = 0; i < 2600; i++) { // 砂つぶ
+        const x = r() * T, y = r() * T, s = 0.5 + r() * 1.1;
+        c.fillStyle = r() < 0.5 ? `rgba(176,160,134,${(0.16 + r() * 0.2).toFixed(2)})` : `rgba(140,160,178,${(0.12 + r() * 0.16).toFixed(2)})`;
+        c.beginPath(); c.arc(x, y, s, 0, TAU); c.fill();
+      }
+      for (let i = 0; i < 12; i++) { // 砂のうねり(ごく薄い帯)
+        const x = r() * T, y = r() * T, len = 90 + r() * 120, rot = -0.3 + r() * 0.25;
+        wrap(x, y, len, () => { c.rotate(rot); c.strokeStyle = 'rgba(160,176,190,.1)'; c.lineWidth = 7 + r() * 6; c.lineCap = 'round'; c.beginPath(); c.moveTo(-len / 2, 0); c.quadraticCurveTo(0, 10, len / 2, 0); c.stroke(); });
+      }
+      const STONE = ['#E6E3DC', '#DDE2E7', '#EDE7DB', '#D6DCE2', '#E9E1D6'];
+      for (let i = 0; i < 26; i++) { // 小石
+        const x = r() * T, y = r() * T, rad = i < 4 ? 15 + r() * 10 : 3.5 + r() * 7, rot = r() * TAU, col = STONE[Math.floor(r() * STONE.length)], seed = 100 + i;
+        wrap(x, y, rad * 1.6, () => {
+          c.save(); c.translate(rad * 0.14, rad * 0.22); c.rotate(rot); pebble(rad, seed); c.fillStyle = 'rgba(23,48,77,.13)'; c.fill(); c.restore(); // 影
+          c.rotate(rot); pebble(rad, seed); c.fillStyle = col; c.fill();
+          c.save(); c.clip(); c.translate(-rad * 0.2, -rad * 0.25); pebble(rad * 0.7, seed + 50); c.fillStyle = 'rgba(255,255,255,.45)'; c.fill(); c.restore(); // 上の面の明るいところ
+        });
+      }
+      for (let i = 0; i < 9; i++) { // 貝殻のかけら(白い弧)
+        const x = r() * T, y = r() * T, rad = 5 + r() * 5, rot = r() * TAU;
+        wrap(x, y, rad * 2, () => {
+          c.rotate(rot); c.beginPath(); c.arc(0, 0, rad, 0.2, Math.PI - 0.2); c.quadraticCurveTo(0, rad * 0.35, rad * Math.cos(0.2), rad * Math.sin(0.2)); c.closePath();
+          c.fillStyle = '#FBF6EC'; c.fill(); c.strokeStyle = 'rgba(196,176,146,.6)'; c.lineWidth = 0.8; c.stroke();
+        });
+      }
+      const fl = document.createElement('div'); fl.className = 'floor'; fl.setAttribute('aria-hidden', 'true');
+      fl.style.backgroundImage = `url(${tile.toDataURL('image/png')})`; fl.style.backgroundSize = `${T}px ${T}px`;
+      document.body.prepend(fl);
+      // 底は水面(ページ)より遠いので、スクロールの 3 割だけ動く
+      // 小物: 文字や箱のじゃまをしないよう、左右のふち寄りに置く。縦は 1500px でひとめぐりして、ページの終わりまでくり返す
+      const pr = document.createElement('div'); pr.className = 'props'; pr.setAttribute('aria-hidden', 'true');
+      const base = (document.querySelector('script[src*="lab.js"]') || {}).src || '', dir = base.replace(/lab\.js.*$/, 'seafloor/');
+      // [絵, 横(画面の幅に対する割合), 縦(px), 幅(px), 回す角度]
+      const PROPS = [['rock', 0.93, 470, 150, 20], ['seagrass', 0.86, 560, 96, -30], ['cowrie', 0.045, 640, 64, 140], ['coral', 0.07, 1010, 120, -25], ['sponge', 0.95, 1180, 130, 70], ['rock', 0.03, 1560, 110, 200], ['seagrass', 0.965, 1700, 110, 80], ['cowrie', 0.9, 1900, 56, -60]];
+      const CYCLE = 1500, small = Math.min(1, Math.max(0.55, innerWidth / 1100));
+      const lay = () => {
+        pr.textContent = '';
+        const need = (document.documentElement.scrollHeight - innerHeight) * 0.3 + innerHeight;
+        for (let k = 0; k * CYCLE < need; k++) for (const [n, fx, y, w, rot] of PROPS) {
+          if (y + k * CYCLE > need + 200) continue;
+          const im = new Image(); im.alt = ''; im.decoding = 'async'; im.src = dir + n + '.webp';
+          // 影はどの小物も同じ右下へ落ちるよう、回した分だけ向きを戻す
+          const r = (rot + k * 47) * Math.PI / 180, sx = 3 * Math.cos(r) + 5 * Math.sin(r), sy = -3 * Math.sin(r) + 5 * Math.cos(r);
+          im.style.cssText = `left:${(fx * 100).toFixed(1)}%;top:${y + k * CYCLE}px;width:${Math.round(w * small)}px;rotate:${rot + k * 47}deg;filter:drop-shadow(${sx.toFixed(1)}px ${sy.toFixed(1)}px 4px rgba(23,48,77,.24))`;
+          pr.appendChild(im);
+        }
+      };
+      fl.after(pr);
+      if (document.readyState === 'complete') lay(); else addEventListener('load', lay); // 最初の表示を待たせない
+      let pz; addEventListener('resize', () => { clearTimeout(pz); pz = setTimeout(lay, 200); });
+      const move = () => { const y = -scrollY * 0.3; fl.style.backgroundPositionY = y.toFixed(1) + 'px'; pr.style.transform = `translateY(${y.toFixed(1)}px)`; };
+      move(); if (!reduce) addEventListener('scroll', move, { passive: true });
+    }
+    const sv = document.createElement('canvas'); sv.className = 'surface'; sv.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(sv);
+    const sx = sv.getContext('2d');
+    const CELL = 8; // 1 升 = 画面の 8px
+    let gw = 0, gh = 0, img = null;
+    const size = () => { gw = Math.ceil(innerWidth / CELL); gh = Math.ceil(innerHeight / CELL); sv.width = gw; sv.height = gh; img = sx.createImageData(gw, gh); };
+    size(); addEventListener('resize', size);
+    const BASE = [222, 238, 248]; // 網目のないところの水の色(白地に掛けた色)
+    const rings = []; // 押したところから広がる波紋
+    if (!reduce) addEventListener('pointerdown', (e) => { rings.push({ x: e.clientX / CELL, y: e.clientY / CELL, t: performance.now() }); if (rings.length > 6) rings.shift(); }, { passive: true });
+    const draw = (time) => {
+      const d = img.data, k = TAU / 38; // 38 升(約 300px)で模様がひとめぐり
+      const t = time * 0.35;
+      for (let gy = 0; gy < gh; gy++) for (let gx = 0; gx < gw; gx++) {
+        // 水底に落ちる光の網目(よく知られた sin を重ねる式)
+        const px = (gx * k) % TAU - 250, py = (gy * k + scrollY / CELL * k * 0.5) % TAU - 250;
+        let ix = px, iy = py, c = 1;
+        for (let n = 0; n < 4; n++) {
+          const tt = t * (1 - 3.5 / (n + 1));
+          const nx = px + Math.cos(tt - ix) + Math.sin(tt + iy), ny = py + Math.sin(tt - iy) + Math.cos(tt + ix);
+          ix = nx; iy = ny;
+          c += 1 / Math.hypot(px / (Math.sin(ix + tt) / 0.005), py / (Math.cos(iy + tt) / 0.005));
+        }
+        c = 1.17 - Math.pow(c / 4, 1.4);
+        const v = Math.min(1, Math.pow(Math.abs(c), 7)); // 1 で網目(白)、0 で水の色
+        const o = (gy * gw + gx) * 4;
+        d[o] = BASE[0] + (255 - BASE[0]) * v; d[o + 1] = BASE[1] + (255 - BASE[1]) * v; d[o + 2] = BASE[2] + (255 - BASE[2]) * v; d[o + 3] = 255;
+      }
+      sx.putImageData(img, 0, 0);
+      const now = performance.now();
+      for (let i = rings.length - 1; i >= 0; i--) {
+        const r = rings[i], a = (now - r.t) / 1600; if (a >= 1) { rings.splice(i, 1); continue; }
+        for (let j = 0; j < 3; j++) { // 3 重の輪。外ほど早く薄れる
+          const rad = (a * 40 - j * 3); if (rad <= 0) continue;
+          sx.beginPath(); sx.arc(r.x, r.y, rad, 0, TAU);
+          sx.lineWidth = 1.2; sx.strokeStyle = `rgba(150,190,215,${((1 - a) * 0.55 * (1 - j * 0.3)).toFixed(3)})`; sx.stroke();
+        }
+      }
+    };
+    if (reduce) draw(0);
+    else {
+      let lastS = 0;
+      const loop = (now) => { if (now - lastS > 33) { lastS = now; draw((now - t0) / 1000); } requestAnimationFrame(loop); }; // 30 こま/秒で十分
+      requestAnimationFrame(loop);
+      addEventListener('resize', () => draw((performance.now() - t0) / 1000));
+    }
   }
 
   if (reduce) for (const it of items) paint(it, 0); else requestAnimationFrame(frame);
