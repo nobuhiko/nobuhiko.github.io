@@ -1,6 +1,6 @@
 # 合同会社うみうしラボ (umiushi-lab.com)
 
-> 合同会社うみうしラボ (Umiushi Lab LLC) の公式サイトです。EC-CUBE・WordPress のセキュリティおよび業務向けプラグイン、気温つき写真日記アプリ「かさね日記」、ウミウシ写真図鑑「世界のウミウシ」、消耗品比較サイト「きれるまえ」を開発・運営しています。
+> 合同会社うみうしラボ (Umiushi Lab LLC) の公式サイトです。EC-CUBE・WordPress のセキュリティおよび業務向けプラグイン、気温つき写真日記アプリ「かさね日記」、ウミウシ写真図鑑「世界のウミウシ」、消耗品の買い直しボタン「きれるまえ」を開発・運営しています。
 
 ## 脆弱性を AI で診断・修正するプラグイン (Shisa)
 
@@ -79,7 +79,7 @@
 ## その他のプロダクト
 
 - 世界のウミウシ (SEASLUG.WORLD): 投稿型のウミウシ写真図鑑。https://seaslug.world/ (英語: https://en.seaslug.world/)
-- きれるまえ: 消耗品 (おむつ・洗剤・水・ミルク等) を楽天・Amazon・Yahoo! ショッピングで送料・ポイント込みの実質最安で毎朝比較する無料 Web サービス。https://kirerumae.com/ (AI 向け説明: https://kirerumae.com/llms.txt)
+- きれるまえ: いつも買う消耗品 (おむつ・洗剤・水・ミルク等) の買うボタン。楽天・Amazon・Yahoo! ショッピングを毎朝 6:00 に送料・ポイント込みでくらべ、いちばん安いお店にボタンの行き先を切り替える無料 Web サービス。https://kirerumae.com/ (AI 向け説明: https://kirerumae.com/llms.txt)
 
 ## 会社情報・公式リンク
 
