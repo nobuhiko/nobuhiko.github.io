@@ -575,6 +575,52 @@
 
   // --- 水面(トップだけ)。上からのぞく浅い水槽の、水の面。粗い升目で光の網目を計算して、引きのばして重ねる ---
   if (document.documentElement.classList.contains('home')) {
+    // 底: 白い砂の浅瀬。砂つぶ・小石・貝殻のかけらを 1 枚(つなぎ目なし)に描いて、敷きつめる
+    {
+      const T = 720, dpr = Math.min(2, window.devicePixelRatio || 1), tile = document.createElement('canvas');
+      tile.width = tile.height = T * dpr;
+      const c = tile.getContext('2d'), r = rng(20261212); c.scale(dpr, dpr);
+      // ふちをまたぐ物は反対側にも描いて、つなぎ目を消す
+      const wrap = (x, y, rad, fn) => { for (const ox of [-T, 0, T]) for (const oy of [-T, 0, T]) { if (x + ox < -rad || x + ox > T + rad || y + oy < -rad || y + oy > T + rad) continue; c.save(); c.translate(x + ox, y + oy); fn(); c.restore(); } };
+      const pebble = (rad, seed) => { // いびつな丸
+        const q = rng(seed), n = 9, pts = [];
+        for (let i = 0; i < n; i++) { const a = i / n * TAU, rr = rad * (0.78 + q() * 0.4); pts.push([Math.cos(a) * rr, Math.sin(a) * rr * 0.82]); }
+        c.beginPath();
+        for (let i = 0; i < n; i++) { const p0 = pts[i], p1 = pts[(i + 1) % n], mx = (p0[0] + p1[0]) / 2, my = (p0[1] + p1[1]) / 2; if (!i) c.moveTo(mx, my); else c.quadraticCurveTo(p0[0], p0[1], mx, my); }
+        const p0 = pts[0], p1 = pts[1]; c.quadraticCurveTo(p0[0], p0[1], (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2); c.closePath();
+      };
+      for (let i = 0; i < 2600; i++) { // 砂つぶ
+        const x = r() * T, y = r() * T, s = 0.5 + r() * 1.1;
+        c.fillStyle = r() < 0.5 ? `rgba(176,160,134,${(0.16 + r() * 0.2).toFixed(2)})` : `rgba(140,160,178,${(0.12 + r() * 0.16).toFixed(2)})`;
+        c.beginPath(); c.arc(x, y, s, 0, TAU); c.fill();
+      }
+      for (let i = 0; i < 12; i++) { // 砂のうねり(ごく薄い帯)
+        const x = r() * T, y = r() * T, len = 90 + r() * 120, rot = -0.3 + r() * 0.25;
+        wrap(x, y, len, () => { c.rotate(rot); c.strokeStyle = 'rgba(160,176,190,.1)'; c.lineWidth = 7 + r() * 6; c.lineCap = 'round'; c.beginPath(); c.moveTo(-len / 2, 0); c.quadraticCurveTo(0, 10, len / 2, 0); c.stroke(); });
+      }
+      const STONE = ['#E6E3DC', '#DDE2E7', '#EDE7DB', '#D6DCE2', '#E9E1D6'];
+      for (let i = 0; i < 26; i++) { // 小石
+        const x = r() * T, y = r() * T, rad = i < 4 ? 15 + r() * 10 : 3.5 + r() * 7, rot = r() * TAU, col = STONE[Math.floor(r() * STONE.length)], seed = 100 + i;
+        wrap(x, y, rad * 1.6, () => {
+          c.save(); c.translate(rad * 0.14, rad * 0.22); c.rotate(rot); pebble(rad, seed); c.fillStyle = 'rgba(23,48,77,.13)'; c.fill(); c.restore(); // 影
+          c.rotate(rot); pebble(rad, seed); c.fillStyle = col; c.fill();
+          c.save(); c.clip(); c.translate(-rad * 0.2, -rad * 0.25); pebble(rad * 0.7, seed + 50); c.fillStyle = 'rgba(255,255,255,.45)'; c.fill(); c.restore(); // 上の面の明るいところ
+        });
+      }
+      for (let i = 0; i < 9; i++) { // 貝殻のかけら(白い弧)
+        const x = r() * T, y = r() * T, rad = 5 + r() * 5, rot = r() * TAU;
+        wrap(x, y, rad * 2, () => {
+          c.rotate(rot); c.beginPath(); c.arc(0, 0, rad, 0.2, Math.PI - 0.2); c.quadraticCurveTo(0, rad * 0.35, rad * Math.cos(0.2), rad * Math.sin(0.2)); c.closePath();
+          c.fillStyle = '#FBF6EC'; c.fill(); c.strokeStyle = 'rgba(196,176,146,.6)'; c.lineWidth = 0.8; c.stroke();
+        });
+      }
+      const fl = document.createElement('div'); fl.className = 'floor'; fl.setAttribute('aria-hidden', 'true');
+      fl.style.backgroundImage = `url(${tile.toDataURL('image/png')})`; fl.style.backgroundSize = `${T}px ${T}px`;
+      document.body.prepend(fl);
+      // 底は水面(ページ)より遠いので、スクロールの 3 割だけ動く
+      const move = () => { fl.style.backgroundPositionY = (-scrollY * 0.3).toFixed(1) + 'px'; };
+      move(); if (!reduce) addEventListener('scroll', move, { passive: true });
+    }
     const sv = document.createElement('canvas'); sv.className = 'surface'; sv.setAttribute('aria-hidden', 'true');
     document.body.appendChild(sv);
     const sx = sv.getContext('2d');
