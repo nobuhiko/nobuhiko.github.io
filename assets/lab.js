@@ -615,7 +615,8 @@
         });
       }
       const fl = document.createElement('div'); fl.className = 'floor'; fl.setAttribute('aria-hidden', 'true');
-      fl.style.backgroundImage = `url(${tile.toDataURL('image/png')})`; fl.style.backgroundSize = `${T}px ${T}px`;
+      fl.style.backgroundSize = `${T}px ${T}px`;
+      tile.toBlob((b) => { if (b) fl.style.backgroundImage = `url(${URL.createObjectURL(b)})`; }, 'image/png'); // 絵の圧縮は裏で
       document.body.prepend(fl);
       // 底は水面(ページ)より遠いので、スクロールの 3 割だけ動く
       // 小物: 文字や箱のじゃまをしないよう、左右のふち寄りに置く。縦は 1500px でひとめぐりして、ページの終わりまでくり返す
@@ -642,51 +643,99 @@
       const move = () => { const y = -scrollY * 0.3; fl.style.backgroundPositionY = y.toFixed(1) + 'px'; pr.style.transform = `translateY(${y.toFixed(1)}px)`; };
       move(); if (!reduce) addEventListener('scroll', move, { passive: true });
     }
-    const sv = document.createElement('canvas'); sv.className = 'surface'; sv.setAttribute('aria-hidden', 'true');
+    let sv = document.createElement('canvas'); sv.className = 'surface'; sv.setAttribute('aria-hidden', 'true');
     document.body.appendChild(sv);
-    const sx = sv.getContext('2d');
-    const CELL = 8; // 1 升 = 画面の 8px
-    let gw = 0, gh = 0, img = null;
-    const size = () => { gw = Math.ceil(innerWidth / CELL); gh = Math.ceil(innerHeight / CELL); sv.width = gw; sv.height = gh; img = sx.createImageData(gw, gh); };
-    size(); addEventListener('resize', size);
-    const BASE = [222, 238, 248]; // 網目のないところの水の色(白地に掛けた色)
-    const rings = []; // 押したところから広がる波紋
-    if (!reduce) addEventListener('pointerdown', (e) => { rings.push({ x: e.clientX / CELL, y: e.clientY / CELL, t: performance.now() }); if (rings.length > 6) rings.shift(); }, { passive: true });
-    const draw = (time) => {
-      const d = img.data, k = TAU / 38; // 38 升(約 300px)で模様がひとめぐり
-      const t = time * 0.35;
-      for (let gy = 0; gy < gh; gy++) for (let gx = 0; gx < gw; gx++) {
-        // 水底に落ちる光の網目(よく知られた sin を重ねる式)
-        const px = (gx * k) % TAU - 250, py = (gy * k + scrollY / CELL * k * 0.5) % TAU - 250;
-        let ix = px, iy = py, c = 1;
-        for (let n = 0; n < 4; n++) {
-          const tt = t * (1 - 3.5 / (n + 1));
-          const nx = px + Math.cos(tt - ix) + Math.sin(tt + iy), ny = py + Math.sin(tt - iy) + Math.cos(tt + ix);
-          ix = nx; iy = ny;
-          c += 1 / Math.hypot(px / (Math.sin(ix + tt) / 0.005), py / (Math.cos(iy + tt) / 0.005));
-        }
-        c = 1.17 - Math.pow(c / 4, 1.4);
-        const v = Math.min(1, Math.pow(Math.abs(c), 7)); // 1 で網目(白)、0 で水の色
-        const o = (gy * gw + gx) * 4;
-        d[o] = BASE[0] + (255 - BASE[0]) * v; d[o + 1] = BASE[1] + (255 - BASE[1]) * v; d[o + 2] = BASE[2] + (255 - BASE[2]) * v; d[o + 3] = 255;
-      }
-      sx.putImageData(img, 0, 0);
-      const now = performance.now();
-      for (let i = rings.length - 1; i >= 0; i--) {
-        const r = rings[i], a = (now - r.t) / 1600; if (a >= 1) { rings.splice(i, 1); continue; }
-        for (let j = 0; j < 3; j++) { // 3 重の輪。外ほど早く薄れる
-          const rad = (a * 40 - j * 3); if (rad <= 0) continue;
-          sx.beginPath(); sx.arc(r.x, r.y, rad, 0, TAU);
-          sx.lineWidth = 1.2; sx.strokeStyle = `rgba(150,190,215,${((1 - a) * 0.55 * (1 - j * 0.3)).toFixed(3)})`; sx.stroke();
-        }
-      }
+    const rings = []; // 押したところから広がる波紋(画面の px と、押した時刻)
+    if (!reduce) addEventListener('pointerdown', (e) => { rings.push({ x: e.clientX, y: e.clientY, t: performance.now() }); if (rings.length > 6) rings.shift(); }, { passive: true });
+    const live = (now) => { for (let i = rings.length - 1; i >= 0; i--) if (now - rings[i].t >= 1600) rings.splice(i, 1); };
+    let draw, size, every = 33; // 30 こま/秒で十分
+    // 光の網目は GPU で計算する(CPU で 1 升ずつ計算すると 1 こま 19 ミリ秒かかり、こま落ちした)。式は、よく知られた sin を重ねるもの
+    const FRAG = `precision highp float;
+uniform vec2 res; uniform float time, scroll, cell; uniform vec3 rings[6];
+void main() {
+  vec2 px = vec2(gl_FragCoord.x, res.y - gl_FragCoord.y) * cell;
+  float k = 6.2831853 / 304.0;
+  vec2 p = mod(vec2(px.x * k, (px.y + scroll * 0.5) * k), 6.2831853) - 250.0;
+  vec2 i = p; float c = 1.0, t0 = time * 0.35;
+  for (int n = 0; n < 4; n++) {
+    float t = t0 * (1.0 - 3.5 / float(n + 1));
+    i = p + vec2(cos(t - i.x) + sin(t + i.y), sin(t - i.y) + cos(t + i.x));
+    c += 1.0 / length(vec2(p.x / (sin(i.x + t) / 0.005), p.y / (cos(i.y + t) / 0.005)));
+  }
+  c = 1.17 - pow(c / 4.0, 1.4);
+  float v = min(1.0, pow(abs(c), 7.0));
+  vec3 col = mix(vec3(0.871, 0.933, 0.973), vec3(1.0), v);
+  for (int r = 0; r < 6; r++) {
+    float a = rings[r].z; if (a < 0.0 || a >= 1.0) continue;
+    float d = distance(px, rings[r].xy);
+    for (int j = 0; j < 3; j++) {
+      float rad = (a * 40.0 - float(j) * 3.0) * 8.0; if (rad <= 0.0) continue;
+      float w = 1.0 - smoothstep(2.0, 9.0, abs(d - rad));
+      col = mix(col, vec3(0.588, 0.745, 0.843), (1.0 - a) * 0.55 * (1.0 - float(j) * 0.3) * w);
+    }
+  }
+  gl_FragColor = vec4(col, 1.0);
+}`;
+    const webgl = () => {
+      const gl = sv.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' }); if (!gl) return false;
+      const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null; };
+      const vs = sh(gl.VERTEX_SHADER, 'attribute vec2 a; void main() { gl_Position = vec4(a, 0.0, 1.0); }'), fs = sh(gl.FRAGMENT_SHADER, FRAG);
+      const pg = gl.createProgram(); if (!vs || !fs) return false;
+      gl.attachShader(pg, vs); gl.attachShader(pg, fs); gl.linkProgram(pg); if (!gl.getProgramParameter(pg, gl.LINK_STATUS)) return false;
+      gl.useProgram(pg);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      const la = gl.getAttribLocation(pg, 'a'); gl.enableVertexAttribArray(la); gl.vertexAttribPointer(la, 2, gl.FLOAT, false, 0, 0);
+      const U = (n) => gl.getUniformLocation(pg, n), uRes = U('res'), uTime = U('time'), uScroll = U('scroll'), uCell = U('cell'), uRings = U('rings');
+      const CELL = 3, buf = new Float32Array(18); // 画面の 3px を 1 点として描き、引きのばす(やわらかく見え、軽い)
+      size = () => { sv.width = Math.ceil(innerWidth / CELL); sv.height = Math.ceil(innerHeight / CELL); gl.viewport(0, 0, sv.width, sv.height); };
+      draw = (time) => {
+        const now = performance.now(); live(now);
+        for (let i = 0; i < 6; i++) { const r = rings[i]; buf[i * 3] = r ? r.x : 0; buf[i * 3 + 1] = r ? r.y : 0; buf[i * 3 + 2] = r ? (now - r.t) / 1600 : -1; }
+        gl.uniform2f(uRes, sv.width, sv.height); gl.uniform1f(uTime, time); gl.uniform1f(uScroll, scrollY); gl.uniform1f(uCell, CELL); gl.uniform3fv(uRings, buf);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      };
+      return true;
     };
-    if (reduce) draw(0);
+    if (!webgl()) {
+      // GPU が使えないとき: 粗い升目を CPU で計算する。重いので、升を大きく、こま数を半分にする
+      const old = sv; sv = old.cloneNode(); old.replaceWith(sv);
+      const sx = sv.getContext('2d'), CELL = 14, BASE = [222, 238, 248]; every = 66;
+      let gw = 0, gh = 0, img = null;
+      size = () => { gw = Math.ceil(innerWidth / CELL); gh = Math.ceil(innerHeight / CELL); sv.width = gw; sv.height = gh; img = sx.createImageData(gw, gh); };
+      draw = (time) => {
+        const d = img.data, k = TAU / 304 * CELL, t = time * 0.35;
+        for (let gy = 0; gy < gh; gy++) for (let gx = 0; gx < gw; gx++) {
+          const px = (gx * k) % TAU - 250, py = (gy * k + scrollY * 0.5 / CELL * k) % TAU - 250;
+          let ix = px, iy = py, c = 1;
+          for (let n = 0; n < 4; n++) {
+            const tt = t * (1 - 3.5 / (n + 1));
+            const nx = px + Math.cos(tt - ix) + Math.sin(tt + iy), ny = py + Math.sin(tt - iy) + Math.cos(tt + ix);
+            ix = nx; iy = ny;
+            c += 1 / Math.hypot(px / (Math.sin(ix + tt) / 0.005), py / (Math.cos(iy + tt) / 0.005));
+          }
+          c = 1.17 - Math.pow(c / 4, 1.4);
+          const v = Math.min(1, Math.pow(Math.abs(c), 7)), o = (gy * gw + gx) * 4; // 1 で網目(白)、0 で水の色
+          d[o] = BASE[0] + (255 - BASE[0]) * v; d[o + 1] = BASE[1] + (255 - BASE[1]) * v; d[o + 2] = BASE[2] + (255 - BASE[2]) * v; d[o + 3] = 255;
+        }
+        sx.putImageData(img, 0, 0);
+        const now = performance.now(); live(now);
+        for (const r of rings) {
+          const a = (now - r.t) / 1600;
+          for (let j = 0; j < 3; j++) { // 3 重の輪。外ほど早く薄れる
+            const rad = (a * 40 - j * 3) * 8 / CELL; if (rad <= 0) continue;
+            sx.beginPath(); sx.arc(r.x / CELL, r.y / CELL, rad, 0, TAU);
+            sx.lineWidth = 1; sx.strokeStyle = `rgba(150,190,215,${((1 - a) * 0.55 * (1 - j * 0.3)).toFixed(3)})`; sx.stroke();
+          }
+        }
+      };
+    }
+    size();
+    if (reduce) { draw(0); addEventListener('resize', () => { size(); draw(0); }); }
     else {
       let lastS = 0;
-      const loop = (now) => { if (now - lastS > 33) { lastS = now; draw((now - t0) / 1000); } requestAnimationFrame(loop); }; // 30 こま/秒で十分
+      const loop = (now) => { if (now - lastS >= every) { lastS = now; draw((now - t0) / 1000); } requestAnimationFrame(loop); };
       requestAnimationFrame(loop);
-      addEventListener('resize', () => draw((performance.now() - t0) / 1000));
+      addEventListener('resize', () => { size(); draw((performance.now() - t0) / 1000); });
     }
   }
 
