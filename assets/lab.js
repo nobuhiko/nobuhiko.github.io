@@ -570,5 +570,55 @@
     add(cv, SPECIES.festiva, { len: 0.74, N: 36, x: 0.48 });
   }
 
+  // --- 水面(トップだけ)。上からのぞく浅い水槽の、水の面。粗い升目で光の網目を計算して、引きのばして重ねる ---
+  if (document.documentElement.classList.contains('home')) {
+    const sv = document.createElement('canvas'); sv.className = 'surface'; sv.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(sv);
+    const sx = sv.getContext('2d');
+    const CELL = 8; // 1 升 = 画面の 8px
+    let gw = 0, gh = 0, img = null;
+    const size = () => { gw = Math.ceil(innerWidth / CELL); gh = Math.ceil(innerHeight / CELL); sv.width = gw; sv.height = gh; img = sx.createImageData(gw, gh); };
+    size(); addEventListener('resize', size);
+    const BASE = [222, 238, 248]; // 網目のないところの水の色(白地に掛けた色)
+    const rings = []; // 押したところから広がる波紋
+    if (!reduce) addEventListener('pointerdown', (e) => { rings.push({ x: e.clientX / CELL, y: e.clientY / CELL, t: performance.now() }); if (rings.length > 6) rings.shift(); }, { passive: true });
+    const draw = (time) => {
+      const d = img.data, k = TAU / 38; // 38 升(約 300px)で模様がひとめぐり
+      const t = time * 0.35;
+      for (let gy = 0; gy < gh; gy++) for (let gx = 0; gx < gw; gx++) {
+        // 水底に落ちる光の網目(よく知られた sin を重ねる式)
+        const px = (gx * k) % TAU - 250, py = (gy * k + scrollY / CELL * k * 0.5) % TAU - 250;
+        let ix = px, iy = py, c = 1;
+        for (let n = 0; n < 4; n++) {
+          const tt = t * (1 - 3.5 / (n + 1));
+          const nx = px + Math.cos(tt - ix) + Math.sin(tt + iy), ny = py + Math.sin(tt - iy) + Math.cos(tt + ix);
+          ix = nx; iy = ny;
+          c += 1 / Math.hypot(px / (Math.sin(ix + tt) / 0.005), py / (Math.cos(iy + tt) / 0.005));
+        }
+        c = 1.17 - Math.pow(c / 4, 1.4);
+        const v = Math.min(1, Math.pow(Math.abs(c), 7)); // 1 で網目(白)、0 で水の色
+        const o = (gy * gw + gx) * 4;
+        d[o] = BASE[0] + (255 - BASE[0]) * v; d[o + 1] = BASE[1] + (255 - BASE[1]) * v; d[o + 2] = BASE[2] + (255 - BASE[2]) * v; d[o + 3] = 255;
+      }
+      sx.putImageData(img, 0, 0);
+      const now = performance.now();
+      for (let i = rings.length - 1; i >= 0; i--) {
+        const r = rings[i], a = (now - r.t) / 1600; if (a >= 1) { rings.splice(i, 1); continue; }
+        for (let j = 0; j < 3; j++) { // 3 重の輪。外ほど早く薄れる
+          const rad = (a * 40 - j * 3); if (rad <= 0) continue;
+          sx.beginPath(); sx.arc(r.x, r.y, rad, 0, TAU);
+          sx.lineWidth = 1.2; sx.strokeStyle = `rgba(150,190,215,${((1 - a) * 0.55 * (1 - j * 0.3)).toFixed(3)})`; sx.stroke();
+        }
+      }
+    };
+    if (reduce) draw(0);
+    else {
+      let lastS = 0;
+      const loop = (now) => { if (now - lastS > 33) { lastS = now; draw((now - t0) / 1000); } requestAnimationFrame(loop); }; // 30 こま/秒で十分
+      requestAnimationFrame(loop);
+      addEventListener('resize', () => draw((performance.now() - t0) / 1000));
+    }
+  }
+
   if (reduce) for (const it of items) paint(it, 0); else requestAnimationFrame(frame);
 })();
