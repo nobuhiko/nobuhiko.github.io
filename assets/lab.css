@@ -164,8 +164,11 @@
 .home .wander canvas { width: calc(var(--mm) * var(--u) * 1.5); aspect-ratio: 1; }
 /* 水面: 画面ぜんたいに重ねる、ゆらぐ光の網目と押したときの波紋。掛け合わせで重ねるので、白は白のまま、ほかは少し水色に沈む */
 .home .surface { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 6; pointer-events: none; mix-blend-mode: multiply; }
-/* 上からのぞく浅い水槽の見立て: 歩く個体は水の中にいて、底に影が落ちる(真下でなく少しずらし、ぼかす) */
-.home .wander canvas { filter: drop-shadow(var(--sx, 9px) var(--sy, 16px) 7px rgba(23, 48, 77, .2)); }
+/* 上からのぞく浅い水槽の見立て: ウミウシは底を這うので、影は体のすぐ下。水面の網目は体の上にもかかる */
+.home .wander canvas { filter: drop-shadow(2px 4px 3px rgba(23, 48, 77, .3)); }
+/* アオミノウミウシだけは水面に浮く: 水面より上に出し、影は遠くの底へ大きくぼけて落ちる */
+.lab.home .wander.float { z-index: 7; }
+.home .wander.float canvas { filter: drop-shadow(var(--sx, 30px) var(--sy, 44px) 8px rgba(23, 48, 77, .32)); }
 .lab.home .wander.go { position: fixed; left: 0; top: 0; right: auto; bottom: auto; translate: none; z-index: 5; will-change: transform; }
 .home .wander .hit { position: absolute; left: 50%; top: 50%; width: 46%; height: 46%; translate: -50% -50%; border-radius: 50%; pointer-events: auto; cursor: pointer; touch-action: manipulation; }
 .home .wander.pop canvas { animation: home-pop .45s cubic-bezier(.3, 1.6, .5, 1); }

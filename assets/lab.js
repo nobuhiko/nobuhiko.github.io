@@ -555,9 +555,12 @@
         const v = (mood.v + boost * 85) * slow; x += Math.cos(th) * v * dt; y += Math.sin(th) * v * dt;
         x = Math.max(x0, Math.min(x1, x)); y = Math.max(y0, Math.min(y1, y));
         wander.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -50%)`;
-        // 底の影: 光は画面の上の中ほどから。個体が光から離れるほど、影も外へずれる
-        wander.style.setProperty('--sx', (9 + (x / W - 0.5) * 12).toFixed(1) + 'px');
-        wander.style.setProperty('--sy', (16 + (y / H - 0.5) * 8).toFixed(1) + 'px');
+        // アオミノウミウシは水面に浮く。底の影は、光(画面の上の中ほど)から離れるほど外へずれる
+        const float = it.spec.type === 'glaucus'; wander.classList.toggle('float', float);
+        if (float) {
+          wander.style.setProperty('--sx', (30 + (x / W - 0.5) * 28).toFixed(1) + 'px');
+          wander.style.setProperty('--sy', (44 + (y / H - 0.5) * 20).toFixed(1) + 'px');
+        }
         it.opts.rot = th + Math.PI; it.bend = (turn + mood.bias) * 0.6;
       };
     }
