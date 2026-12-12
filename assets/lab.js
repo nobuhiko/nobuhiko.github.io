@@ -555,6 +555,9 @@
         const v = (mood.v + boost * 85) * slow; x += Math.cos(th) * v * dt; y += Math.sin(th) * v * dt;
         x = Math.max(x0, Math.min(x1, x)); y = Math.max(y0, Math.min(y1, y));
         wander.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -50%)`;
+        // 底の影: 光は画面の上の中ほどから。個体が光から離れるほど、影も外へずれる
+        wander.style.setProperty('--sx', (9 + (x / W - 0.5) * 12).toFixed(1) + 'px');
+        wander.style.setProperty('--sy', (16 + (y / H - 0.5) * 8).toFixed(1) + 'px');
         it.opts.rot = th + Math.PI; it.bend = (turn + mood.bias) * 0.6;
       };
     }
