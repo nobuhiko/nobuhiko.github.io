@@ -7,16 +7,16 @@
 カスタマイズがあってバージョンアップや自動更新ができない EC-CUBE・WordPress のサイトを AI が調べ、見つけた脆弱性を持ち主の承認で直すプラグインです。多くの脆弱性診断は報告書にまとめる所までですが、このプラグインは直す案を作り、承認で直して、開かなければその場で元に戻す所まで行います。
 
 ### EC-CUBE 版
-- 詳細ページ: https://umiushi-lab.com/shisa/
+- 詳細ページ: https://umiushi-lab.com/noremamo/
 - 対象バージョン: EC-CUBE 3.0 / 4.0 / 4.1 / 4.2 / 4.3 (2 系は対象外。移行にはデータ移行プラグインを利用)
   - 4.2・4.3 用: 4.3 の最新までのバージョンアップ (4.2 → 4.3 は PHP 8.1 以上) と部品更新・カスタマイズ診断・修正。ストア: https://www.ec-cube.net/products/detail.php?product_id=3703
   - 4.0・4.1 用: 4.0 → 4.1 への更新とカスタマイズ診断・修正。ストア: https://www.ec-cube.net/products/detail.php?product_id=3706
   - 3.0 用: 公式修正の出ない Twig・Symfony などの部品を修正移植版へ入れ替え (入れ替え後は PHP 7.4 でも動作) とカスタマイズ診断・修正。ストア: https://www.ec-cube.net/products/detail.php?product_id=3715
 - デモ・動画: https://ec-cube-demo43.umiushi-lab.com/admin/shisa/diagnosis / 説明動画 (2 分): https://www.youtube.com/watch?v=korG8HoW_mg
-- 技術資料: EC-CUBE と PHP のバージョン対応表 (PHP2Shell に当たるかの確かめ方): https://umiushi-lab.com/shisa/ec-cube-php/
+- 技術資料: EC-CUBE と PHP のバージョン対応表 (PHP2Shell に当たるかの確かめ方): https://umiushi-lab.com/noremamo/ec-cube-php/
 
 ### WordPress 版 (英語名: AI Security Check & Fix for WP)
-- 詳細ページ: https://umiushi-lab.com/shisa/wordpress/ (英語: https://umiushi-lab.com/en/shisa/)
+- 詳細ページ: https://umiushi-lab.com/noremamo/wordpress/ (英語: https://umiushi-lab.com/en/shisa/)
 - 対象環境: WordPress 6.2 以上、PHP 7.4 以上
 - 対象範囲: 制作会社に作ってもらった独自テーマ・サイト専用プラグイン、公開が停止されたプラグイン、古い WordPress のため保留されている更新など、自動更新が届かないコード
 - 無料プラグイン: WordPress.org「Umiushi Lab – Find Code That Updates Don't Reach」 https://wordpress.org/plugins/umiushi-unreached-updates/ (日本語: https://ja.wordpress.org/plugins/umiushi-unreached-updates/ )。更新が届かないコードをサイト内で一覧にするだけで、コードもデータも外へ送らない (確認のときフォルダ名だけ api.wordpress.org へ問い合わせる)
@@ -35,7 +35,7 @@
 - できないこと・保証しないこと:
   - 弱点が「無い」と言い切ること、まだ知られていない弱点を防ぐこと、サーバーの PHP の入れ替えはできない
   - 専門の人による脆弱性診断や保守の契約、PCI DSS などの基準への適合に代わるものではない
-- 利用規約: https://umiushi-lab.com/shisa/terms.html
+- 利用規約: https://umiushi-lab.com/noremamo/terms.html
 
 ## EC-CUBE プラグイン一覧 (オーナーズストア販売・買い切り・税込)
 

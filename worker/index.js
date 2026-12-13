@@ -20,7 +20,7 @@ function sourceOf(request) {
 }
 
 // URL の形は GitHub Pages のときと同じにする (ストアの審査に出した URL や、外から張られたリンクを変えないため):
-//   /shisa/ → /shisa/index.html、/shisa → /shisa/ へ 301、/tokushoho.html も /tokushoho も 200、無ければ 404.html
+//   /noremamo/ → /noremamo/index.html、/noremamo → /noremamo/ へ 301、/tokushoho.html も /tokushoho も 200、無ければ 404.html
 async function serve(request, env, url) {
   const at = (p) => env.ASSETS.fetch(new Request(new URL(p, url), request));
   const path = url.pathname;
@@ -56,6 +56,11 @@ export default {
       url.protocol = 'https:';
       url.port = '';
       return Response.redirect(url.toString(), 301);
+    }
+
+    // 診断プラグインのページは 2026-12-13 に /shisa/ から /noremamo/ (のれんまもり) へ移した。数える画像 (COUNTED) だけは /shisa/ に残す
+    if ((path === '/shisa' || path.startsWith('/shisa/')) && !COUNTED.has(path)) {
+      return Response.redirect(new URL('/noremamo' + path.slice('/shisa'.length) + url.search, url).toString(), 301);
     }
 
     const counted = COUNTED.has(path) || path.startsWith(COUNTED_PREFIX);

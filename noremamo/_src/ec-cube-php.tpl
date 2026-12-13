@@ -13,7 +13,7 @@
    "inLanguage": "ja",
    "datePublished": "2026-11-15",
    "dateModified": "2026-11-15",
-   "mainEntityOfPage": "https://umiushi-lab.com/shisa/ec-cube-php/",
+   "mainEntityOfPage": "https://umiushi-lab.com/noremamo/ec-cube-php/",
    "author": {
     "@type": "Organization",
     "name": "うみうしラボ",
@@ -24,7 +24,7 @@
     "name": "うみうしラボ",
     "url": "https://umiushi-lab.com/"
    },
-   "image": "https://umiushi-lab.com/shisa/og.png"
+   "image": "https://umiushi-lab.com/noremamo/og.png"
   },
   {
    "@type": "FAQPage",
