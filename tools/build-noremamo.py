@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
-"""shisa/ の日本語のページを、共通の枠(head・上の帯・パンくず・フッター)に入れて作る。
+"""noremamo/(のれんまもり。2026-12-13 に shisa/ から移した)の日本語のページを、共通の枠(head・上の帯・パンくず・フッター)に入れて作る。
 
-使い方: python3 tools/build-shisa.py
-- 元は shisa/_src/*.tpl(中身は HTML の断片。.html にすると、断片がそのままページとして公開されて検索に重なる)。先頭の <!--meta {...} --> に、置き場所(path)・種類(type)・題・説明・構造化データを書く
+使い方: python3 tools/build-noremamo.py
+- 元は noremamo/_src/*.tpl(中身は HTML の断片。.html にすると、断片がそのままページとして公開されて検索に重なる)。先頭の <!--meta {...} --> に、置き場所(path)・種類(type)・題・説明・構造化データを書く
 - 種類: lp(商品のページ。パンくずなし)/ hub(商品を並べるページ)/ doc(調べもののページ。パンくずあり)
-- 出すのは shisa/<path>index.html。作られたファイルは手で直さない(直すのは _src と、このファイルと shisa.css)
-- 見た目は shisa/shisa.css の 1 枚。決まり: 不要なラベルや説明を避け、レイアウトに説明させる
+- 出すのは noremamo/<path>index.html。作られたファイルは手で直さない(直すのは _src と、このファイルと shisa.css)
+- 見た目は noremamo/shisa.css の 1 枚。決まり: 不要なラベルや説明を避け、レイアウトに説明させる
 """
 import json
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SRC = ROOT / "shisa" / "_src"
-BASE = "https://umiushi-lab.com/shisa/"
-HUB_NAME = "脆弱性を AI で診断・修正するプラグイン"
+SRC = ROOT / "noremamo" / "_src"
+BASE = "https://umiushi-lab.com/noremamo/"
+HUB_NAME = "のれんまもり"
 ORG = {"@type": "Organization", "name": "合同会社うみうしラボ", "url": "https://umiushi-lab.com/"}
 CSS_VER = "20261209b"
 # お知らせの帯(1 行)。時事の話(PHP の脆弱性など)は、ここと専用のページにだけ書く。
@@ -29,7 +29,7 @@ def build(src: Path) -> Path:
     m = re.match(r"<!--meta\n(.*?)\n-->\n", text, re.S)
     meta, body = json.loads(m.group(1)), text[m.end():]
     path = meta["path"]
-    up = "../" if path else ""          # shisa/ まで戻る
+    up = "../" if path else ""          # noremamo/ まで戻る
     root = up + "../"                   # サイトのトップまで戻る
     url = BASE + path
     graph = list(meta.get("jsonld", []))
@@ -67,7 +67,7 @@ def build(src: Path) -> Path:
 <meta property="og:url" content="{url}">
 <meta property="og:site_name" content="うみうしラボ">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:image" content="https://umiushi-lab.com/shisa/{meta.get("og", "og.png")}">
+<meta property="og:image" content="https://umiushi-lab.com/noremamo/{meta.get("og", "og.png")}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -91,7 +91,7 @@ def build(src: Path) -> Path:
 </body>
 </html>
 """
-    dest = ROOT / "shisa" / path / "index.html"
+    dest = ROOT / "noremamo" / path / "index.html"
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(out, encoding="utf-8")
     return dest

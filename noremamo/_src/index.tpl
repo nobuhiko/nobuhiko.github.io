@@ -1,34 +1,178 @@
-<!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EC-CUBE の脆弱性を AI で診断・修正するプラグイン | うみうしラボ</title>
-<meta name="description" content="カスタマイズがあってバージョンアップできない EC-CUBE のお店を AI が調べ、見つけた脆弱性を店主の承認で直すプラグイン。バージョンアップも承認ひとつで。お店が開かなければ、その場で元に戻します。無料の点検から始められます。">
-<meta property="og:title" content="EC-CUBE の脆弱性を AI で診断・修正するプラグイン">
-<meta property="og:description" content="カスタマイズがあってバージョンアップできない EC-CUBE のお店を AI が調べ、見つけた脆弱性を店主の承認で直すプラグイン。バージョンアップも承認ひとつで。お店が開かなければ、その場で元に戻します。無料の点検から始められます。">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://umiushi-lab.com/shisa/">
-<meta property="og:site_name" content="うみうしラボ">
-<meta property="og:locale" content="ja_JP">
-<meta property="og:image" content="https://umiushi-lab.com/shisa/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://umiushi-lab.com/shisa/">
-<script type="application/ld+json">
-{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "脆弱性を AI で診断・修正するプラグイン", "description": "カスタマイズがあってバージョンアップできない EC-CUBE のお店を AI が調べ、見つけた脆弱性を店主の承認で直すプラグイン。バージョンアップも承認で行い、お店が開かなければ、その場で元に戻します。", "applicationCategory": "SecurityApplication", "operatingSystem": "EC-CUBE 3.0, EC-CUBE 4.0, EC-CUBE 4.1, EC-CUBE 4.2, EC-CUBE 4.3", "inLanguage": "ja", "url": "https://umiushi-lab.com/shisa/", "image": "https://umiushi-lab.com/shisa/og.png", "publisher": {"@type": "Organization", "@id": "https://umiushi-lab.com/#organization", "name": "合同会社うみうしラボ", "url": "https://umiushi-lab.com/"}, "offers": [{"@type": "Offer", "name": "プラグインと無料の点検", "price": "0", "priceCurrency": "JPY", "availability": "https://schema.org/InStock", "url": "https://umiushi-lab.com/shisa/#price", "seller": {"@type": "Organization", "@id": "https://umiushi-lab.com/#organization", "name": "合同会社うみうしラボ", "url": "https://umiushi-lab.com/"}}, {"@type": "Offer", "name": "1 回の点検と直し(初回。通常 100,000 円)", "price": "50000", "priceCurrency": "JPY", "availability": "https://schema.org/InStock", "url": "https://umiushi-lab.com/shisa/#price", "seller": {"@type": "Organization", "@id": "https://umiushi-lab.com/#organization", "name": "合同会社うみうしラボ", "url": "https://umiushi-lab.com/"}}, {"@type": "Offer", "name": "1 回の点検と直し(2 回目から)", "price": "30000", "priceCurrency": "JPY", "availability": "https://schema.org/InStock", "url": "https://umiushi-lab.com/shisa/#price", "seller": {"@type": "Organization", "@id": "https://umiushi-lab.com/#organization", "name": "合同会社うみうしラボ", "url": "https://umiushi-lab.com/"}}, {"@type": "Offer", "name": "毎日の見張り(月額)", "price": "50000", "priceCurrency": "JPY", "availability": "https://schema.org/InStock", "url": "https://umiushi-lab.com/shisa/#price", "seller": {"@type": "Organization", "@id": "https://umiushi-lab.com/#organization", "name": "合同会社うみうしラボ", "url": "https://umiushi-lab.com/"}, "priceSpecification": {"@type": "UnitPriceSpecification", "price": "50000", "priceCurrency": "JPY", "billingDuration": "P1M"}}], "installUrl": ["https://www.ec-cube.net/products/detail.php?product_id=3703", "https://www.ec-cube.net/products/detail.php?product_id=3706", "https://www.ec-cube.net/products/detail.php?product_id=3715"], "author": {"@type": "Person", "@id": "https://umiushi-lab.com/#person", "name": "木元 伸彦", "jobTitle": "合同会社うみうしラボ 代表", "description": "EC-CUBE 本体のコミッター。EC-CUBE 公式データ移行プラグインの作者", "url": "https://umiushi-lab.com/", "sameAs": ["https://github.com/nobuhiko"]}}, {"@type": "VideoObject", "name": "更新できない EC-CUBE を、承認ひとつで直す|脆弱性を AI で診断・修正するプラグイン", "description": "なぜ最新にできないのか、入れると何が起きるのかを、実際の管理画面で説明します(2 分)。", "thumbnailUrl": "https://umiushi-lab.com/shisa/explain-thumb.jpg", "uploadDate": "2026-11-14T00:00:00+09:00", "duration": "PT2M3S", "embedUrl": "https://www.youtube-nocookie.com/embed/korG8HoW_mg", "contentUrl": "https://www.youtube.com/watch?v=korG8HoW_mg", "publisher": {"@type": "Organization", "name": "合同会社うみうしラボ", "url": "https://umiushi-lab.com/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "お店のデータやパスワードは?", "acceptedAnswer": {"@type": "Answer", "text": "パスワードはお預かりしません。データベースの中身(お客さまの情報)とアクセスのログは読みません。点検で読んだプログラムのファイルは、AI(Anthropic の Claude)に送ります。送った内容は、AI の学習には使われません。"}}, {"@type": "Question", "name": "1 回ですべて直りますか?", "acceptedAnswer": {"@type": "Answer", "text": "直せるものは、承認すれば直る形まで出します。残りは「続けて点検」で片付けます(最初の点検から 7 日のあいだ、回数は使いません)。"}}, {"@type": "Question", "name": "直せないものは、どうなりますか?", "acceptedAnswer": {"@type": "Answer", "text": "いまできる守りを入れて、残っている危なさを報告に書きます。制作会社やサーバー会社にそのまま渡せる文も付けます。"}}, {"@type": "Question", "name": "セキュリティ診断(脆弱性診断)とは、何が違いますか?", "acceptedAnswer": {"@type": "Answer", "text": "多くの診断は、報告書にまとめる所までです。このプラグインは、その先の「直す」までを行います。"}}, {"@type": "Question", "name": "制作会社ですが、お客さんのお店に入れられますか?", "acceptedAnswer": {"@type": "Answer", "text": "入れられます。複数のお店でのご利用は、メールでご相談ください。"}}, {"@type": "Question", "name": "お支払いの方法は?", "acceptedAnswer": {"@type": "Answer", "text": "クレジットカードです。プラグインの「プラン」の画面から申し込みます。"}}]}]}
-</script>
-<link rel="icon" href="../favicon.ico" sizes="any">
-<link rel="icon" href="../favicon-32.png" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap">
-<link rel="stylesheet" href="shisa.css?v=20261209b">
-</head>
-<body class="page-lp">
-<header class="top"><div class="wrap"><span class="name">脆弱性を AI で診断・修正するプラグイン</span><a class="lab" href="../">うみうしラボ</a></div></header>
-<main>
+<!--meta
+{
+ "path": "",
+ "type": "lp",
+ "crumb": "脆弱性を AI で診断・修正するプラグイン",
+ "title": "EC-CUBE の脆弱性を AI で診断・修正するプラグイン | うみうしラボ",
+ "description": "カスタマイズがあってバージョンアップできない EC-CUBE のお店を AI が調べ、見つけた脆弱性を店主の承認で直すプラグイン。バージョンアップも承認ひとつで。お店が開かなければ、その場で元に戻します。無料の点検から始められます。",
+ "jsonld": [
+  {
+   "@type": "SoftwareApplication",
+   "name": "脆弱性を AI で診断・修正するプラグイン",
+   "description": "カスタマイズがあってバージョンアップできない EC-CUBE のお店を AI が調べ、見つけた脆弱性を店主の承認で直すプラグイン。バージョンアップも承認で行い、お店が開かなければ、その場で元に戻します。",
+   "applicationCategory": "SecurityApplication",
+   "operatingSystem": "EC-CUBE 3.0, EC-CUBE 4.0, EC-CUBE 4.1, EC-CUBE 4.2, EC-CUBE 4.3",
+   "inLanguage": "ja",
+   "url": "https://umiushi-lab.com/noremamo/",
+   "image": "https://umiushi-lab.com/noremamo/og.png",
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://umiushi-lab.com/#organization",
+    "name": "合同会社うみうしラボ",
+    "url": "https://umiushi-lab.com/"
+   },
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "プラグインと無料の点検",
+     "price": "0",
+     "priceCurrency": "JPY",
+     "availability": "https://schema.org/InStock",
+     "url": "https://umiushi-lab.com/noremamo/#price",
+     "seller": {
+      "@type": "Organization",
+      "@id": "https://umiushi-lab.com/#organization",
+      "name": "合同会社うみうしラボ",
+      "url": "https://umiushi-lab.com/"
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "1 回の点検と直し(初回。通常 100,000 円)",
+     "price": "50000",
+     "priceCurrency": "JPY",
+     "availability": "https://schema.org/InStock",
+     "url": "https://umiushi-lab.com/noremamo/#price",
+     "seller": {
+      "@type": "Organization",
+      "@id": "https://umiushi-lab.com/#organization",
+      "name": "合同会社うみうしラボ",
+      "url": "https://umiushi-lab.com/"
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "1 回の点検と直し(2 回目から)",
+     "price": "30000",
+     "priceCurrency": "JPY",
+     "availability": "https://schema.org/InStock",
+     "url": "https://umiushi-lab.com/noremamo/#price",
+     "seller": {
+      "@type": "Organization",
+      "@id": "https://umiushi-lab.com/#organization",
+      "name": "合同会社うみうしラボ",
+      "url": "https://umiushi-lab.com/"
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "毎日の見張り(月額)",
+     "price": "50000",
+     "priceCurrency": "JPY",
+     "availability": "https://schema.org/InStock",
+     "url": "https://umiushi-lab.com/noremamo/#price",
+     "seller": {
+      "@type": "Organization",
+      "@id": "https://umiushi-lab.com/#organization",
+      "name": "合同会社うみうしラボ",
+      "url": "https://umiushi-lab.com/"
+     },
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "50000",
+      "priceCurrency": "JPY",
+      "billingDuration": "P1M"
+     }
+    }
+   ],
+   "installUrl": [
+    "https://www.ec-cube.net/products/detail.php?product_id=3703",
+    "https://www.ec-cube.net/products/detail.php?product_id=3706",
+    "https://www.ec-cube.net/products/detail.php?product_id=3715"
+   ],
+   "author": {
+    "@type": "Person",
+    "@id": "https://umiushi-lab.com/#person",
+    "name": "木元 伸彦",
+    "jobTitle": "合同会社うみうしラボ 代表",
+    "description": "EC-CUBE 本体のコミッター。EC-CUBE 公式データ移行プラグインの作者",
+    "url": "https://umiushi-lab.com/",
+    "sameAs": [
+     "https://github.com/nobuhiko"
+    ]
+   }
+  },
+  {
+   "@type": "VideoObject",
+   "name": "更新できない EC-CUBE を、承認ひとつで直す|脆弱性を AI で診断・修正するプラグイン",
+   "description": "なぜ最新にできないのか、入れると何が起きるのかを、実際の管理画面で説明します(2 分)。",
+   "thumbnailUrl": "https://umiushi-lab.com/shisa/explain-thumb.jpg",
+   "uploadDate": "2026-11-14T00:00:00+09:00",
+   "duration": "PT2M3S",
+   "embedUrl": "https://www.youtube-nocookie.com/embed/korG8HoW_mg",
+   "contentUrl": "https://www.youtube.com/watch?v=korG8HoW_mg",
+   "publisher": {
+    "@type": "Organization",
+    "name": "合同会社うみうしラボ",
+    "url": "https://umiushi-lab.com/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "お店のデータやパスワードは?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "パスワードはお預かりしません。データベースの中身(お客さまの情報)とアクセスのログは読みません。点検で読んだプログラムのファイルは、AI(Anthropic の Claude)に送ります。送った内容は、AI の学習には使われません。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "1 回ですべて直りますか?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "直せるものは、承認すれば直る形まで出します。残りは「続けて点検」で片付けます(最初の点検から 7 日のあいだ、回数は使いません)。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "直せないものは、どうなりますか?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "いまできる守りを入れて、残っている危なさを報告に書きます。制作会社やサーバー会社にそのまま渡せる文も付けます。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "セキュリティ診断(脆弱性診断)とは、何が違いますか?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "多くの診断は、報告書にまとめる所までです。このプラグインは、その先の「直す」までを行います。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "制作会社ですが、お客さんのお店に入れられますか?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "入れられます。複数のお店でのご利用は、メールでご相談ください。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "お支払いの方法は?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "クレジットカードです。プラグインの「プラン」の画面から申し込みます。"
+     }
+    }
+   ]
+  }
+ ]
+}
+-->
 <div class="hero"><div class="wrap">
 <p class="pre">カスタマイズしていて、バージョンアップできないお店へ</p>
 <h1>EC-CUBE の脆弱性を<br>AI で診断・修正するプラグイン</h1>
@@ -43,7 +187,7 @@
 <p class="picklabel">オーナーズストアから、無料で入手する</p>
 <div class="pick three"><a class="cta" href="https://www.ec-cube.net/products/detail.php?product_id=3703">4.2・4.3 のお店</a><a class="cta" href="https://www.ec-cube.net/products/detail.php?product_id=3706">4.0・4.1 のお店</a><a class="cta" href="https://www.ec-cube.net/products/detail.php?product_id=3715">3.0 のお店</a></div>
 </div>
-<a class="video" href="https://www.youtube.com/watch?v=korG8HoW_mg"><img src="explain-thumb.jpg" width="1280" height="720" alt="説明の動画の一場面。なぜ最新にできないのかを管理画面で説明している"><span>▶ 2 分の動画を見る</span></a>
+<a class="video" href="https://www.youtube.com/watch?v=korG8HoW_mg"><img src="/shisa/explain-thumb.jpg" width="1280" height="720" alt="説明の動画の一場面。なぜ最新にできないのかを管理画面で説明している"><span>▶ 2 分の動画を見る</span></a>
 </div></div></div>
 
 <div class="cred"><div class="wrap">
@@ -191,9 +335,3 @@
 <a class="sub2" href="https://ec-cube-demo43.umiushi-lab.com/admin/shisa/diagnosis">先に、デモのお店で試す</a>
 </div></section>
 <div class="bar"><a href="#store">無料で入手する(かんたん点検 0 円)</a></div>
-</main>
-<footer class="foot"><div class="wrap"><span>© 2026 <a href="../">合同会社うみうしラボ</a></span><span><a href="terms.html">利用規約</a><a href="../tokushoho.html">特定商取引法に基づく表記</a></span></div></footer>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-YYZQDTEPR0"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YYZQDTEPR0');</script>
-</body>
-</html>

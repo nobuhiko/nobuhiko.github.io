@@ -1,37 +1,156 @@
-<!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WordPress の脆弱性を AI で診断・修正するプラグイン | うみうしラボ</title>
-<meta name="description" content="制作会社に作ってもらったテーマや、更新の止まったプラグインがある WordPress のサイトを AI が調べ、見つけた脆弱性を持ち主の承認で直すプラグイン。サイトが開かなければ、その場で元に戻します。無料のプラグインから始められます。">
-<meta property="og:title" content="WordPress の脆弱性を AI で診断・修正するプラグイン">
-<meta property="og:description" content="制作会社に作ってもらったテーマや、更新の止まったプラグインがある WordPress のサイトを AI が調べ、見つけた脆弱性を持ち主の承認で直すプラグイン。サイトが開かなければ、その場で元に戻します。無料のプラグインから始められます。">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://umiushi-lab.com/shisa/wordpress/">
-<meta property="og:site_name" content="うみうしラボ">
-<meta property="og:locale" content="ja_JP">
-<meta property="og:image" content="https://umiushi-lab.com/shisa/wordpress/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://umiushi-lab.com/shisa/wordpress/">
-<link rel="alternate" hreflang="ja" href="https://umiushi-lab.com/shisa/wordpress/">
-<link rel="alternate" hreflang="en" href="https://umiushi-lab.com/en/shisa/">
-<link rel="alternate" hreflang="x-default" href="https://umiushi-lab.com/en/shisa/">
-<script type="application/ld+json">
-{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "WP の脆弱性を AI で診断・修正", "alternateName": ["AI Security Check & Fix for WP"], "description": "制作会社に作ってもらったテーマや、更新の止まったプラグインがある WordPress のサイトを AI が調べ、見つけた脆弱性を持ち主の承認で直すプラグイン。サイトが開かなければ、その場で元に戻します。無料のプラグインから始められます。", "applicationCategory": "SecurityApplication", "operatingSystem": "WordPress 6.2 以上, PHP 7.4 以上", "inLanguage": "ja", "url": "https://umiushi-lab.com/shisa/wordpress/", "image": "https://umiushi-lab.com/shisa/wordpress/og.png", "publisher": {"@type": "Organization", "@id": "https://umiushi-lab.com/#organization", "name": "合同会社うみうしラボ", "url": "https://umiushi-lab.com/"}, "author": {"@type": "Person", "@id": "https://umiushi-lab.com/#person", "name": "木元 伸彦", "jobTitle": "合同会社うみうしラボ 代表", "url": "https://umiushi-lab.com/", "sameAs": ["https://github.com/nobuhiko"]}, "offers": [{"@type": "Offer", "name": "無料のプラグイン", "price": "0", "priceCurrency": "JPY", "availability": "https://schema.org/InStock", "url": "https://umiushi-lab.com/shisa/wordpress/#price", "seller": {"@type": "Organization", "@id": "https://umiushi-lab.com/#organization", "name": "合同会社うみうしラボ", "url": "https://umiushi-lab.com/"}}, {"@type": "Offer", "name": "1 回の点検と直し(初回。通常 100,000 円)", "price": "50000", "priceCurrency": "JPY", "availability": "https://schema.org/InStock", "url": "https://umiushi-lab.com/shisa/wordpress/#price", "seller": {"@type": "Organization", "@id": "https://umiushi-lab.com/#organization", "name": "合同会社うみうしラボ", "url": "https://umiushi-lab.com/"}}, {"@type": "Offer", "name": "1 回の点検と直し(2 回目から)", "price": "30000", "priceCurrency": "JPY", "availability": "https://schema.org/InStock", "url": "https://umiushi-lab.com/shisa/wordpress/#price", "seller": {"@type": "Organization", "@id": "https://umiushi-lab.com/#organization", "name": "合同会社うみうしラボ", "url": "https://umiushi-lab.com/"}}, {"@type": "Offer", "name": "毎日の見張り(月額)", "price": "50000", "priceCurrency": "JPY", "availability": "https://schema.org/InStock", "url": "https://umiushi-lab.com/shisa/wordpress/#price", "seller": {"@type": "Organization", "@id": "https://umiushi-lab.com/#organization", "name": "合同会社うみうしラボ", "url": "https://umiushi-lab.com/"}, "priceSpecification": {"@type": "UnitPriceSpecification", "price": "50000", "priceCurrency": "JPY", "billingDuration": "P1M"}}], "installUrl": "https://ja.wordpress.org/plugins/umiushi-unreached-updates/"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "無料のプラグインは、コードやデータをサイトの外に送りますか?", "acceptedAnswer": {"@type": "Answer", "text": "送りません。サーバーの中でファイルを調べ、管理画面でボタンを押したときだけ、入っているプラグインのフォルダ名を api.wordpress.org(WordPress 本体が更新確認に使う先)へ問い合わせます。それ以外のコードやデータは外に送りません。"}}, {"@type": "Question", "name": "有料の診断・修正では、サイトのデータやパスワードはどう扱われますか?", "acceptedAnswer": {"@type": "Answer", "text": "管理画面のパスワードはお預かりしません。データベースの中身(記事・ユーザー・コメント・個人情報)とアクセスのログは読みません。点検で読んだプログラムファイルは、AI(Anthropic の Claude)に送ります。送った内容は、AI の学習には使われません。"}}, {"@type": "Question", "name": "1 回ですべて直りますか?", "acceptedAnswer": {"@type": "Answer", "text": "直せるものは承認すれば直る形まで出します。残りは「続けて点検」で片付けます(最初の点検から 7 日以内なら回数は使いません)。"}}, {"@type": "Question", "name": "購入した有料テーマや有料プラグインが一覧に出ました。問題がありますか?", "acceptedAnswer": {"@type": "Answer", "text": "一覧に出ただけで問題とは限りません。WordPress.org の審査や自動更新の対象外で、販売元から独自に更新されるコードであることを示しています。更新が止まっていないか、中身の確認が必要かを判断する材料として表示します。"}}, {"@type": "Question", "name": "制作会社ですが、お客さんのサイトに入れられますか?", "acceptedAnswer": {"@type": "Answer", "text": "入れられます。複数サイトでのご利用は、メール(info@umiushi-lab.com)でご相談ください。"}}]}]}
-</script>
-<link rel="icon" href="../../favicon.ico" sizes="any">
-<link rel="icon" href="../../favicon-32.png" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap">
-<link rel="stylesheet" href="../shisa.css?v=20261209b">
-</head>
-<body class="page-lp theme-wp">
-<header class="top"><div class="wrap"><a class="name" href="../">脆弱性を AI で診断・修正するプラグイン</a><a class="lab" href="../../">うみうしラボ</a></div></header>
-<main>
+<!--meta
+{
+ "path": "wordpress/",
+ "type": "lp",
+ "crumb": "WordPress 用",
+ "title": "WordPress の脆弱性を AI で診断・修正するプラグイン | うみうしラボ",
+ "description": "制作会社に作ってもらったテーマや、更新の止まったプラグインがある WordPress のサイトを AI が調べ、見つけた脆弱性を持ち主の承認で直すプラグイン。サイトが開かなければ、その場で元に戻します。無料のプラグインから始められます。",
+ "hreflang_en": "https://umiushi-lab.com/en/shisa/",
+ "jsonld": [
+  {
+   "@type": "SoftwareApplication",
+   "name": "WP の脆弱性を AI で診断・修正",
+   "alternateName": [
+    "AI Security Check & Fix for WP"
+   ],
+   "description": "制作会社に作ってもらったテーマや、更新の止まったプラグインがある WordPress のサイトを AI が調べ、見つけた脆弱性を持ち主の承認で直すプラグイン。サイトが開かなければ、その場で元に戻します。無料のプラグインから始められます。",
+   "applicationCategory": "SecurityApplication",
+   "operatingSystem": "WordPress 6.2 以上, PHP 7.4 以上",
+   "inLanguage": "ja",
+   "url": "https://umiushi-lab.com/noremamo/wordpress/",
+   "image": "https://umiushi-lab.com/noremamo/wordpress/og.png",
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://umiushi-lab.com/#organization",
+    "name": "合同会社うみうしラボ",
+    "url": "https://umiushi-lab.com/"
+   },
+   "author": {
+    "@type": "Person",
+    "@id": "https://umiushi-lab.com/#person",
+    "name": "木元 伸彦",
+    "jobTitle": "合同会社うみうしラボ 代表",
+    "url": "https://umiushi-lab.com/",
+    "sameAs": [
+     "https://github.com/nobuhiko"
+    ]
+   },
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "無料のプラグイン",
+     "price": "0",
+     "priceCurrency": "JPY",
+     "availability": "https://schema.org/InStock",
+     "url": "https://umiushi-lab.com/noremamo/wordpress/#price",
+     "seller": {
+      "@type": "Organization",
+      "@id": "https://umiushi-lab.com/#organization",
+      "name": "合同会社うみうしラボ",
+      "url": "https://umiushi-lab.com/"
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "1 回の点検と直し(初回。通常 100,000 円)",
+     "price": "50000",
+     "priceCurrency": "JPY",
+     "availability": "https://schema.org/InStock",
+     "url": "https://umiushi-lab.com/noremamo/wordpress/#price",
+     "seller": {
+      "@type": "Organization",
+      "@id": "https://umiushi-lab.com/#organization",
+      "name": "合同会社うみうしラボ",
+      "url": "https://umiushi-lab.com/"
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "1 回の点検と直し(2 回目から)",
+     "price": "30000",
+     "priceCurrency": "JPY",
+     "availability": "https://schema.org/InStock",
+     "url": "https://umiushi-lab.com/noremamo/wordpress/#price",
+     "seller": {
+      "@type": "Organization",
+      "@id": "https://umiushi-lab.com/#organization",
+      "name": "合同会社うみうしラボ",
+      "url": "https://umiushi-lab.com/"
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "毎日の見張り(月額)",
+     "price": "50000",
+     "priceCurrency": "JPY",
+     "availability": "https://schema.org/InStock",
+     "url": "https://umiushi-lab.com/noremamo/wordpress/#price",
+     "seller": {
+      "@type": "Organization",
+      "@id": "https://umiushi-lab.com/#organization",
+      "name": "合同会社うみうしラボ",
+      "url": "https://umiushi-lab.com/"
+     },
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "50000",
+      "priceCurrency": "JPY",
+      "billingDuration": "P1M"
+     }
+    }
+   ],
+   "installUrl": "https://ja.wordpress.org/plugins/umiushi-unreached-updates/"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "無料のプラグインは、コードやデータをサイトの外に送りますか?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "送りません。サーバーの中でファイルを調べ、管理画面でボタンを押したときだけ、入っているプラグインのフォルダ名を api.wordpress.org(WordPress 本体が更新確認に使う先)へ問い合わせます。それ以外のコードやデータは外に送りません。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "有料の診断・修正では、サイトのデータやパスワードはどう扱われますか?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "管理画面のパスワードはお預かりしません。データベースの中身(記事・ユーザー・コメント・個人情報)とアクセスのログは読みません。点検で読んだプログラムファイルは、AI(Anthropic の Claude)に送ります。送った内容は、AI の学習には使われません。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "1 回ですべて直りますか?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "直せるものは承認すれば直る形まで出します。残りは「続けて点検」で片付けます(最初の点検から 7 日以内なら回数は使いません)。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "購入した有料テーマや有料プラグインが一覧に出ました。問題がありますか?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "一覧に出ただけで問題とは限りません。WordPress.org の審査や自動更新の対象外で、販売元から独自に更新されるコードであることを示しています。更新が止まっていないか、中身の確認が必要かを判断する材料として表示します。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "制作会社ですが、お客さんのサイトに入れられますか?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "入れられます。複数サイトでのご利用は、メール(info@umiushi-lab.com)でご相談ください。"
+     }
+    }
+   ]
+  }
+ ],
+ "theme": "theme-wp",
+ "og": "wordpress/og.png"
+}
+-->
 <div class="hero"><div class="wrap">
 <p class="pre">作ってもらったテーマと、更新の止まったプラグインがあるサイトへ</p>
 <h1>WordPress の脆弱性を<br>AI で診断・修正するプラグイン</h1>
@@ -159,9 +278,3 @@
 <div class="pick"><a class="cta" href="https://ja.wordpress.org/plugins/umiushi-unreached-updates/">無料のプラグイン<small>WordPress.org</small></a><a class="cta" href="https://api.shisa.umiushi-lab.com/dl/wp" rel="nofollow">有料の診断・修正<small>zip をダウンロード</small></a></div>
 </div></section>
 <div class="bar"><a href="#store">無料のプラグインを入手する</a></div>
-</main>
-<footer class="foot"><div class="wrap"><span>© 2026 <a href="../../">合同会社うみうしラボ</a></span><span><a href="../terms.html">利用規約</a><a href="../../tokushoho.html">特定商取引法に基づく表記</a></span></div></footer>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-YYZQDTEPR0"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YYZQDTEPR0');</script>
-</body>
-</html>
