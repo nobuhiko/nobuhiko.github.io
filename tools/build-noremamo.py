@@ -5,7 +5,7 @@
 - 元は noremamo/_src/*.tpl(中身は HTML の断片。.html にすると、断片がそのままページとして公開されて検索に重なる)。先頭の <!--meta {...} --> に、置き場所(path)・種類(type)・題・説明・構造化データを書く
 - 種類: lp(商品のページ。パンくずなし)/ hub(商品を並べるページ)/ doc(調べもののページ。パンくずあり)
 - 出すのは noremamo/<path>index.html。作られたファイルは手で直さない(直すのは _src と、このファイルと shisa.css)
-- 見た目は noremamo/shisa.css の 1 枚。決まり: 不要なラベルや説明を避け、レイアウトに説明させる
+- 見た目は noremamo/noremamo.css(WordPress のページだけ shisa.css)。決まり: 不要なラベルや説明を避け、レイアウトに説明させる
 """
 import json
 import re
@@ -16,7 +16,10 @@ SRC = ROOT / "noremamo" / "_src"
 BASE = "https://umiushi-lab.com/noremamo/"
 HUB_NAME = "のれまも"
 ORG = {"@type": "Organization", "name": "合同会社うみうしラボ", "url": "https://umiushi-lab.com/"}
-CSS_VER = "20261209b"
+CSS_VER = "20261214a"
+# 見た目は 2 枚。EC-CUBE のページは noremamo.css(藍・生成り・金茶)、WordPress のページ(theme-wp)は前のままの shisa.css
+FONTS_NEW = "https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
+FONTS_OLD = "https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap"
 # お知らせの帯(1 行)。時事の話(PHP の脆弱性など)は、ここと専用のページにだけ書く。
 # 商品のページの本文には書かない(どのページにも同じ説明が並ぶため。2026-11-19)。空にすると帯は出ない
 NOTICE = None  # 例: ("PHP2Shell に当たるかを見分けて、対策を入れます", "ec-cube-php/")。2026-11-19: 形を決めるまで出さない
@@ -51,8 +54,11 @@ def build(src: Path) -> Path:
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
     main_open = '<main class="doc"><div class="wrap">' if meta["type"] == "doc" else "<main>"
     main_close = "</div></main>" if meta["type"] == "doc" else "</main>"
-    brand = (f'<span class="name">{HUB_NAME}</span>' if not path
-             else f'<a class="name" href="{up}">{HUB_NAME}</a>')
+    old = meta.get("theme") == "theme-wp"
+    css, fonts = ("shisa.css", FONTS_OLD) if old else ("noremamo.css", FONTS_NEW)
+    icon = "" if old else f'<img src="{up}icon-50x50.png" width="26" height="26" alt="">'
+    brand = (f'<span class="name">{icon}{HUB_NAME}</span>' if not path
+             else f'<a class="name" href="{up}">{icon}{HUB_NAME}</a>')
     top = f'<header class="top"><div class="wrap">{brand}<a class="lab" href="{root}">うみうしラボ</a></div></header>\n'
     out = f"""<!doctype html>
 <html lang="ja">
@@ -79,8 +85,8 @@ def build(src: Path) -> Path:
 <link rel="icon" href="{root}favicon-32.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap">
-<link rel="stylesheet" href="{up}shisa.css?v={CSS_VER}">
+<link rel="stylesheet" href="{fonts}">
+<link rel="stylesheet" href="{up}{css}?v={CSS_VER}">
 </head>
 <body class="page-{meta["type"]}{(" " + meta["theme"]) if meta.get("theme") else ""}">
 {top}{notice}{crumb}{main_open}
