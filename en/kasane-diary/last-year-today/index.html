@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What was the temperature on this day last year? Compare today with past years | Kasane</title>
+<meta name="description" content="See today's high and low for your town next to the same day last year, two years ago and three years ago. Search by city or use your location. Free, no sign-up. Weather data by Open-Meteo.">
+<meta property="og:title" content="What was the temperature on this day last year?">
+<meta property="og:description" content="See today's high and low for your town next to the same day in the last three years.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://umiushi-lab.com/en/kasane-diary/last-year-today/">
+<meta property="og:image" content="https://umiushi-lab.com/kasane-diary/img/ogp-en.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://umiushi-lab.com/en/kasane-diary/last-year-today/">
+<link rel="alternate" hreflang="ja" href="https://umiushi-lab.com/kasane-diary/kion/">
+<link rel="alternate" hreflang="en" href="https://umiushi-lab.com/en/kasane-diary/last-year-today/">
+<link rel="alternate" hreflang="x-default" href="https://umiushi-lab.com/en/kasane-diary/last-year-today/">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "What was the temperature on this day last year?",
+ "description": "A free tool that shows today's high and low next to the same day in each of the last three years.",
+ "url": "https://umiushi-lab.com/en/kasane-diary/last-year-today/",
+ "applicationCategory": "UtilitiesApplication",
+ "operatingSystem": "Any",
+ "inLanguage": "en",
+ "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+ "author": { "@type": "Organization", "name": "Umiushi Lab LLC", "url": "https://umiushi-lab.com/en/" }
+}
+</script>
+<meta name="apple-itunes-app" content="app-id=6811230663">
+<link rel="icon" href="../../../kasane-diary/img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://archive-api.open-meteo.com" crossorigin>
+<link rel="preconnect" href="https://api.open-meteo.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;700;800&family=Zen+Kaku+Gothic+New:wght@500;700&family=Shippori+Mincho:wght@600&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="../../../assets/site.css?v=20261110">
+<link rel="stylesheet" href="../../../kasane-diary/kion/kion.css?v=20261210">
+</head>
+<body class="light kasane" style="--accent:#D96C3D">
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="../"><img src="../../../kasane-diary/img/icon.png" alt="">Kasane Diary</a>
+    <nav class="pill"><a href="../../../kasane-diary/kion/" hreflang="ja" lang="ja">日本語</a><a href="../">The app</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kion-hero">
+    <h1 class="display">What was the temperature on this day last year?</h1>
+    <p class="lead">See today's high and low for your town next to the same day last year, two years ago and three years ago. Handy for picking this morning's clothes, or settling "is it colder than last year?"</p>
+  </section>
+
+  <section id="kion" aria-label="Compare temperatures">
+    <form id="kion-form" role="search">
+      <input id="kion-q" type="search" name="q" placeholder="City or town (e.g. Seattle, Manchester)" autocomplete="address-level2" aria-label="Place">
+      <button class="go" type="submit">Look up</button>
+      <button id="kion-here" type="button">📍 My location</button>
+      <input id="kion-date" type="date" aria-label="Date">
+    </form>
+    <div class="kion-chips"><button type="button" data-city="London,51.51,-0.13">London</button><button type="button" data-city="New York,40.71,-74.01">New York</button><button type="button" data-city="Chicago,41.88,-87.63">Chicago</button><button type="button" data-city="Los Angeles,34.05,-118.24">Los Angeles</button><button type="button" data-city="Toronto,43.65,-79.38">Toronto</button><button type="button" data-city="Sydney,-33.87,151.21">Sydney</button><button type="button" data-city="Tokyo,35.69,139.69">Tokyo</button></div>
+    <div id="kion-picks"></div>
+    <p id="kion-status" role="status" aria-live="polite"></p>
+    <div id="kion-out"></div>
+    <p class="attr">Weather data by <a href="https://open-meteo.com/" rel="noopener">Open-Meteo.com</a> (CC BY 4.0). Today and future days are forecasts; past days are reanalysis data for a ~10 km grid, so they can differ a little from your local weather station.</p>
+  </section>
+
+  <section class="kion-app">
+    <div>
+      <h2>Line up your own photos from this day last year, with the temperature.</h2>
+      <p>Kasane is a photo diary that adds the temperature to the photos already on your phone and shows them next to the same day last year and the year before. Import your camera roll first, and in a few minutes you'll see what everyone wore on this day last year. Photos stay on your phone.</p>
+      <div class="cta"><a class="btn" data-cta="ios" href="https://apps.apple.com/app/id6811230663?pt=129098959&amp;ct=kion-en&amp;mt=8">Download on the App Store</a><a class="btn" data-cta="android" href="https://play.google.com/store/apps/details?id=com.kasanediary.app&amp;hl=en&amp;referrer=utm_source%3Dkion-en">Get it on Google Play</a></div>
+      <p class="note">Free, with an optional one-time Pro purchase. <a href="../">About the app</a></p>
+    </div>
+    <div class="phone"><img src="../img/app-07.webp" alt="Kasane's home screen: today's temperature and photos from days just as warm" loading="lazy"></div>
+  </section>
+
+  <section class="kion-more">
+    <h2>Why compare with last year?</h2>
+    <p>A morning that feels cold is often about the same as the same day last year. Remembering what you wore, when you turned the heating on, or when you planted out last year gives you a guide for this year.</p>
+    <p>With three years side by side, you can also tell whether one year was unusually warm, or whether this time of year is always like this.</p>
+
+    <h2>FAQ</h2>
+    <details><summary>Where does the temperature come from?</summary><p>From Open-Meteo. Today and the next two weeks are forecasts; past days use reanalysis data such as ERA5. The values are for a grid of about 10 km around the place, so they can be 1–2°C off from a local weather station.</p></details>
+    <details><summary>How far back can I go?</summary><p>Pick a date to look up the same day as far back as 1945. It works for birthdays and anniversaries too.</p></details>
+    <details><summary>Is my location stored?</summary><p>This page does not store your location on any server. It only sends a position rounded to about 10 km to Open-Meteo to get the temperatures. The last place you looked up is remembered in your browser only, for next time.</p></details>
+    <details><summary>Can I share the result?</summary><p>Use the buttons under the result to post to X, Threads or LINE, or copy the link. The link opens the same place and date.</p></details>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap"><span>© 2026 Umiushi Lab LLC</span><span><a href="../">Kasane Diary</a> · <a href="../privacy.html">Privacy policy</a> · <a href="../../">Products by umiushi-lab</a></span></div></footer>
+<script src="../../../kasane-diary/kion/kion.js?v=20261210"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YYZQDTEPR0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YYZQDTEPR0');</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8e368a03b62f48a98ec3d3205e06c11d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
