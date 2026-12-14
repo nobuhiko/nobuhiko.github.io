@@ -5,6 +5,7 @@
 - 元は noremamo/_src/*.tpl(中身は HTML の断片。.html にすると、断片がそのままページとして公開されて検索に重なる)。先頭の <!--meta {...} --> に、置き場所(path)・種類(type)・題・説明・構造化データを書く
 - 種類: lp(商品のページ。パンくずなし)/ hub(商品を並べるページ)/ doc(調べもののページ。パンくずあり)
 - 出すのは noremamo/<path>index.html。作られたファイルは手で直さない(直すのは _src と、このファイルと shisa.css)
+- 値段・ストアの ID・決まった文は facts/plugins.json から入れる(原稿には {{price.first|yen}} のように穴を書く。facts/README.md)
 - 見た目は noremamo/noremamo.css(WordPress のページだけ shisa.css)。決まり: 不要なラベルや説明を避け、レイアウトに説明させる
 """
 import json
@@ -27,8 +28,25 @@ GA = """<script async src="https://www.googletagmanager.com/gtag/js?id=G-YYZQDTE
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YYZQDTEPR0');</script>"""
 
 
+FACTS = json.loads((ROOT / "facts" / "plugins.json").read_text(encoding="utf-8"))["noremamo"]
+
+
+def fill(text: str, src: Path) -> str:
+    """原稿の穴 {{price.first}}・{{price.first|yen}}・{{say.total}} を、facts/plugins.json の値で埋める。無い名前は止める"""
+    def one(m):
+        v = FACTS
+        for k in m.group(1).split("."):
+            if not isinstance(v, dict) or k not in v:
+                raise SystemExit(f"{src.name}: facts/plugins.json に {m.group(1)} がありません")
+            v = v[k]
+        if m.group(2):
+            return f"{v:,}"
+        return str(v)
+    return re.sub(r"\{\{([a-z0-9_.]+)(\|yen)?\}\}", one, text)
+
+
 def build(src: Path) -> Path:
-    text = src.read_text(encoding="utf-8")
+    text = fill(src.read_text(encoding="utf-8"), src)
     m = re.match(r"<!--meta\n(.*?)\n-->\n", text, re.S)
     meta, body = json.loads(m.group(1)), text[m.end():]
     path = meta["path"]
