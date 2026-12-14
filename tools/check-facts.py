@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""facts/plugins.json(事実の正本)と、道具が作らないファイルを突き合わせる。コミットのときに走る(.githooks/pre-commit)。
+
+見るもの:
+- 書かないと決めた言い方(never)が残っていないか
+- のれまもの値段として、正本に無い金額が書かれていないか
+- noremamo/ のページが、いまの原稿と正本から作ったものと同じか(作り直し忘れ)
+直すのは正本か、そのファイル。使い方: python3 tools/check-facts.py
+"""
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+F = json.loads((ROOT / "facts" / "plugins.json").read_text(encoding="utf-8"))["noremamo"]
+
+# (ファイル, 見る範囲の始まりの行, 値段も見るか, 見逃す言い方)。範囲は、その行から次の同じ深さの見出しまで。None はファイル全体
+# トップと llms.txt は、ほかの製品(買い切りで税込のプラグインなど)も載っているので、のれまもの所だけを見る
+TARGETS = [
+    ("noremamo/index.html", None, True, ()),
+    ("noremamo/ec-cube-php/index.html", None, False, ()),
+    # 利用規約 2 条の「開かなければ、その場でバックアップに戻します」は、前の文で主語が分かるので残す(規約の文は、規約のバージョンを進めずに変えない)
+    ("noremamo/terms.html", None, False, ("開かなければ、その場で",)),
+    ("tokushoho.html", None, False, ()),
+    ("llms.txt", "## のれまも", True, ()),
+    ("index.html", 'id="security"', False, ()),
+]
+# WordPress のページ(noremamo/wordpress/)と英語のページ(en/shisa/)は、まだ見ていない(本人 2026-12-14: WordPress は当面そのまま)
+
+
+def part(text: str, start):
+    if start is None:
+        return text
+    i = text.find(start)
+    if i < 0:
+        return None
+    if start.startswith("## "):
+        j = text.find("\n## ", i + 1)
+    else:
+        j = text.find("</article>", i)
+    return text[i:j if j > 0 else len(text)]
+
+
+def main() -> int:
+    bad = []
+    ok_yen = {f"{v:,}" for v in F["price"].values()}
+    for name, start, prices, skip in TARGETS:
+        f = ROOT / name
+        body = part(f.read_text(encoding="utf-8"), start)
+        if body is None:
+            bad.append(f"{name}: 「{start}」が見つからない(見る範囲を tools/check-facts.py で直す)")
+            continue
+        for n in F["never"]:
+            if n["text"] not in skip and n["text"] in body:
+                bad.append(f"{name}: 「{n['text']}」が残っている。{n['why']}")
+        if prices:
+            for m in re.finditer(r"([0-9]{1,3}(?:,[0-9]{3})+|[0-9]+) ?円", body):
+                if m.group(1) not in ok_yen:
+                    bad.append(f"{name}: 正本に無い金額「{m.group(0)}」")
+    before = {p: p.read_bytes() for p in (ROOT / "noremamo").rglob("index.html")}
+    subprocess.run([sys.executable, str(ROOT / "tools" / "build-noremamo.py")], check=True, capture_output=True)
+    for p, old in before.items():
+        if p.read_bytes() != old:
+            bad.append(f"{p.relative_to(ROOT)}: 原稿か正本が変わっていたので作り直した。git add してからもう一度コミットする")
+    for b in bad:
+        print("facts: " + b, file=sys.stderr)
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
