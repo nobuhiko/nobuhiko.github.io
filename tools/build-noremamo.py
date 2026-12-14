@@ -17,7 +17,7 @@ SRC = ROOT / "noremamo" / "_src"
 BASE = "https://umiushi-lab.com/noremamo/"
 HUB_NAME = "のれまも"
 ORG = {"@type": "Organization", "name": "合同会社うみうしラボ", "url": "https://umiushi-lab.com/"}
-CSS_VER = "20261214a"
+CSS_VER = "20261214b"
 # 見た目は 2 枚。EC-CUBE のページは noremamo.css(藍・生成り・金茶)、WordPress のページ(theme-wp)は前のままの shisa.css
 FONTS_NEW = "https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
 FONTS_OLD = "https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap"

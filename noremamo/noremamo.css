@@ -130,13 +130,19 @@ h2.t{margin:0 0 22px;font-family:var(--min);font-weight:800;font-size:clamp(24px
 .tbl tr.hl th{color:var(--kin)}
 
 /* ---- 料金 ---- */
-.price{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.price{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch}
+.price .arrow{align-self:center;width:34px;height:2px;background:var(--kin-d);position:relative}
+.price .arrow::after{content:"";position:absolute;right:0;top:50%;width:10px;height:10px;border-top:2px solid var(--kin-d);border-right:2px solid var(--kin-d);transform:translateY(-50%) rotate(45deg)}
+.p .step{display:inline-flex;align-items:center;gap:10px;margin-bottom:6px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--kin-d)}
+.p .step b{font-weight:700;font-size:12px;letter-spacing:.06em;color:var(--ai);border:1px solid var(--line);border-radius:2px;padding:0 7px;line-height:1.7}
+.p.opt{background:transparent;border:1px solid var(--line);border-top:6px solid var(--kin)}
+.price + .small{margin-top:20px}
 .p{background:var(--kami);border-top:6px solid var(--ai);padding:20px 24px 22px}
 .p h3{margin:0;font-family:var(--min);font-weight:700;font-size:19px;color:var(--ai)}
 .p .yen{font-family:var(--min);font-weight:800;font-size:clamp(44px,6vw,64px);color:var(--ai);line-height:1.25}
 .p .yen small{font-family:var(--go);font-weight:500;font-size:16px;color:var(--sumi)}
 .p .note{font-weight:700;font-size:14px;margin:0}.p ul{margin:12px 0 0;padding:0 0 0 1.3em;font-size:14px}
-.free{margin-top:20px;background:var(--kin);color:var(--ai-d);font-weight:700;text-align:center;padding:13px;border-radius:3px;font-size:clamp(16px,1.9vw,19px)}
+.free{margin:0 0 20px;background:var(--kin);color:var(--ai-d);font-weight:700;text-align:center;padding:13px;border-radius:3px;font-size:clamp(16px,1.9vw,19px)}
 
 /* ---- できること ---- */
 .can{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -202,6 +208,7 @@ main.doc{padding:40px 0 72px}
  .vers > div{grid-template-columns:1fr;gap:6px}.get{width:fit-content;margin-top:6px}
  .cases{grid-template-columns:1fr}.case.wide,.case.full{grid-column:auto}
  .price,.can{grid-template-columns:1fr}
+ .price .arrow{justify-self:center;width:2px;height:26px}.price .arrow::after{right:auto;left:50%;top:auto;bottom:0;transform:translateX(-50%) rotate(135deg)}
  .sheet{padding:12px 10px 4px;box-shadow:6px 6px 0 var(--ki-d)}
  .sheet th,.sheet td{font-size:13px;padding:9px 6px}.sheet td.j{width:5.4em}
  .tbl th,.tbl td{font-size:13px;padding:10px 8px}.tbl tbody th{width:6.4em;font-size:14px}
