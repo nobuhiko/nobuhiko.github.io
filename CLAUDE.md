@@ -1,6 +1,6 @@
 # umiushi-lab.com(会社のサイト)
 
-静的なファイルをそのまま出す。組み立ては無い(`shisa/` だけ `tools/build-shisa.py` で作る)。
+静的なファイルをそのまま出す。組み立ては無い(`noremamo/` だけ `tools/build-noremamo.py` で作る)。
 
 ## 出し方(2026-11-24〜、Cloudflare Workers)
 
@@ -8,7 +8,8 @@
 - **main に入ると、Cloudflare の自動ビルドが本番へ出す**(`npx wrangler deploy`。1 分ほど)。main へは PR で入れる
 - 2026-11-24 に GitHub Pages から切り替えた。GitHub Pages の設定は残してあり、古い `nobuhiko.github.io/…` の URL を umiushi-lab.com へ転送する役だけをしている(`CNAME` のファイルはそのために置いてある。消さない)
 - 仮の URL: https://umiushi-lab-site.redsnow-kissmark.workers.dev (検索に載らないよう noindex を付けてある)
-- URL の形は GitHub Pages のときと同じ(`/shisa` → `/shisa/` へ 301、`/tokushoho.html` も `/tokushoho` も 200、無ければ `404.html`)。`worker/index.js` の `serve` がやっている。ストアの審査に出した URL(プライバシーポリシー、特商法)を変えないため、ここは崩さない
+- URL の形は GitHub Pages のときと同じ(`/noremamo` → `/noremamo/` へ 301、`/tokushoho.html` も `/tokushoho` も 200、無ければ `404.html`)。`worker/index.js` の `serve` がやっている。ストアの審査に出した URL(プライバシーポリシー、特商法)を変えないため、ここは崩さない
+- 診断プラグインのページは 2026-12-13 に `/shisa/` から `/noremamo/`(のれまも)へ移した。`/shisa/...` は `worker/index.js` が `/noremamo/...` へ 301 で送る。数える画像(`/shisa/explain-thumb.jpg`・`/shisa/lift-thumb.jpg`)だけは `/shisa/` に残してある。動かさない
 - 戻すとき: `wrangler.jsonc` の `routes` を消して出し、DNS に A を 4 つ(185.199.108.153〜111.153)と、www の CNAME(nobuhiko.github.io)を戻す
 
 ## 外に貼った画像を数える
@@ -31,3 +32,21 @@
 ## プラグインの「つながるプラグイン」の一覧
 
 `/ec-cube/plugin-links.json` は、umiushi-lab の EC-CUBE プラグインが設定画面を開いたときに 1 日 1 回取りに来る(取れなければ各プラグインに同梱の一覧で出す)。形と決まりは umiushi-lab/eccube-plugin-ci の `links/README.md`。新しいプラグインが公開されたら、ここに足す。`store` はストアの product_id(公開されたものだけ)。
+
+## 決めたことは corp に戻す(2026-12-14 から)
+
+やること・決まったことの置き場は `nobuhiko/corp`(Issues と `decisions.md`)。このリポジトリで動く Claude は corp の CLAUDE.md を読まないので、ここに書いておく。
+
+- 作業を始める前に、corp の `decisions.md` のこの製品の節と、関係する open の Issue を読む
+- 本人が「〜にする」「〜はやらない」と決めたら、その回のうちに corp の当てはまる Issue にコメント 1 行(「MM/DD 決定: …」)。済んだなら close、要らなくなった作業(やめた A/B など)も close。当てはまる Issue が無ければ、`decisions.md` に 1 行足す PR を corp に出す
+- PR の本文に「決まったこと: …」の行と、関係する `nobuhiko/corp#N` を書く(書き忘れても、朝の `/asa` がマージされた PR から拾う)
+- ストアの版・スクショ・アイコン・名前・説明文の公開、紹介ページや画面の大きな改修のあとは、corp に `watch` ラベルの Issue を立てる(形は corp の `.claude/skills/suuji/SKILL.md` の 3。判定は `/suuji` がする)
+
+## 名前・立ち位置を変えるとき(2026-12-14 から)
+
+製品の名前や「誰に何を約束するか」を変えるときは、手を入れる前に corp の Issue に次を出して本人の OK をもらう(のれまもは名前と URL だけ替わり、題名・説明文・h1・構造化データは前のままだった)。
+1. 変わるものの一覧: 題名・説明文・h1・構造化データ・ストアの名前と本文・検索の言葉・URL・画像・アプリの画面
+2. それぞれの新しい文の案(名前の意味がどう中身に出るか)
+3. 変えないもの(数える画像、ストアに出した URL など)
+
+URL とファイルの場所は、名前が決まりきってから動かす。
