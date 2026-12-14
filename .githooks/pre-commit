@@ -1,3 +1,5 @@
 #!/bin/sh
 # sitemap.xml の lastmod を更新して、同じコミットに入れる
 python3 tools/update-sitemap.py && git add sitemap.xml */sitemap.xml
+# 事実の正本(facts/plugins.json)と違う値段・書かないと決めた言い方が残っていたら止める(facts/README.md)
+python3 tools/check-facts.py || exit 1

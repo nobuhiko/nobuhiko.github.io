@@ -27,7 +27,7 @@
     {
      "@type": "Offer",
      "name": "プラグインと無料の点検",
-     "price": "0",
+     "price": "{{price.check}}",
      "priceCurrency": "JPY",
      "availability": "https://schema.org/InStock",
      "url": "https://umiushi-lab.com/noremamo/#price",
@@ -41,7 +41,7 @@
     {
      "@type": "Offer",
      "name": "1 回の点検と直し(初回)",
-     "price": "50000",
+     "price": "{{price.first}}",
      "priceCurrency": "JPY",
      "availability": "https://schema.org/InStock",
      "url": "https://umiushi-lab.com/noremamo/#price",
@@ -55,7 +55,7 @@
     {
      "@type": "Offer",
      "name": "1 回の点検と直し(2 回目から)",
-     "price": "30000",
+     "price": "{{price.repeat}}",
      "priceCurrency": "JPY",
      "availability": "https://schema.org/InStock",
      "url": "https://umiushi-lab.com/noremamo/#price",
@@ -69,7 +69,7 @@
     {
      "@type": "Offer",
      "name": "毎日の見張り(月額)",
-     "price": "50000",
+     "price": "{{price.watch}}",
      "priceCurrency": "JPY",
      "availability": "https://schema.org/InStock",
      "url": "https://umiushi-lab.com/noremamo/#price",
@@ -81,16 +81,16 @@
      },
      "priceSpecification": {
       "@type": "UnitPriceSpecification",
-      "price": "50000",
+      "price": "{{price.watch}}",
       "priceCurrency": "JPY",
       "billingDuration": "P1M"
      }
     }
    ],
    "installUrl": [
-    "https://www.ec-cube.net/products/detail.php?product_id=3703",
-    "https://www.ec-cube.net/products/detail.php?product_id=3706",
-    "https://www.ec-cube.net/products/detail.php?product_id=3715"
+    "https://www.ec-cube.net/products/detail.php?product_id={{store.v43}}",
+    "https://www.ec-cube.net/products/detail.php?product_id={{store.v41}}",
+    "https://www.ec-cube.net/products/detail.php?product_id={{store.v30}}"
    ],
    "author": {
     "@type": "Person",
@@ -111,8 +111,8 @@
    "thumbnailUrl": "https://umiushi-lab.com/shisa/explain-thumb.jpg",
    "uploadDate": "2026-11-14T00:00:00+09:00",
    "duration": "PT2M3S",
-   "embedUrl": "https://www.youtube-nocookie.com/embed/korG8HoW_mg",
-   "contentUrl": "https://www.youtube.com/watch?v=korG8HoW_mg",
+   "embedUrl": "https://www.youtube-nocookie.com/embed/{{video.main}}",
+   "contentUrl": "https://www.youtube.com/watch?v={{video.main}}",
    "publisher": {
     "@type": "Organization",
     "name": "合同会社うみうしラボ",
@@ -179,8 +179,8 @@
 <div class="noren" role="img" aria-label="「守」の紋を染めた、のれん"><i></i><i><b>守</b></i><i></i></div>
 <h1>カスタマイズした EC-CUBE を、<br>承認ひとつで最新に</h1>
 <p class="picklabel">オーナーズストアから、無料で入手する</p>
-<div class="pick"><a class="cta" href="https://www.ec-cube.net/products/detail.php?product_id=3703">4.2・4.3 のお店</a><a class="cta" href="https://www.ec-cube.net/products/detail.php?product_id=3706">4.0・4.1 のお店</a><a class="cta" href="https://www.ec-cube.net/products/detail.php?product_id=3715">3.0 のお店</a></div>
-<div class="fuda"><div><small>かんたん点検</small><b>0<span> 円</span></b></div><div><small>1 回の点検と直し(初回)</small><b>50,000<span> 円</span></b></div></div>
+<div class="pick"><a class="cta" href="https://www.ec-cube.net/products/detail.php?product_id={{store.v43}}">4.2・4.3 のお店</a><a class="cta" href="https://www.ec-cube.net/products/detail.php?product_id={{store.v41}}">4.0・4.1 のお店</a><a class="cta" href="https://www.ec-cube.net/products/detail.php?product_id={{store.v30}}">3.0 のお店</a></div>
+<div class="fuda"><div><small>かんたん点検</small><b>{{price.check|yen}}<span> 円</span></b></div><div><small>1 回の点検と直し(初回)</small><b>{{price.first|yen}}<span> 円</span></b></div></div>
 </div></div>
 
 <div class="mittsu"><div class="wrap">
@@ -191,17 +191,17 @@
 
 <div class="cred"><div class="wrap">
 <div><b>EC-CUBE 公式データ移行プラグインの作者</b></div>
-<div><b>EC-CUBE 本体のコミッター</b><span><a href="https://github.com/search?q=org%3AEC-CUBE+author%3Anobuhiko&amp;type=commits">コミット 1,300 件以上</a></span></div>
-<div><b>2012 年からプラグイン 95 本</b></div>
+<div><b>EC-CUBE 本体のコミッター</b><span><a href="https://github.com/search?q=org%3AEC-CUBE+author%3Anobuhiko&amp;type=commits">コミット {{maker.commits}} 件以上</a></span></div>
+<div><b>2012 年からプラグイン {{maker.plugins}} 本</b></div>
 </div></div>
 
 <section class="v" id="versions"><div class="wrap">
 <h2 class="t">更新も、点検も、承認ひとつで</h2>
 <div class="vers">
-<div id="ec-cube-4-3"><h3>4.2・4.3 系</h3><p>4.3 の最新へ上げます(4.2 → 4.3 は PHP 8.1 以上)。公式の修正と部品を入れ、カスタマイズの中を調べて直します。<a href="ec-cube-php/">PHP 対応表</a></p><a class="get" href="https://www.ec-cube.net/products/detail.php?product_id=3703">4.2・4.3 用</a></div>
-<div id="ec-cube-4-1"><h3>4.0・4.1 系</h3><p>4.0 のお店を、4.1 へ上げます(PHP 7.3〜7.4)。公式の修正と部品を入れ、カスタマイズの中を調べて直します。</p><a class="get" href="https://www.ec-cube.net/products/detail.php?product_id=3706">4.0・4.1 用</a></div>
-<div id="ec-cube-3-0"><h3>3.0 系</h3><p>もう修正の出ない Twig・Symfony などを、修正を移植した部品に入れ替えます。入れ替えたあとは PHP 7.4 でも動きます。カスタマイズの中も調べて直します。</p><a class="get" href="https://www.ec-cube.net/products/detail.php?product_id=3715">3.0 用</a></div>
-<div class="out"><h3>2 系</h3><p>このプラグインの対象外です。4.2・4.3 へ移すときはデータ移行プラグインを使います。</p><a class="get" href="https://www.ec-cube.net/products/detail.php?product_id=3189">データ移行プラグイン</a></div>
+<div id="ec-cube-4-3"><h3>4.2・4.3 系</h3><p>4.3 の最新へ上げます(4.2 → 4.3 は PHP 8.1 以上)。公式の修正と部品を入れ、カスタマイズの中を調べて直します。<a href="ec-cube-php/">PHP 対応表</a></p><a class="get" href="https://www.ec-cube.net/products/detail.php?product_id={{store.v43}}">4.2・4.3 用</a></div>
+<div id="ec-cube-4-1"><h3>4.0・4.1 系</h3><p>4.0 のお店を、4.1 へ上げます(PHP 7.3〜7.4)。公式の修正と部品を入れ、カスタマイズの中を調べて直します。</p><a class="get" href="https://www.ec-cube.net/products/detail.php?product_id={{store.v41}}">4.0・4.1 用</a></div>
+<div id="ec-cube-3-0"><h3>3.0 系</h3><p>もう修正の出ない Twig・Symfony などを、修正を移植した部品に入れ替えます。入れ替えたあとは PHP 7.4 でも動きます。カスタマイズの中も調べて直します。</p><a class="get" href="https://www.ec-cube.net/products/detail.php?product_id={{store.v30}}">3.0 用</a></div>
+<div class="out"><h3>2 系</h3><p>このプラグインの対象外です。4.2・4.3 へ移すときはデータ移行プラグインを使います。</p><a class="get" href="https://www.ec-cube.net/products/detail.php?product_id={{store.migration}}">データ移行プラグイン</a></div>
 </div>
 </div></section>
 
@@ -212,7 +212,7 @@
 <div class="case"><b><em>40 秒</em>で、Web シェルを見つけた</b><p>画像の置き場に、不正なプログラムが置かれていました。同じファイルで点検を動かすと、始めて 40 秒で見つけて隔離しました。</p><small>実際のお店</small></div>
 <div class="case" id="php2shell"><b><em>PHP2Shell</em> の対策を入れた</b><p>PHP の番号が変わらないレンタルサーバーで、当たるかを見分けて対策を入れ、外から確かめました。<a href="ec-cube-php/">バージョン対応表</a></p><small>検証用のお店(EC-CUBE 4.2、PHP 7.4)</small></div>
 <div class="case"><b>4.2 → 4.3 を、承認から <em>19 秒</em></b><p>4.2.0 のお店を、4.3 の最新まで上げました。</p><small>検証用のお店</small></div>
-<div class="case"><b>4.0 → 4.1 を、承認から <em>21 秒</em></b><p>4.0.6 のお店を、4.1 へ上げました。<a href="https://youtu.be/zbW8fcpbV9Q">1 分の動画</a></p><small>検証用のお店</small></div>
+<div class="case"><b>4.0 → 4.1 を、承認から <em>21 秒</em></b><p>4.0.6 のお店を、4.1 へ上げました。<a href="https://youtu.be/{{video.lift}}">1 分の動画</a></p><small>検証用のお店</small></div>
 <div class="case full"><b>最新版のお店で、部品 <em>96 個</em></b><p>4.2 の最新版を入れたばかりのお店で、入れ替える部品が 96 個見つかりました。</p><small>検証用のお店</small></div>
 </div>
 </div></section>
@@ -242,11 +242,11 @@
 <li><b>見つける</b></li>
 <li><b>変える前と後を見せる</b></li>
 <li class="hl"><b>店主さんが承認する</b><span class="han" aria-hidden="true">承認</span></li>
-<li><b>直して、お店を開いて確かめる</b><p>画面が開かなくなったら、すぐ元に戻します。</p></li>
+<li><b>直して、お店を開いて確かめる</b><p>{{say.rollback}}</p></li>
 </ol>
-<p class="small">外から開けてしまうファイルを閉じる、など、お店の動きを変えない守りは、承認を待たずに入れて、報告に書きます。</p>
+<p class="small">{{say.before_approval}}</p>
 </div>
-<a class="video" href="https://www.youtube.com/watch?v=korG8HoW_mg"><img src="/shisa/explain-thumb.jpg" width="1280" height="720" loading="lazy" alt="説明の動画の一場面。なぜ最新にできないのかを管理画面で説明している"><span>2 分の動画を見る</span></a>
+<a class="video" href="https://www.youtube.com/watch?v={{video.main}}"><img src="/shisa/explain-thumb.jpg" width="1280" height="720" loading="lazy" alt="説明の動画の一場面。なぜ最新にできないのかを管理画面で説明している"><span>2 分の動画を見る</span></a>
 </div>
 </div></section>
 
@@ -255,7 +255,7 @@
 <div class="scroll"><table class="tbl" aria-label="ほかの対策との違い">
 <thead><tr><th>やり方</th><th>どこまでやるか</th><th>向いているとき</th></tr></thead>
 <tbody>
-<tr class="hl"><th>のれまも</th><td>カスタマイズの中まで調べて直す案を出し、承認で直す(画面が開かなくなったら元に戻す)。かんたん点検 0 円、点検と直し初回 50,000 円〜</td><td>カスタマイズがあって更新できないお店を、まず安全に直したいとき</td></tr>
+<tr class="hl"><th>のれまも</th><td>カスタマイズの中まで調べて直す案を出し、承認で直す(画面が開かなくなったら元に戻す)。かんたん点検 {{price.check|yen}} 円、点検と直し初回 {{price.first|yen}} 円〜</td><td>カスタマイズがあって更新できないお店を、まず安全に直したいとき</td></tr>
 <tr><th>セキュリティ診断</th><td>調べて報告書にまとめる所まで。直しは制作会社へ別に頼む</td><td>監査や提出のために、第三者の報告書がいるとき</td></tr>
 <tr><th>バージョンアップの外注</th><td>制作会社が設計・改修・確認まで行う(規模に応じた見積もり)</td><td>見た目の作り直しや、2 系からの大きな移行のとき</td></tr>
 <tr><th>WAF</th><td>攻撃の通信を止める。プログラムの弱点そのものは残る</td><td>通信の守りを常時足したいとき</td></tr>
@@ -265,11 +265,11 @@
 <section class="v deep" id="price"><div class="wrap">
 <h2 class="t">料金</h2>
 <div class="price">
-<div class="p"><h3>1 回の点検と直し</h3><div class="yen">50,000<small> 円 / 初回</small></div><p class="note">2 回目からは 30,000 円</p><ul><li>カスタマイズの中まで調べて、承認で直します</li><li>承認は、いくつ押しても同じ料金です</li><li>残りは最初の点検から 7 日以内なら「続けて点検」で回数を使わず片付けられます</li></ul></div>
-<div class="p"><h3>毎日の見張り</h3><div class="yen">50,000<small> 円 / 月</small></div><p class="note">1 回の点検と直しのあとに申し込めます</p><ul><li>新しい脆弱性のお知らせを、その日のうちに確かめます</li><li>お店に当たるものは、承認をもらって直します(月額に含みます)</li><li>いつでも解約できます。解約は、プラグインの「契約の管理」から。プラグインを止める・消すだけでは、契約は止まりません</li></ul></div>
+<div class="p"><h3>1 回の点検と直し</h3><div class="yen">{{price.first|yen}}<small> 円 / 初回</small></div><p class="note">2 回目からは {{price.repeat|yen}} 円</p><ul><li>カスタマイズの中まで調べて、承認で直します</li><li>承認は、いくつ押しても同じ料金です</li><li>残りは最初の点検から 7 日以内なら「続けて点検」で回数を使わず片付けられます</li></ul></div>
+<div class="p"><h3>毎日の見張り</h3><div class="yen">{{price.watch|yen}}<small> 円 / 月</small></div><p class="note">1 回の点検と直しのあとに申し込めます</p><ul><li>新しい脆弱性のお知らせを、その日のうちに確かめます</li><li>{{say.watch_fix}}</li><li>いつでも解約できます。{{say.cancel}}</li></ul></div>
 </div>
 <div class="free">プラグインを入れるのと、かんたん点検は無料です</div>
-<p class="small">無料のかんたん点検は、本体・プラグイン・PHP の状態を確かめる所まで。コードの中まで調べて直すのは有料プランです。表示の金額が、お支払いの総額です。お支払いはクレジットカード(Stripe)です。「1 回の点検と直し」は申し込みのときに、「毎日の見張り」は申し込みのときと、そのあと毎月の同じ日に請求します。申し込みのあと、すぐ使えます。提供を始めたあとの返金はお受けしていません。ただし、点検が報告まで進まなかったときは、その 1 回分を戻します(<a href="terms.html">利用規約 3 条・4 条</a>)。</p>
+<p class="small">無料のかんたん点検は、本体・プラグイン・PHP の状態を確かめる所まで。コードの中まで調べて直すのは有料プランです。{{say.total}}お支払いはクレジットカード(Stripe)です。{{say.billing}}{{say.start}}{{say.refund}}(<a href="terms.html">利用規約 3 条・4 条</a>)。</p>
 </div></section>
 
 <section class="v" id="safety"><div class="wrap">
@@ -319,7 +319,7 @@
 
 <section class="end" id="store"><div class="wrap">
 <h2>まずは、無料の点検から</h2>
-<div class="pick"><a class="cta" href="https://www.ec-cube.net/products/detail.php?product_id=3703">4.2・4.3 のお店</a><a class="cta" href="https://www.ec-cube.net/products/detail.php?product_id=3706">4.0・4.1 のお店</a><a class="cta" href="https://www.ec-cube.net/products/detail.php?product_id=3715">3.0 のお店</a></div>
+<div class="pick"><a class="cta" href="https://www.ec-cube.net/products/detail.php?product_id={{store.v43}}">4.2・4.3 のお店</a><a class="cta" href="https://www.ec-cube.net/products/detail.php?product_id={{store.v41}}">4.0・4.1 のお店</a><a class="cta" href="https://www.ec-cube.net/products/detail.php?product_id={{store.v30}}">3.0 のお店</a></div>
 <a class="sub2" href="https://ec-cube-demo43.umiushi-lab.com/admin/shisa/diagnosis">先に、デモのお店で試す</a>
 </div></section>
-<div class="bar"><a href="#store">無料で入手する(かんたん点検 0 円)</a></div>
+<div class="bar"><a href="#store">無料で入手する(かんたん点検 {{price.check|yen}} 円)</a></div>
