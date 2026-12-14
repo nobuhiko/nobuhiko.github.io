@@ -15,6 +15,7 @@ README.md
 tools
 shisa/_src
 noremamo/_src
+facts
 __pycache__
 .gemini
 .tmp
