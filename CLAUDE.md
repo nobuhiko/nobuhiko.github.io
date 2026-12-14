@@ -9,7 +9,7 @@
 - 2026-11-24 に GitHub Pages から切り替えた。GitHub Pages の設定は残してあり、古い `nobuhiko.github.io/…` の URL を umiushi-lab.com へ転送する役だけをしている(`CNAME` のファイルはそのために置いてある。消さない)
 - 仮の URL: https://umiushi-lab-site.redsnow-kissmark.workers.dev (検索に載らないよう noindex を付けてある)
 - URL の形は GitHub Pages のときと同じ(`/noremamo` → `/noremamo/` へ 301、`/tokushoho.html` も `/tokushoho` も 200、無ければ `404.html`)。`worker/index.js` の `serve` がやっている。ストアの審査に出した URL(プライバシーポリシー、特商法)を変えないため、ここは崩さない
-- 診断プラグインのページは 2026-12-13 に `/shisa/` から `/noremamo/`(のれんまもり)へ移した。`/shisa/...` は `worker/index.js` が `/noremamo/...` へ 301 で送る。数える画像(`/shisa/explain-thumb.jpg`・`/shisa/lift-thumb.jpg`)だけは `/shisa/` に残してある。動かさない
+- 診断プラグインのページは 2026-12-13 に `/shisa/` から `/noremamo/`(のれまも)へ移した。`/shisa/...` は `worker/index.js` が `/noremamo/...` へ 301 で送る。数える画像(`/shisa/explain-thumb.jpg`・`/shisa/lift-thumb.jpg`)だけは `/shisa/` に残してある。動かさない
 - 戻すとき: `wrangler.jsonc` の `routes` を消して出し、DNS に A を 4 つ(185.199.108.153〜111.153)と、www の CNAME(nobuhiko.github.io)を戻す
 
 ## 外に貼った画像を数える

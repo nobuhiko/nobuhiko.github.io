@@ -174,6 +174,7 @@
 }
 -->
 <div class="hero"><div class="wrap">
+<p class="pre">のれまも(のれん = お店の信用を守る)</p>
 <p class="pre">カスタマイズしていて、バージョンアップできないお店へ</p>
 <h1>EC-CUBE の脆弱性を<br>AI で診断・修正するプラグイン</h1>
 <p class="sub">バージョンアップも、承認ひとつで</p>

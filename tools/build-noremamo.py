@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""noremamo/(のれんまもり。2026-12-13 に shisa/ から移した)の日本語のページを、共通の枠(head・上の帯・パンくず・フッター)に入れて作る。
+"""noremamo/(のれまも。2026-12-13 に shisa/ から移した)の日本語のページを、共通の枠(head・上の帯・パンくず・フッター)に入れて作る。
 
 使い方: python3 tools/build-noremamo.py
 - 元は noremamo/_src/*.tpl(中身は HTML の断片。.html にすると、断片がそのままページとして公開されて検索に重なる)。先頭の <!--meta {...} --> に、置き場所(path)・種類(type)・題・説明・構造化データを書く
@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "noremamo" / "_src"
 BASE = "https://umiushi-lab.com/noremamo/"
-HUB_NAME = "のれんまもり"
+HUB_NAME = "のれまも"
 ORG = {"@type": "Organization", "name": "合同会社うみうしラボ", "url": "https://umiushi-lab.com/"}
 CSS_VER = "20261209b"
 # お知らせの帯(1 行)。時事の話(PHP の脆弱性など)は、ここと専用のページにだけ書く。
