@@ -12,7 +12,7 @@
   - 4.2・4.3 用: 4.3 の最新までのバージョンアップ (4.2 → 4.3 は PHP 8.1 以上) と部品更新・カスタマイズ診断・修正。ストア: https://www.ec-cube.net/products/detail.php?product_id=3703
   - 4.0・4.1 用: 4.0 → 4.1 への更新とカスタマイズ診断・修正。ストア: https://www.ec-cube.net/products/detail.php?product_id=3706
   - 3.0 用: 公式修正の出ない Twig・Symfony などの部品を修正移植版へ入れ替え (入れ替え後は PHP 7.4 でも動作) とカスタマイズ診断・修正。ストア: https://www.ec-cube.net/products/detail.php?product_id=3715
-- デモ・動画: https://ec-cube-demo43.umiushi-lab.com/admin/shisa/diagnosis / 説明動画 (2 分): https://www.youtube.com/watch?v=korG8HoW_mg
+- デモ・動画: https://ec-cube-demo43.umiushi-lab.com/admin/shisa/diagnosis / 説明動画 (1 分): https://www.youtube.com/watch?v=Uz8Q0_rCLJU
 - 技術資料: EC-CUBE と PHP のバージョン対応表 (PHP2Shell に当たるかの確かめ方): https://umiushi-lab.com/noremamo/ec-cube-php/
 
 ### WordPress 版 (英語名: AI Security Check & Fix for WP)

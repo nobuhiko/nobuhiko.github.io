@@ -106,11 +106,11 @@
   },
   {
    "@type": "VideoObject",
-   "name": "更新できない EC-CUBE を、承認ひとつで直す|脆弱性を AI で診断・修正するプラグイン",
-   "description": "なぜ最新にできないのか、入れると何が起きるのかを、実際の管理画面で説明します(2 分)。",
+   "name": "カスタマイズしたまま、最新に|のれまも(EC-CUBE 4.2/4.3)",
+   "description": "なぜ最新にできないのか、入れると何が起きるのかを、実際の管理画面で説明します(1 分)。",
    "thumbnailUrl": "https://umiushi-lab.com/shisa/explain-thumb.jpg",
-   "uploadDate": "2026-11-14T00:00:00+09:00",
-   "duration": "PT2M3S",
+   "uploadDate": "2026-12-14T00:00:00+09:00",
+   "duration": "PT1M12S",
    "embedUrl": "https://www.youtube-nocookie.com/embed/{{video.main}}",
    "contentUrl": "https://www.youtube.com/watch?v={{video.main}}",
    "publisher": {
@@ -246,7 +246,7 @@
 </ol>
 <p class="small">{{say.before_approval}}</p>
 </div>
-<a class="video" href="https://www.youtube.com/watch?v={{video.main}}"><img src="/shisa/explain-thumb.jpg" width="1280" height="720" loading="lazy" alt="説明の動画の一場面。なぜ最新にできないのかを管理画面で説明している"><span>2 分の動画を見る</span></a>
+<a class="video" href="https://www.youtube.com/watch?v={{video.main}}"><img src="/shisa/explain-thumb.jpg" width="1280" height="720" loading="lazy" alt="説明の動画の一場面。なぜ最新にできないのかを管理画面で説明している"><span>1 分の動画を見る</span></a>
 </div>
 </div></section>
 
