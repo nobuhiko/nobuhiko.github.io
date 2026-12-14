@@ -177,6 +177,7 @@
 -->
 <div class="hero"><div class="wrap">
 <div class="noren" role="img" aria-label="「守」の紋を染めた、のれん"><i></i><i><b>守</b></i><i></i></div>
+<p class="yurai">{{say.origin}}</p>
 <h1>カスタマイズした EC-CUBE を、<br>承認ひとつで最新に</h1>
 <p class="picklabel">オーナーズストアから、無料で入手する</p>
 <div class="pick"><a class="cta" href="https://www.ec-cube.net/products/detail.php?product_id={{store.v43}}">4.2・4.3 のお店</a><a class="cta" href="https://www.ec-cube.net/products/detail.php?product_id={{store.v41}}">4.0・4.1 のお店</a><a class="cta" href="https://www.ec-cube.net/products/detail.php?product_id={{store.v30}}">3.0 のお店</a></div>
