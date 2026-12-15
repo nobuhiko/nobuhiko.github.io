@@ -89,6 +89,113 @@ body.tabiehon .tablet-frame video {
   display: block;
   border-radius: 16px;
 }
+body.tabiehon .vehicles-band {
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  border-radius: 22px;
+  padding: 36px 24px 32px;
+  margin: 24px 0 8px;
+  text-align: center;
+  box-shadow: 0 10px 28px rgba(74, 54, 38, .06);
+}
+body.tabiehon .vehicles-band h2 {
+  font-size: clamp(22px, 2.5vw, 32px);
+  line-height: 1.32;
+  margin: 0;
+}
+body.tabiehon .vehicles-band .band-lead {
+  color: var(--mute);
+  font-size: 15px;
+  margin: 12px auto 0;
+  max-width: 52em;
+  text-wrap: balance;
+}
+body.tabiehon .vehicle-strip {
+  list-style: none;
+  margin: 26px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 8px 4px;
+}
+body.tabiehon .vehicle-strip li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+body.tabiehon .vehicle-strip img {
+  width: 100%;
+  max-width: 72px;
+  height: 56px;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 4px 6px rgba(58, 46, 36, .13));
+}
+body.tabiehon .vehicle-strip span {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--mute);
+  line-height: 1.25;
+  white-space: nowrap;
+}
+body.tabiehon .landmark-showcase {
+  width: 100%;
+  max-width: 460px;
+}
+body.tabiehon .landmark-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+body.tabiehon .landmark-card {
+  margin: 0;
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  border-radius: 16px;
+  padding: 14px 8px 12px;
+  text-align: center;
+  box-shadow: 0 6px 16px rgba(74, 54, 38, .06);
+}
+body.tabiehon .landmark-card img {
+  width: 82px;
+  height: 82px;
+  margin: 0 auto 6px;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 8px rgba(58, 46, 36, .15));
+}
+body.tabiehon .landmark-card figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  line-height: 1.3;
+}
+body.tabiehon .landmark-card strong {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+}
+body.tabiehon .landmark-card span {
+  font-size: 10.5px;
+  color: var(--faint);
+}
+body.tabiehon .landmark-more {
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--faint);
+}
+@media (max-width: 960px) {
+  body.tabiehon .vehicle-strip { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px 8px; }
+}
+@media (max-width: 560px) {
+  body.tabiehon .vehicles-band { padding: 28px 14px 24px; }
+  body.tabiehon .vehicle-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 4px; }
+  body.tabiehon .vehicle-strip img { max-width: 58px; }
+  body.tabiehon .landmark-grid { gap: 8px; }
+  body.tabiehon .landmark-card { padding: 10px 6px 9px; }
+  body.tabiehon .landmark-card img { width: 66px; height: 66px; }
+}
 body.tabiehon .plan-wrap { overflow-x: auto; }
 body.tabiehon .plan-table {
   width: 100%;
@@ -141,33 +248,51 @@ body.tabiehon .plan-table tbody th { font-weight: 700; color: var(--mute); width
     </div>
     <div class="visual">
       <div class="tablet-frame">
-        <img src="./img/hero-map.webp" alt="北海道から鹿児島まで全47都道府県の立体名物が並ぶ日本地図えほんの画面" fetchpriority="high">
+        <video src="./img/play-lp.mp4" poster="./img/play-lp-poster.webp" width="820" height="1156" muted loop playsinline preload="metadata" data-autoplay aria-label="表紙が開き、車・飛行機・バス・歩きで岩国と宮島をめぐり、写真カードが出るたびえほんの動画"></video>
       </div>
     </div>
   </section>
 
-  <section class="feature" id="features">
-    <div class="text reveal">
-      <span class="tag">全12種の乗り物</span>
-      <h2>ひこうき から おさんぽ まで、<br>ほんとの道を はしる。</h2>
-      <p>ひこうき、しんかんせん、きしゃ(SL)、でんしゃ、路面電車、ふね、くるま、バス、ロープウェイ、ケーブルカー、じてんしゃ、あるき。街へ寄ると切り紙の建物と路地が現れ、乗り物が実際の道路や線路の上をトコトコ進みます。</p>
-    </div>
-    <div class="visual reveal">
-      <div class="tablet-frame">
-        <video src="./img/play-lp.mp4" poster="./img/play-lp-poster.webp" width="820" height="1156" muted loop playsinline preload="none" data-autoplay aria-label="表紙が開き、車・飛行機・バス・歩きで岩国と宮島をめぐり、写真カードが出るたびえほんの動画"></video>
-      </div>
-    </div>
+  <section class="vehicles-band reveal" id="features">
+    <span class="tag">全12種の乗り物</span>
+    <h2>ひこうき から おさんぽ まで、ほんとの道を はしる。</h2>
+    <p class="band-lead">街へ寄ると切り紙の建物と路地が現れ、12 種の乗り物が実際の道路や線路の上をトコトコ進みます。</p>
+    <ul class="vehicle-strip" aria-label="全12種の乗り物">
+      <li><img src="./img/vehicles/airplane.webp" alt="" width="192" height="192" loading="lazy"><span>ひこうき</span></li>
+      <li><img src="./img/vehicles/shinkansen.webp" alt="" width="192" height="192" loading="lazy"><span>しんかんせん</span></li>
+      <li><img src="./img/vehicles/steamtrain.webp" alt="" width="192" height="192" loading="lazy"><span>きしゃ(SL)</span></li>
+      <li><img src="./img/vehicles/train.webp" alt="" width="192" height="192" loading="lazy"><span>でんしゃ</span></li>
+      <li><img src="./img/vehicles/lrt.webp" alt="" width="192" height="192" loading="lazy"><span>路面電車</span></li>
+      <li><img src="./img/vehicles/ship.webp" alt="" width="192" height="192" loading="lazy"><span>ふね</span></li>
+      <li><img src="./img/vehicles/car.webp" alt="" width="192" height="192" loading="lazy"><span>くるま</span></li>
+      <li><img src="./img/vehicles/bus.webp" alt="" width="192" height="192" loading="lazy"><span>バス</span></li>
+      <li><img src="./img/vehicles/ropeway.webp" alt="" width="192" height="192" loading="lazy"><span>ロープウェイ</span></li>
+      <li><img src="./img/vehicles/cablecar.webp" alt="" width="192" height="192" loading="lazy"><span>ケーブルカー</span></li>
+      <li><img src="./img/vehicles/bicycle.webp" alt="" width="192" height="192" loading="lazy"><span>じてんしゃ</span></li>
+      <li><img src="./img/vehicles/walk.webp" alt="" width="192" height="192" loading="lazy"><span>あるき</span></li>
+    </ul>
   </section>
 
   <section class="feature flip">
     <div class="text reveal">
       <span class="tag">全47都道府県の立体名物</span>
       <h2>ひらくだけで、<br>にっぽんじゅうが おぼえられる。</h2>
-      <p>アプリを開くとハードカバーの絵本がパカッと開きます。ひらがなの県名といっしょに、伊達政宗、赤べこ、富士山、大阪城、厳島神社、熱気球まで、全 47 都道府県の立体ペーパークラフトの名物が勢ぞろい。「ここ行ったね」「つぎはここ行きたいね」と指さすうちに、自然と日本地図をおぼえていきます。</p>
+      <p>アプリを開くとハードカバーの絵本がパカッと開きます。ひらがなの県名といっしょに、札幌時計台、伊達政宗、赤べこ、富士山、恐竜、大阪城、厳島神社、熱気球、首里城まで、全 47 都道府県の立体ペーパークラフトの名物が勢ぞろい。「ここ行ったね」「つぎはここ行きたいね」と指さすうちに、自然と日本地図をおぼえていきます。</p>
     </div>
     <div class="visual reveal">
-      <div class="tablet-frame">
-        <img src="./img/screen-47.webp" alt="東北・関東・中部・関西の立体ペーパークラフト名物をアップで見る日本地図" loading="lazy">
+      <div class="landmark-showcase">
+        <div class="landmark-grid">
+          <figure class="landmark-card"><img src="./img/landmarks/tokeidai.webp" alt="札幌時計台の立体ペーパークラフト" width="240" height="240" loading="lazy"><figcaption><strong>札幌時計台</strong><span>ほっかいどう</span></figcaption></figure>
+          <figure class="landmark-card"><img src="./img/landmarks/masamune.webp" alt="伊達政宗の立体ペーパークラフト" width="240" height="240" loading="lazy"><figcaption><strong>伊達政宗</strong><span>みやぎ</span></figcaption></figure>
+          <figure class="landmark-card"><img src="./img/landmarks/akabeko.webp" alt="赤べこの立体ペーパークラフト" width="240" height="240" loading="lazy"><figcaption><strong>赤べこ</strong><span>ふくしま</span></figcaption></figure>
+          <figure class="landmark-card"><img src="./img/landmarks/fuji.webp" alt="富士山の立体ペーパークラフト" width="240" height="240" loading="lazy"><figcaption><strong>富士山</strong><span>しずおか・やまなし</span></figcaption></figure>
+          <figure class="landmark-card"><img src="./img/landmarks/kyoryu.webp" alt="恐竜の立体ペーパークラフト" width="240" height="240" loading="lazy"><figcaption><strong>恐竜</strong><span>ふくい</span></figcaption></figure>
+          <figure class="landmark-card"><img src="./img/landmarks/osakajo.webp" alt="大阪城の立体ペーパークラフト" width="240" height="240" loading="lazy"><figcaption><strong>大阪城</strong><span>おおさか</span></figcaption></figure>
+          <figure class="landmark-card"><img src="./img/landmarks/itsukushima.webp" alt="厳島神社の立体ペーパークラフト" width="240" height="240" loading="lazy"><figcaption><strong>厳島神社</strong><span>ひろしま</span></figcaption></figure>
+          <figure class="landmark-card"><img src="./img/landmarks/balloon.webp" alt="熱気球の立体ペーパークラフト" width="240" height="240" loading="lazy"><figcaption><strong>熱気球</strong><span>さが</span></figcaption></figure>
+          <figure class="landmark-card"><img src="./img/landmarks/shurijo.webp" alt="首里城の立体ペーパークラフト" width="240" height="240" loading="lazy"><figcaption><strong>首里城</strong><span>おきなわ</span></figcaption></figure>
+        </div>
+        <p class="landmark-more">ほか全 47 都道府県の名物が勢ぞろい</p>
       </div>
     </div>
   </section>
