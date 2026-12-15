@@ -50,6 +50,11 @@
    "name": "お届け日カレンダー",
    "icon": "fa-calendar",
    "store": 3746
+  },
+  "ShippingLabel42": {
+   "name": "送り状・追跡番号",
+   "icon": "fa-truck",
+   "store": 3748
   }
  },
  "links": {
@@ -150,6 +155,10 @@
    {
     "code": "DeliveryCalendar42",
     "gives": "次の発送日と休みを聞ける"
+   },
+   {
+    "code": "ShippingLabel42",
+    "gives": "今日出す荷物を聞ける"
    }
   ],
   "Aio": [
@@ -223,6 +232,28 @@
    {
     "code": "AdminMcp",
     "gives": "次の発送日と休みを AI に聞ける"
+   },
+   {
+    "code": "ShippingLabel42",
+    "gives": "休みどおりに今日出す荷物を決めて、送り状の CSV へ"
+   }
+  ],
+  "ShippingLabel42": [
+   {
+    "code": "DeliveryCalendar42",
+    "gives": "休みから出荷予定日を決める"
+   },
+   {
+    "code": "GuestMypage42",
+    "gives": "ゲストの注文にも追跡リンク"
+   },
+   {
+    "code": "AccountingLink",
+    "gives": "発送日で売上を立てられる"
+   },
+   {
+    "code": "AdminMcp",
+    "gives": "今日の出荷を AI に聞ける"
    }
   ]
  }
