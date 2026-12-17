@@ -133,7 +133,7 @@ body.page-lp .foot{padding-bottom:76px}
 main.doc{padding:28px 0 56px}
 .doc h1{font-size:clamp(26px,4.2vw,40px);font-weight:900;line-height:1.35;margin:0 0 14px}
 .doc h2{font-size:clamp(20px,2.8vw,27px);font-weight:900;line-height:1.45;margin:44px 0 12px;padding-left:12px;border-left:10px solid var(--y)}
-.doc p,.doc li{max-width:46em}.doc .lead{font-size:17px}
+.doc p,.doc li{max-width:46em}.doc .lead{font-size:17px;word-break:auto-phrase;text-wrap:pretty}
 .doc .asof,.doc .src{font-size:13px;color:#444}
 .doc .glass{margin:12px 0}.doc .scroll{overflow-x:auto}
 .doc table{border:3px solid var(--k);background:#fff}
