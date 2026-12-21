@@ -225,3 +225,9 @@ main.doc{padding:40px 0 72px}
  .sheet td:first-child{white-space:normal}
 }
 @media(prefers-reduced-motion:reduce){.noren i{animation:none}html{scroll-behavior:auto}}
+
+/* 調べたこと(日付つきの記事の一覧、2026-12-21) */
+.notes{list-style:none;padding:0;margin:0}
+.notes li{padding:.6em 0;border-bottom:1px solid rgba(0,0,0,.08)}
+.notes time{display:block;font-size:.85em;color:#8a6d3b;font-variant-numeric:tabular-nums}
+.page-doc code{overflow-wrap:anywhere;word-break:break-all}

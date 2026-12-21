@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- tools/update-sitemap.py がルートの sitemap.xml から作る。手で直さない -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://umiushi-lab.com/noremamo/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://umiushi-lab.com/noremamo/terms.html</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://umiushi-lab.com/noremamo/wordpress/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://umiushi-lab.com/noremamo/ec-cube-php/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://umiushi-lab.com/noremamo/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://umiushi-lab.com/noremamo/terms.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://umiushi-lab.com/noremamo/wordpress/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://umiushi-lab.com/noremamo/ec-cube-php/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://umiushi-lab.com/noremamo/ec-cube-fragment/</loc><lastmod>2026-12-21</lastmod></url>
 </urlset>
