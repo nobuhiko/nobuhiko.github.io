@@ -164,6 +164,14 @@
     },
     {
      "@type": "Question",
+     "name": "EC-CUBE 公式の注意喚起(/_fragment・ECCUBE_AUTH_MAGIC)には対応していますか?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "対応しています。1 回の点検と毎日の見張りで、/_fragment と /index.php/_fragment が外から開けるか、署名の鍵(ECCUBE_AUTH_MAGIC)が初期値・空のままかを確かめます。開いていれば、承認で塞ぎます。動いているお店の鍵は変えません(変えると、会員と管理者が全員ログインできなくなります)。3.0 のお店は、開発用の index_dev.php も見ます。無料のかんたん点検では見ていません。"
+     }
+    },
+    {
+     "@type": "Question",
      "name": "お支払いの方法は?",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -214,6 +222,7 @@
 <div class="case" id="php2shell"><b><em>PHP2Shell</em> の対策を入れた</b><p>PHP の番号が変わらないレンタルサーバーで、当たるかを見分けて対策を入れ、外から確かめました。<a href="ec-cube-php/">バージョン対応表</a></p><small>検証用のお店(EC-CUBE 4.2、PHP 7.4)</small></div>
 <div class="case"><b>4.2 → 4.3 を、承認から <em>19 秒</em></b><p>4.2.0 のお店を、4.3 の最新まで上げました。</p><small>検証用のお店</small></div>
 <div class="case"><b>4.0 → 4.1 を、承認から <em>21 秒</em></b><p>4.0.6 のお店を、4.1 へ上げました。<a href="https://youtu.be/{{video.lift}}">1 分の動画</a></p><small>検証用のお店</small></div>
+<div class="case full" id="fragment"><b><em>/_fragment</em> の入口を確かめる</b><p>EC-CUBE 公式が注意喚起した攻撃(2026 年 12 月)です。外から開けるか、署名の鍵(ECCUBE_AUTH_MAGIC)が初期値のままかを、毎回の点検で確かめます。開いていれば、承認で塞ぎます。3.0 は index_dev.php も見ます。</p><small>4.0〜4.3・3.0 のお店</small></div>
 <div class="case full"><b>最新版のお店で、部品 <em>96 個</em></b><p>4.2 の最新版を入れたばかりのお店で、入れ替える部品が 96 個見つかりました。</p><small>検証用のお店</small></div>
 </div>
 </div></section>
@@ -303,6 +312,7 @@
 <details><summary>直せないものは、どうなりますか?</summary><p>いまできる守りを入れて、残っている危なさを報告に書きます。制作会社やサーバー会社にそのまま渡せる文も付けます。</p></details>
 <details><summary>セキュリティ診断(脆弱性診断)とは、何が違いますか?</summary><p>多くの診断は、報告書にまとめる所までです。このプラグインは、その先の「直す」までを行います。</p></details>
 <details><summary>制作会社ですが、お客さんのお店に入れられますか?</summary><p>入れられます。複数のお店でのご利用は、メールでご相談ください。</p></details>
+<details><summary>EC-CUBE 公式の注意喚起(/_fragment・ECCUBE_AUTH_MAGIC)には対応していますか?</summary><p>対応しています。1 回の点検と毎日の見張りで、/_fragment と /index.php/_fragment が外から開けるか、署名の鍵(ECCUBE_AUTH_MAGIC)が初期値・空のままかを確かめます。開いていれば、承認で塞ぎます。動いているお店の鍵は変えません(変えると、会員と管理者が全員ログインできなくなります)。3.0 のお店は、開発用の index_dev.php も見ます。無料のかんたん点検では見ていません。</p></details>
 <details><summary>お支払いの方法は?</summary><p>クレジットカードです。プラグインの「プラン」の画面から申し込みます。</p></details>
 </div>
 </div></section>
