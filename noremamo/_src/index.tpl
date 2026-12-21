@@ -312,7 +312,7 @@
 <details><summary>直せないものは、どうなりますか?</summary><p>いまできる守りを入れて、残っている危なさを報告に書きます。制作会社やサーバー会社にそのまま渡せる文も付けます。</p></details>
 <details><summary>セキュリティ診断(脆弱性診断)とは、何が違いますか?</summary><p>多くの診断は、報告書にまとめる所までです。このプラグインは、その先の「直す」までを行います。</p></details>
 <details><summary>制作会社ですが、お客さんのお店に入れられますか?</summary><p>入れられます。複数のお店でのご利用は、メールでご相談ください。</p></details>
-<details><summary>EC-CUBE 公式の注意喚起(/_fragment・ECCUBE_AUTH_MAGIC)には対応していますか?</summary><p>対応しています。1 回の点検と毎日の見張りで、/_fragment と /index.php/_fragment が外から開けるか、署名の鍵(ECCUBE_AUTH_MAGIC)が初期値・空のままかを確かめます。開いていれば、承認で塞ぎます。動いているお店の鍵は変えません(変えると、会員と管理者が全員ログインできなくなります)。3.0 のお店は、開発用の index_dev.php も見ます。無料のかんたん点検では見ていません。</p></details>
+<details><summary>EC-CUBE 公式の注意喚起(/_fragment・ECCUBE_AUTH_MAGIC)には対応していますか?</summary><p>対応しています。1 回の点検と毎日の見張りで、/_fragment と /index.php/_fragment が外から開けるか、署名の鍵(ECCUBE_AUTH_MAGIC)が初期値・空のままかを確かめます。開いていれば、承認で塞ぎます。動いているお店の鍵は変えません(変えると、会員と管理者が全員ログインできなくなります)。3.0 のお店は、開発用の index_dev.php も見ます。無料のかんたん点検では見ていません。自分で確かめる方法は<a href="ec-cube-fragment/">こちら</a>にまとめました。</p></details>
 <details><summary>お支払いの方法は?</summary><p>クレジットカードです。プラグインの「プラン」の画面から申し込みます。</p></details>
 </div>
 </div></section>
@@ -327,6 +327,14 @@
 <tr><th>決まりごと</th><td><a href="terms.html">利用規約</a> / <a href="../tokushoho.html">特定商取引法に基づく表記</a></td></tr>
 </tbody></table>
 <p class="small" id="wordpress"><a href="wordpress/">WordPress のサイトはこちら</a></p>
+</div></section>
+
+<section class="v" id="notes"><div class="wrap">
+<h2 class="t">調べたこと</h2>
+<ul class="notes">
+<li><time datetime="2026-12-21">2026-12-21</time> <a href="ec-cube-fragment/">EC-CUBE の /_fragment、自分のお店が当たるかの確かめ方</a></li>
+<li><time datetime="2026-11-15">2026-11-15</time> <a href="ec-cube-php/">EC-CUBE と PHP のバージョン対応表(PHP2Shell に当たるかの確かめ方)</a></li>
+</ul>
 </div></section>
 
 <section class="end" id="store"><div class="wrap">

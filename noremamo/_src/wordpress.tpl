@@ -4,7 +4,7 @@
  "type": "lp",
  "crumb": "WordPress 用",
  "title": "WordPress の脆弱性を AI で診断・修正するプラグイン | うみうしラボ",
- "description": "制作会社に作ってもらったテーマや、更新の止まったプラグインがある WordPress のサイトを AI が調べ、見つけた脆弱性を持ち主の承認で直すプラグイン。サイトが開かなければ、その場で元に戻します。無料のプラグインから始められます。",
+ "description": "制作会社に作ってもらったテーマや、更新の止まったプラグインがある WordPress のサイトを AI が調べ、見つけた脆弱性を持ち主の承認で直すプラグイン。サイトが開かなくなったら、すぐ元に戻します。無料のプラグインから始められます。",
  "hreflang_en": "https://umiushi-lab.com/en/shisa/",
  "jsonld": [
   {
@@ -13,7 +13,7 @@
    "alternateName": [
     "AI Security Check & Fix for WP"
    ],
-   "description": "制作会社に作ってもらったテーマや、更新の止まったプラグインがある WordPress のサイトを AI が調べ、見つけた脆弱性を持ち主の承認で直すプラグイン。サイトが開かなければ、その場で元に戻します。無料のプラグインから始められます。",
+   "description": "制作会社に作ってもらったテーマや、更新の止まったプラグインがある WordPress のサイトを AI が調べ、見つけた脆弱性を持ち主の承認で直すプラグイン。サイトが開かなくなったら、すぐ元に戻します。無料のプラグインから始められます。",
    "applicationCategory": "SecurityApplication",
    "operatingSystem": "WordPress 6.2 以上, PHP 7.4 以上",
    "inLanguage": "ja",
@@ -52,7 +52,7 @@
     },
     {
      "@type": "Offer",
-     "name": "1 回の点検と直し(初回。通常 100,000 円)",
+     "name": "1 回の点検と直し(初回)",
      "price": "50000",
      "priceCurrency": "JPY",
      "availability": "https://schema.org/InStock",
@@ -154,13 +154,13 @@
 <div class="hero"><div class="wrap">
 <p class="pre">作ってもらったテーマと、更新の止まったプラグインがあるサイトへ</p>
 <h1>WordPress の脆弱性を<br>AI で診断・修正するプラグイン</h1>
-<p class="sub">承認を押すまで、何も変えません</p>
+<p class="sub">書き換えるのは、承認のあと</p>
 <div class="cols">
 <div>
 <div class="badges">
 <div class="badge red"><small>1 回の点検と直し(初回)</small><b>50,000<span> 円</span></b></div>
 <div class="badge blue"><small>無料のプラグイン</small><b>0<span> 円</span></b></div>
-<div class="badge green">サイトが開かなければ、<br><b>その場で元に戻します</b></div>
+<div class="badge green">サイトが開かなくなったら、<br><b>すぐ元に戻します</b></div>
 </div>
 <div class="pick"><a class="cta" href="https://ja.wordpress.org/plugins/umiushi-unreached-updates/">無料のプラグイン<small>WordPress.org</small></a><a class="cta" href="https://api.shisa.umiushi-lab.com/dl/wp" rel="nofollow">有料の診断・修正<small>zip をダウンロード</small></a></div>
 </div>
@@ -185,7 +185,7 @@
 <div class="scroll"><table class="tbl" aria-label="無料プラグインと有料の診断・修正の違い">
 <thead><tr><th>比べたいこと</th><th>無料(WordPress.org)</th><th class="hl">有料(zip)</th></tr></thead>
 <tbody>
-<tr><th>できること</th><td>更新が届かないテーマ・プラグインと、外からの入口を一覧にする</td><td class="hl">コードの中まで AI で調べて、承認で直す(開かなければ元に戻す)</td></tr>
+<tr><th>できること</th><td>更新が届かないテーマ・プラグインと、外からの入口を一覧にする</td><td class="hl">コードの中まで AI で調べて、承認で直す(開かなくなったら元に戻す)</td></tr>
 <tr><th>外へ送るもの</th><td>確認のときプラグインのフォルダ名だけ api.wordpress.org へ送る。コードもデータも送らない</td><td class="hl">読んだプログラムファイルを Anthropic の Claude へ送る(<strong>AI の学習には使われない</strong>)</td></tr>
 <tr><th>料金</th><td>0 円</td><td class="hl">かんたん点検 0 円 / 1 回の点検と直し 初回 50,000 円〜</td></tr>
 </tbody></table></div>
@@ -193,12 +193,12 @@
 </div></section>
 
 <section class="yel"><div class="wrap">
-<h2 class="t">承認を押すまで、何も変えません</h2>
+<h2 class="t">書き換えるのは、承認のあと</h2>
 <div class="flow">
 <div><i>1</i><b>見つける</b></div>
 <div><i>2</i><b>変える前と後を見せる</b></div>
 <div class="hl"><i>3</i><b>持ち主が承認する</b></div>
-<div><i>4</i><b>直して、サイトを開いて確かめる</b><p>開かなければ、その場で元に戻します。</p></div>
+<div><i>4</i><b>直して、サイトを開いて確かめる</b><p>サイトが開かなくなったら、すぐ元に戻します。</p></div>
 </div>
 </div></section>
 
@@ -207,7 +207,7 @@
 <div class="scroll"><table class="tbl" aria-label="ほかの WordPress セキュリティ対策との違い">
 <thead><tr><th>やり方</th><th>どこまでやるか</th><th>向いているとき</th></tr></thead>
 <tbody>
-<tr class="hl"><th>このプラグイン</th><td>独自テーマや公開の止まったプラグインの中まで調べて、承認で直す(開かなければ元に戻す)</td><td>自動更新が届かないコードや、放置されたプラグインを直したいとき</td></tr>
+<tr class="hl"><th>このプラグイン</th><td>独自テーマや公開の止まったプラグインの中まで調べて、承認で直す(開かなくなったら元に戻す)</td><td>自動更新が届かないコードや、放置されたプラグインを直したいとき</td></tr>
 <tr><th>セキュリティプラグイン(WAF など)</th><td>不正な通信やログインの試みを止める。コードの弱点そのものは直さない</td><td>日々の通信の守りや、ログインの保護を固めたいとき</td></tr>
 <tr><th>セキュリティ診断</th><td>調べて報告書にまとめる所まで。直しは別に頼む</td><td>第三者の報告書がいるとき</td></tr>
 <tr><th>制作会社への保守</th><td>担当者が更新・改修・日々の運用をまとめて行う</td><td>サイトの改修や運用を丸ごと任せたいとき</td></tr>
@@ -217,7 +217,7 @@
 <section class="gray" id="price"><div class="wrap">
 <h2 class="t">料金</h2>
 <div class="price">
-<div class="p"><h3>1 回の点検と直し</h3><div class="yen">50,000<small> 円 / 初回</small></div><p class="note">通常 100,000 円。2 回目からは 30,000 円</p><ul><li>テーマとプラグインの中まで調べて、承認で直します</li><li>承認は、いくつ押しても同じ料金です</li><li>残りは最初の点検から 7 日以内なら「続けて点検」で回数を使わず片付けられます</li></ul></div>
+<div class="p"><h3>1 回の点検と直し</h3><div class="yen">50,000<small> 円 / 初回</small></div><p class="note">2 回目からは 30,000 円</p><ul><li>テーマとプラグインの中まで調べて、承認で直します</li><li>承認は、いくつ押しても同じ料金です</li><li>残りは最初の点検から 7 日以内なら「続けて点検」で回数を使わず片付けられます</li></ul></div>
 <div class="p"><h3>毎日の見張り</h3><div class="yen">50,000<small> 円 / 月</small></div><p class="note">1 回の点検と直しのあとに申し込めます</p><ul><li>新しい脆弱性のお知らせを、その日のうちに確かめます</li><li>いつでも解約できます</li></ul></div>
 </div>
 <div class="free">無料のプラグイン(一覧化)と、有料版のかんたん点検は 0 円です</div>
@@ -231,7 +231,7 @@
 <tr><th>読むもの</th><td>本体・テーマ・プラグインのプログラムファイル、設定ファイル(鍵やパスワードの値は伏せて読みます)、PHP のバージョンと設定</td></tr>
 <tr><th>読まないもの</th><td>データベースの中身(記事・ユーザー・コメント・個人情報)とアクセスのログ。管理画面のパスワードはお預かりしません</td></tr>
 <tr><th>AI への送信</th><td>有料の点検で読んだプログラムファイルは、AI(Anthropic の Claude)に送ります。<strong>送った内容は、AI の学習には使われません</strong>(無料のプラグインはコードもデータも外に送りません)</td></tr>
-<tr><th>直すときの安全策</th><td>承認を押すまでプログラムは変えません。書き換える前にバックアップを取り、サイトが開かなければその場で元に戻します</td></tr>
+<tr><th>直すときの安全策</th><td>承認を押すまでプログラムは変えません。書き換える前にバックアップを取り、サイトが開かなくなったら、すぐ元に戻します</td></tr>
 </tbody></table></div>
 </div></section>
 
