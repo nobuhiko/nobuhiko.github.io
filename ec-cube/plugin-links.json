@@ -111,6 +111,10 @@
    {
     "code": "InquiryInbox42",
     "gives": "問い合わせから領収書を出し直す"
+   },
+   {
+    "code": "DataMigration43",
+    "gives": "前のお店の注文にも領収書を出せる"
    }
   ],
   "GuestMypage42": [
@@ -130,6 +134,10 @@
    {
     "code": "Review42",
     "gives": "ゲストもマイページからレビューを書ける"
+   },
+   {
+    "code": "DataMigration43",
+    "gives": "前のお店で会員にならずに買った人も注文を見られる"
    }
   ],
   "AccountingLink": [
@@ -261,6 +269,10 @@
    {
     "code": "AdminMcp",
     "gives": "低い評価を AI にまとめてもらえる"
+   },
+   {
+    "code": "DataMigration43",
+    "gives": "前のお店のレビューと星を引き継ぐ"
    }
   ],
   "DeliveryCalendar42": [
@@ -271,6 +283,10 @@
    {
     "code": "ShippingLabel42",
     "gives": "休みどおりに今日出す荷物を決めて、送り状の CSV へ"
+   },
+   {
+    "code": "DataMigration43",
+    "gives": "前のお店の定休日を引き継ぐ"
    }
   ],
   "ShippingLabel42": [
@@ -297,6 +313,10 @@
    {
     "code": "OrderCSVUpload42",
     "gives": "ほかのモールの注文を取り込んで、送り状もまとめて作る"
+   },
+   {
+    "code": "DataMigration43",
+    "gives": "前のお店の未発送の注文も並ぶ"
    }
   ],
   "SendAllMails42": [
@@ -309,6 +329,26 @@
    {
     "code": "RecommendBlock",
     "gives": "移した過去の注文から「一緒に買われている商品」を出す"
+   },
+   {
+    "code": "Review42",
+    "gives": "前のお店のレビューと星を引き継ぐ"
+   },
+   {
+    "code": "DeliveryCalendar42",
+    "gives": "前のお店の定休日を引き継いで、お届け日を決める"
+   },
+   {
+    "code": "ShippingLabel42",
+    "gives": "移した未発送の注文も、今日出す荷物に並ぶ"
+   },
+   {
+    "code": "Receipt42",
+    "gives": "前のお店の注文にも領収書を出せる"
+   },
+   {
+    "code": "GuestMypage42",
+    "gives": "前のお店で会員にならずに買った人も、注文を見られる"
    }
   ],
   "OrderCSVUpload42": [
