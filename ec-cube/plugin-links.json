@@ -55,6 +55,21 @@
    "name": "送り状・追跡番号",
    "icon": "fa-truck",
    "store": 3748
+  },
+  "SendAllMails42": {
+   "name": "メール一括通知",
+   "icon": "fa-paper-plane",
+   "store": 2519
+  },
+  "DataMigration43": {
+   "name": "データ移行",
+   "icon": "fa-database",
+   "store": 3189
+  },
+  "OrderCSVUpload42": {
+   "name": "受注CSVアップロード",
+   "icon": "fa-upload",
+   "store": 2733
   }
  },
  "links": {
@@ -125,6 +140,10 @@
    {
     "code": "AdminMcp",
     "gives": "仕訳のことを AI に聞ける"
+   },
+   {
+    "code": "OrderCSVUpload42",
+    "gives": "取り込んだ注文も売上の仕訳になる"
    }
   ],
   "AdminMcp": [
@@ -195,6 +214,14 @@
    {
     "code": "AdminMcp",
     "gives": "一緒に買われている商品を AI に聞ける"
+   },
+   {
+    "code": "DataMigration43",
+    "gives": "前のお店の注文も「一緒に買われている商品」に数える"
+   },
+   {
+    "code": "OrderCSVUpload42",
+    "gives": "取り込んだ注文も「一緒に買われている商品」に数える"
    }
   ],
   "InquiryInbox42": [
@@ -262,6 +289,40 @@
    {
     "code": "AdminMcp",
     "gives": "今日の出荷を AI に聞ける"
+   },
+   {
+    "code": "SendAllMails42",
+    "gives": "選んだ注文に発送のお知らせをまとめて送り、追跡リンクも入る"
+   },
+   {
+    "code": "OrderCSVUpload42",
+    "gives": "ほかのモールの注文を取り込んで、送り状もまとめて作る"
+   }
+  ],
+  "SendAllMails42": [
+   {
+    "code": "ShippingLabel42",
+    "gives": "一括メールの伝票番号から、荷物の追跡ページが開く"
+   }
+  ],
+  "DataMigration43": [
+   {
+    "code": "RecommendBlock",
+    "gives": "移した過去の注文から「一緒に買われている商品」を出す"
+   }
+  ],
+  "OrderCSVUpload42": [
+   {
+    "code": "ShippingLabel42",
+    "gives": "取り込んだ注文の送り状も、まとめて作れる"
+   },
+   {
+    "code": "AccountingLink",
+    "gives": "取り込んだ注文も売上の仕訳になる"
+   },
+   {
+    "code": "RecommendBlock",
+    "gives": "取り込んだ注文も「一緒に買われている商品」に数える"
    }
   ]
  }
