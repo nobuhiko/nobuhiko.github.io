@@ -211,6 +211,20 @@ body.tabiehon .landmark-more {
   body.tabiehon .landmark-card { padding: 10px 6px 9px; }
   body.tabiehon .landmark-card img { width: 66px; height: 66px; }
 }
+body.tabiehon .feature.nurie { padding-bottom: 56px; }
+body.tabiehon .kage { text-align: center; padding: 0 0 40px; }
+body.tabiehon .kage h3 { font-size: clamp(18px, 2vw, 24px); line-height: 1.6; margin: 0; }
+body.tabiehon .kage-row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 18px 14px;
+  max-width: 760px;
+  margin: 28px auto 0;
+}
+body.tabiehon .kage-row img { width: 100%; height: auto; display: block; }
+@media (max-width: 560px) {
+  body.tabiehon .kage-row { gap: 12px 8px; }
+}
 body.tabiehon .plan-wrap { overflow-x: auto; }
 body.tabiehon .plan-table {
   width: 100%;
@@ -312,7 +326,46 @@ body.tabiehon .plan-table tbody th { font-weight: 700; color: var(--mute); width
     </div>
   </section>
 
-  <section class="feature">
+  <section class="feature nurie">
+    <div class="text reveal">
+      <h2>行った県が、<br>ぬりえに なる。</h2>
+      <p>旅で行った県には色がつき、通った県はふちだけ描かれます。旅を消しても、ぬった県はそのまま。「つぎは どこを ぬろうか」と、親子で行き先をえらぶ楽しみになります。</p>
+    </div>
+    <div class="visual reveal">
+      <div class="photo-frame">
+        <img src="./img/nurie.webp" alt="都道府県のぬりえ。とうきょう・しずおか・ひろしま・えひめに色がつき、かながわやおおさかなど通った県はふちだけ描かれている" width="920" height="914" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="kage reveal">
+    <h3>道のとちゅうに、生き物が 21 ぴき。<br>だれかは、会ってからのおたのしみ。</h3>
+    <div class="kage-row" role="img" aria-label="生き物 21 ぴき。アオウミウシだけ絵で、ほかは影">
+      <img src="./img/kage/01.webp" alt="" width="160" height="160" loading="lazy">
+      <img src="./img/kage/02.webp" alt="" width="160" height="160" loading="lazy">
+      <img src="./img/kage/03.webp" alt="" width="160" height="160" loading="lazy">
+      <img src="./img/kage/04.webp" alt="" width="160" height="160" loading="lazy">
+      <img src="./img/kage/05.webp" alt="" width="160" height="160" loading="lazy">
+      <img src="./img/kage/06.webp" alt="" width="160" height="160" loading="lazy">
+      <img src="./img/kage/07.webp" alt="" width="160" height="160" loading="lazy">
+      <img src="./img/kage/08.webp" alt="" width="160" height="160" loading="lazy">
+      <img src="./img/kage/09.webp" alt="" width="160" height="160" loading="lazy">
+      <img src="./img/kage/10.webp" alt="" width="160" height="160" loading="lazy">
+      <img src="./img/aoumiushi.webp" alt="" width="320" height="320" loading="lazy">
+      <img src="./img/kage/12.webp" alt="" width="160" height="160" loading="lazy">
+      <img src="./img/kage/13.webp" alt="" width="160" height="160" loading="lazy">
+      <img src="./img/kage/14.webp" alt="" width="160" height="160" loading="lazy">
+      <img src="./img/kage/11.webp" alt="" width="160" height="160" loading="lazy">
+      <img src="./img/kage/16.webp" alt="" width="160" height="160" loading="lazy">
+      <img src="./img/kage/17.webp" alt="" width="160" height="160" loading="lazy">
+      <img src="./img/kage/18.webp" alt="" width="160" height="160" loading="lazy">
+      <img src="./img/kage/19.webp" alt="" width="160" height="160" loading="lazy">
+      <img src="./img/kage/20.webp" alt="" width="160" height="160" loading="lazy">
+      <img src="./img/kage/21.webp" alt="" width="160" height="160" loading="lazy">
+    </div>
+  </section>
+
+  <section class="feature flip">
     <div class="text reveal">
       <span class="tag">親子でふりかえり · 動画でシェア</span>
       <h2>指でなぞって思い出す。<br>そのまま動画で家族にも。</h2>
