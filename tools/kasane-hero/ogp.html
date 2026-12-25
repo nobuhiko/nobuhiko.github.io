@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- リンクのカード画像(1200x630)のもと。ogp.js で kasane-diary/img/ogp.png に撮る。小さく出るので、アプリを入れた 6 日から 15 日までの 10 枚だけ。きょうを大きく -->
+<!-- リンクのカード画像(1200x630)のもと。ogp.js で kasane-diary/img/ogp.png に撮る。小さく出るので、10 枚だけ。きょうを大きく -->
 <html lang="ja"><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=M+PLUS+Rounded+1c:wght@800&display=swap">
 <style>
@@ -15,6 +15,6 @@ h1{margin:34px 0 0 -4px;font-size:112px;line-height:1.06;letter-spacing:-.04em;f
 <div class="say"><div class="name"><img src="../../kasane-diary/img/icon.png">かさね日記</div><h1>毎日、<br>写真を<br>撮りたく<br>なる</h1></div>
 <div class="k"></div>
 <script>
-const P=['86872157','85969796','86583570','82864968','83771729','85543247','86893913','81835116','87384050','today'];
-document.querySelector('.k').innerHTML=P.map((n,i)=>`<div class="${n==='today'?'t':''}"><img src="../../kasane-diary/img/koyomi/${n}.webp"><b>${i+6}</b></div>`).join('')
+const P=[[3,'84262019'],[4,'85876052'],[7,'85969796'],[8,'86583570'],[9,'82864968'],[10,'83771729'],[11,'85543247'],[13,'81835116'],[14,'87384050'],[15,'today']];
+document.querySelector('.k').innerHTML=P.map(([d,n])=>`<div class="${n==='today'?'t':''}"><img src="../../kasane-diary/img/koyomi/${n}.webp"><b>${d}</b></div>`).join('')
 </script>

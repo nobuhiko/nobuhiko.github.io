@@ -11,7 +11,7 @@
 <meta property="og:description" content="けさは半袖? 長袖? 1 日 1 枚の写真に気温と天気が自動で付き、きょうと同じくらいの気温だった日の写真が毎朝並ぶ 3 年日記。夜はあしたの気温に。去年・2 年前の同じ日とも並べて見られます。写真は端末の中だけ。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://umiushi-lab.com/kasane-diary/">
-<meta property="og:image" content="https://umiushi-lab.com/kasane-diary/img/ogp.png?v=5">
+<meta property="og:image" content="https://umiushi-lab.com/kasane-diary/img/ogp.png?v=6">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -37,7 +37,7 @@
  ],
  "url": "https://umiushi-lab.com/kasane-diary/",
  "downloadUrl": "https://apps.apple.com/jp/app/id6811230663",
- "image": "https://umiushi-lab.com/kasane-diary/img/ogp.png?v=5",
+ "image": "https://umiushi-lab.com/kasane-diary/img/ogp.png?v=6",
  "offers": [
   {
    "@type": "Offer",
@@ -220,7 +220,7 @@ body.kasane .plan-table tbody th { font-weight:700; width:11em; }
     <div class="cta"><a class="btn" href="https://apps.apple.com/jp/app/id6811230663?pt=129098959&amp;ct=lp&amp;mt=8">App Store でダウンロード</a><a class="btn" href="https://play.google.com/store/apps/details?id=com.kasanediary.app&amp;hl=ja&amp;referrer=utm_source%3Dlp">Google Play で手に入れよう</a></div>
     <p class="note">無料(一部の機能は買い切りの Pro 700 円)。iPhone・iPad・Android。写真は見本です。</p>
   </div>
-  <div class="koyomi" id="koyomi" role="group" aria-label="4 月のこよみ。アプリを入れた 3 日からは毎日、子どもの写真で埋まり、きょうの 15 日だけ空いている。先の日には、去年の土日の写真が薄く出ている"></div>
+  <div class="koyomi" id="koyomi" role="group" aria-label="4 月のこよみ。アプリを入れた 3 日からは、ほとんどの日が子どもの写真で埋まり、きょうの 15 日だけ空いている。先の日には、去年の土日の写真が薄く出ている"></div>
 </section>
 
 
@@ -366,11 +366,11 @@ body.kasane .plan-table tbody th { font-weight:700; width:11em; }
 
 <footer class="site"><div class="wrap"><span>© 2026 合同会社うみうしラボ</span><span><a href="./privacy.html">プライバシーポリシー</a> · <a href="./delete.html">データの削除について</a> · <a href="../">うみうしラボのプロダクト</a></span></div></footer>
 <script>
-// 最初の画面: 2026 年 4 月(日曜始まりで 15 日が真ん中に来る月)。3 日にアプリを入れてから毎日埋まり、きょうの 15 日だけ空き、先の日は去年の土日の写真を半透明で出す。写真の無い日は日付だけ
+// 最初の画面: 2026 年 4 月(日曜始まりで 15 日が真ん中に来る月)。3 日にアプリを入れてからほぼ毎日埋まり、きょうの 15 日だけ空き、先の日は去年の土日の写真を半透明で出す。写真の無い日は日付だけ
 (() => {
   const box = document.getElementById('koyomi');
   // [日, 写真, 最高気温]。左上から順。真ん中(18 番目)がきょう
-  const PAST = [['29'], ['30'], ['31'], ['4.01'], ['2'], ['3', '84262019', 16], ['4', '85876052', 15], ['5', '84261165', 16], ['6', '86872157', 17], ['7', '85969796', 16], ['8', '86583570', 13], ['9', '82864968', 11], ['10', '83771729', 16], ['11', '85543247', 12], ['12', '86893913', 14], ['13', '81835116', 9], ['14', '87384050', 12]];
+  const PAST = [['29'], ['30'], ['31'], ['4.01'], ['2'], ['3', '84262019', 16], ['4', '85876052', 15], ['5', '84261165', 16], ['6'], ['7', '85969796', 16], ['8', '86583570', 13], ['9', '82864968', 11], ['10', '83771729', 16], ['11', '85543247', 12], ['12', '86893913', 14], ['13', '81835116', 9], ['14', '87384050', 12]];
   const NEXT = [['16'], ['17'], ['18'], ['19', '86582216', 20], ['20', '83990212', 18], ['21'], ['22'], ['23'], ['24'], ['25'], ['26', '83677682', 17], ['27', '83505436', 21], ['28'], ['29'], ['30'], ['5.01'], ['2']];
   const img = (name) => `<img src="./img/koyomi/${name}.webp" width="300" height="345" alt="">`;
   const temp = (t) => `<i>${t}<small>℃</small></i>`;
@@ -389,7 +389,7 @@ body.kasane .plan-table tbody th { font-weight:700; width:11em; }
   new Image().src = './img/koyomi/today.webp';
   const flip = () => {
     const done = today.classList.toggle('done');
-    today.innerHTML = done ? `<img src="./img/koyomi/today.webp" width="520" height="598" alt=""><b>15</b>${temp(16)}` : empty;
+    today.innerHTML = done ? `<img src="./img/koyomi/today.webp" width="520" height="598" alt=""><b>15</b>${temp(17)}` : empty;
     today.setAttribute('aria-label', done ? 'きょうの 1 枚を外す' : 'きょうの 1 枚を貼る');
   };
   let timer = 0;
