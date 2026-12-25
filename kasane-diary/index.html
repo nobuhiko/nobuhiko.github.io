@@ -220,7 +220,7 @@ body.kasane .plan-table tbody th { font-weight:700; width:11em; }
     <div class="cta"><a class="btn" href="https://apps.apple.com/jp/app/id6811230663?pt=129098959&amp;ct=lp&amp;mt=8">App Store でダウンロード</a><a class="btn" href="https://play.google.com/store/apps/details?id=com.kasanediary.app&amp;hl=ja&amp;referrer=utm_source%3Dlp">Google Play で手に入れよう</a></div>
     <p class="note">無料(一部の機能は買い切りの Pro 700 円)。iPhone・iPad・Android。写真は見本です。</p>
   </div>
-  <div class="koyomi" id="koyomi" role="group" aria-label="4 月のこよみ。アプリを入れた 6 日からは毎日、子どもの写真で埋まり、きょうの 15 日だけ空いている。先の日には、去年の土日の写真が薄く出ている"></div>
+  <div class="koyomi" id="koyomi" role="group" aria-label="4 月のこよみ。アプリを入れた 3 日からは毎日、子どもの写真で埋まり、きょうの 15 日だけ空いている。先の日には、去年の土日の写真が薄く出ている"></div>
 </section>
 
 
@@ -232,7 +232,7 @@ body.kasane .plan-table tbody th { font-weight:700; width:11em; }
 
   <section class="feature flip">
     <div class="text"><h2>0 歳、1 歳、2 歳、<br>3 歳の同じ日。</h2><p>きょうの写真と、去年・2 年前の同じ日の写真を並べたまま、1 日ずつ同時にめくります。好きな日から 1 週間 / 1 か月 / 3 か月 / 1 年ぶん。子どもの成長や庭の季節の移り変わりが、数秒で見比べられます。</p></div>
-    <div class="visual"><div class="phone"><video src="./img/parapara.mp4" poster="./img/app-02.webp" muted loop playsinline preload="none" data-autoplay aria-label="去年・2年前の同じ日と重ねて 1 日ずつめくる、ぱらぱらの動画"></video></div></div>
+    <div class="visual"><div class="phone"><img src="./img/app-02.webp" alt="きょうの写真の下に、去年と 2 年前の同じ日の写真が並ぶホーム" loading="lazy"></div></div>
   </section>
 
   <section class="kion" aria-labelledby="kion-h">
@@ -282,7 +282,7 @@ body.kasane .plan-table tbody th { font-weight:700; width:11em; }
 
   <section class="feature">
     <div class="text"><h2>送る前に、<br>画像を整える。</h2><p>画像で共有する前に、見本を見ながら地(いつもの・白・夜)と下のひとことを選べます。日記の文を写真の上に重ねて指で動かしたり、並べる年を選んだり、顔をかくしたりもできます。見本の字をさわると消え、もう一度さわると戻ります。記念日の日は、下に記念日の名前が入ります。Pro なら地の色が 6 色増え、数字の書体(手書き・まるい)を選べ、天気と気温や「かさね日記」の字を消せます。</p></div>
-    <div class="visual"><div class="phone"><img src="./img/app-10.webp" alt="そらの誕生日の頁を共有する前の画面。きょうの写真に日記の文を重ね、下に去年までの 3 年が並ぶ" loading="lazy"></div></div>
+    <div class="visual"><div class="phone"><img src="./img/app-10.webp" alt="七五三の日の頁を共有する前の画面。着物の写真の下に、去年までの 3 年の同じ日が並ぶ" loading="lazy"></div></div>
   </section>
 
   <section class="block" id="uses">
@@ -366,12 +366,12 @@ body.kasane .plan-table tbody th { font-weight:700; width:11em; }
 
 <footer class="site"><div class="wrap"><span>© 2026 合同会社うみうしラボ</span><span><a href="./privacy.html">プライバシーポリシー</a> · <a href="./delete.html">データの削除について</a> · <a href="../">うみうしラボのプロダクト</a></span></div></footer>
 <script>
-// 最初の画面: 2026 年 4 月(日曜始まりで 15 日が真ん中に来る月)。6 日にアプリを入れてから毎日埋まり、きょうの 15 日だけ空き、先の日は去年の土日の写真を半透明で出す。写真の無い日は日付だけ
+// 最初の画面: 2026 年 4 月(日曜始まりで 15 日が真ん中に来る月)。3 日にアプリを入れてから毎日埋まり、きょうの 15 日だけ空き、先の日は去年の土日の写真を半透明で出す。写真の無い日は日付だけ
 (() => {
   const box = document.getElementById('koyomi');
   // [日, 写真, 最高気温]。左上から順。真ん中(18 番目)がきょう
-  const PAST = [['29'], ['30'], ['31'], ['4.01'], ['2'], ['3'], ['4'], ['5'], ['6', '86872157', 17], ['7', '85969796', 16], ['8', '86583570', 13], ['9', '82864968', 11], ['10', '83771729', 16], ['11', '85543247', 12], ['12', '86893913', 14], ['13', '81835116', 7], ['14', '87384050', 11]];
-  const NEXT = [['16'], ['17'], ['18', '86582216', 14], ['19', '83990212', 12], ['20'], ['21'], ['22'], ['23'], ['24'], ['25', '83677682', 9], ['26', '83505436', 15], ['27'], ['28'], ['29'], ['30'], ['5.01'], ['2']];
+  const PAST = [['29'], ['30'], ['31'], ['4.01'], ['2'], ['3', '84262019', 16], ['4', '85876052', 15], ['5', '84261165', 16], ['6', '86872157', 17], ['7', '85969796', 16], ['8', '86583570', 13], ['9', '82864968', 11], ['10', '83771729', 16], ['11', '85543247', 12], ['12', '86893913', 14], ['13', '81835116', 9], ['14', '87384050', 12]];
+  const NEXT = [['16'], ['17'], ['18'], ['19', '86582216', 20], ['20', '83990212', 18], ['21'], ['22'], ['23'], ['24'], ['25'], ['26', '83677682', 17], ['27', '83505436', 21], ['28'], ['29'], ['30'], ['5.01'], ['2']];
   const img = (name) => `<img src="./img/koyomi/${name}.webp" width="300" height="345" alt="">`;
   const temp = (t) => `<i>${t}<small>℃</small></i>`;
   const blank = (d) => `<div class="day none"><b>${d}</b></div>`;
@@ -389,7 +389,7 @@ body.kasane .plan-table tbody th { font-weight:700; width:11em; }
   new Image().src = './img/koyomi/today.webp';
   const flip = () => {
     const done = today.classList.toggle('done');
-    today.innerHTML = done ? `<img src="./img/koyomi/today.webp" width="520" height="598" alt=""><b>15</b>${temp(11)}` : empty;
+    today.innerHTML = done ? `<img src="./img/koyomi/today.webp" width="520" height="598" alt=""><b>15</b>${temp(16)}` : empty;
     today.setAttribute('aria-label', done ? 'きょうの 1 枚を外す' : 'きょうの 1 枚を貼る');
   };
   let timer = 0;
