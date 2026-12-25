@@ -1,16 +1,22 @@
 <!doctype html>
-<!-- リンクのカード画像(1200x630)のもと。ogp.js で kasane-diary/img/ogp.png に撮る -->
+<!-- リンクのカード画像(1200x630)のもと。ogp.js で kasane-diary/img/ogp.png に撮る。小さく出るので、こよみは 5 列 4 段だけ -->
 <html lang="ja"><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=M+PLUS+Rounded+1c:wght@800&display=swap">
 <style>
-body{margin:0;width:1200px;height:630px;overflow:hidden;background:#ffc629;color:#15181c;font-family:"M PLUS Rounded 1c";font-weight:800}
-h1{margin:0;padding:22px 36px 20px;font-size:85px;line-height:1.1;letter-spacing:-.02em;font-feature-settings:"palt";white-space:nowrap}
-.name{position:absolute;right:36px;top:38px;display:flex;align-items:center;gap:14px;font-size:34px}.name img{width:60px;border-radius:14px}
-.line{display:flex;height:401px}.line div{flex:1;position:relative;overflow:hidden}.line .on{flex:2.1}
-.line img{width:100%;height:100%;object-fit:cover;object-position:50% 72%}
-.line span{position:absolute;inset:auto 0 0;padding:60px 0 12px;text-align:center;color:#fff;font-size:42px;line-height:1;background:linear-gradient(transparent,rgba(0,0,0,.6))}
-.line .on span{font-size:60px}
+body{margin:0;width:1200px;height:630px;overflow:hidden;background:#ffc629;color:#15181c;font-family:"M PLUS Rounded 1c";font-weight:800;display:flex}
+.say{width:500px;box-sizing:border-box;padding:34px 0 0 40px}
+.name{display:flex;align-items:center;gap:14px;font-size:32px}.name img{width:56px;border-radius:13px}
+h1{margin:34px 0 0 -4px;font-size:112px;line-height:1.06;letter-spacing:-.04em;font-feature-settings:"palt";white-space:nowrap}
+.k{width:700px;display:grid;grid-template:repeat(4,1fr)/repeat(5,1fr);gap:4px;background:#fff;padding-left:4px}
+.k div{position:relative;overflow:hidden;min-height:0}.k img{width:100%;height:100%;object-fit:cover}
+.k i{position:absolute;inset:auto 0 0;padding:40px 0 9px 11px;font:600 25px/1 Fraunces;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.5))}
+.k small{font-size:.65em}
+.k .t{background:#ffc629;border:7px solid #15181c;display:grid;place-items:center;align-content:center;gap:8px;font-size:18px}
+.k svg{width:62px;fill:none;stroke:#15181c;stroke-width:2;stroke-linejoin:round}
 </style>
-<h1>10℃の日、<br>この子なに着てた?</h1><div class="name"><img src="../../kasane-diary/img/icon.png">かさね日記</div>
-<div class="line"></div>
-<script>document.querySelector('.line').innerHTML=[31,27,23,17,13,10,6,0].map(t=>`<div class="${t===10?'on':''}"><img src="../../kasane-diary/img/kion-${String(t).padStart(2,'0')}.webp"><span>${t}℃</span></div>`).join('')</script>
+<div class="say"><div class="name"><img src="../../kasane-diary/img/icon.png">かさね日記</div><h1>毎日、<br>写真を<br>撮りたく<br>なる</h1></div>
+<div class="k"></div>
+<script>
+const P=[['c-02',16],['f-07',13],['q-04',12],['q-13',15],['p-01',13],['a-19',18],['q-05',8],['a-11',15],['q-09',14],['q-07',9],['q-21',14],['h-15',6],['q-03',11],['c-10',11],['k-07',13],['p-02',12],['q-06',8],['c-03',11],['a-12',10]];
+document.querySelector('.k').innerHTML=P.map(([n,t])=>`<div><img src="../../kasane-diary/img/koyomi/${n}.webp"><i>${t}<small>℃</small></i></div>`).join('')+'<div class="t"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.7"/></svg>きょうの1枚</div>'
+</script>
