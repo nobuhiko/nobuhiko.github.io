@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- リンクのカード画像(1200x630)のもと。ogp.js で kasane-diary/img/ogp.png に撮る。小さく出るので、こよみは 5 列 5 段だけ。真ん中がきょう -->
+<!-- リンクのカード画像(1200x630)のもと。ogp.js で kasane-diary/img/ogp.png に撮る。小さく出るので、アプリを入れた 6 日から 15 日までの 10 枚だけ。きょうを大きく -->
 <html lang="ja"><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=M+PLUS+Rounded+1c:wght@800&display=swap">
 <style>
@@ -7,17 +7,14 @@ body{margin:0;width:1200px;height:630px;overflow:hidden;background:#ffc629;color
 .say{width:500px;box-sizing:border-box;padding:34px 0 0 40px}
 .name{display:flex;align-items:center;gap:14px;font-size:32px}.name img{width:56px;border-radius:13px}
 h1{margin:34px 0 0 -4px;font-size:112px;line-height:1.06;letter-spacing:-.04em;font-feature-settings:"palt";white-space:nowrap}
-.k{width:700px;display:grid;grid-template:repeat(5,1fr)/repeat(5,1fr);gap:4px;background:#fff;padding-left:4px}
-.k div{position:relative;overflow:hidden;min-height:0}.k img{width:100%;height:100%;object-fit:cover}
-.k i{position:absolute;inset:auto 0 0;padding:40px 0 9px 11px;font:600 25px/1 Fraunces;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.5))}
-.k small{font-size:.65em}
-.k b{position:absolute;left:10px;top:9px;font:600 24px/1 Fraunces;z-index:1;color:#fff;text-shadow:0 0 8px rgba(0,0,0,.6)}.k .n b{color:#15181c;text-shadow:none}.k .n img{opacity:.42}
-.k .t b{font-size:38px;left:12px;top:12px;color:#15181c;text-shadow:none}.k .t{overflow:visible;margin:-32px -36px;box-shadow:0 0 0 4px #fff;z-index:2;padding-top:26px;background:#ffc629;border:7px solid #15181c;display:grid;place-items:center;align-content:center;gap:8px;font-size:26px}
-.k svg{width:82px;fill:none;stroke:#15181c;stroke-width:2;stroke-linejoin:round}
+.k{width:700px;display:grid;grid-template:repeat(3,1fr)/repeat(5,1fr);gap:4px;background:#fff;padding-left:4px}
+.k div{position:relative;overflow:hidden;min-height:0}.k img{width:100%;height:100%;object-fit:cover;display:block}
+.k b{position:absolute;left:11px;top:10px;font:600 28px/1 Fraunces;color:#fff;text-shadow:0 0 8px rgba(0,0,0,.6)}
+.k .t{grid-area:2/3/4/6}.k .t b{font-size:60px;left:20px;top:18px}
 </style>
 <div class="say"><div class="name"><img src="../../kasane-diary/img/icon.png">かさね日記</div><h1>毎日、<br>写真を<br>撮りたく<br>なる</h1></div>
 <div class="k"></div>
 <script>
-const P=['c-02','k-03','q-13','k-02','q-09','a-20','q-04','k-08','q-05','a-16','q-14','c-10',0,'q-01','h-07','q-12','h-04','p-01','c-03','q-21','h-11','q-06','h-08','p-07','g-07'];
-document.querySelector('.k').innerHTML=P.map((n,i)=>n?`<div class="${i>12?'n':''}"><img src="../../kasane-diary/img/koyomi/${n}.webp"><b>${i+3}</b></div>`:'<div class="t"><b>15</b><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.7"/></svg>きょうの1枚</div>').join('')
+const P=['86872157','85969796','86583570','82864968','83771729','85543247','86893913','81835116','87384050','today'];
+document.querySelector('.k').innerHTML=P.map((n,i)=>`<div class="${n==='today'?'t':''}"><img src="../../kasane-diary/img/koyomi/${n}.webp"><b>${i+6}</b></div>`).join('')
 </script>
