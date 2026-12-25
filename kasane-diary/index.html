@@ -84,7 +84,7 @@ body.kasane .pill a { padding:6px 0; }
 body.kasane .btn { background:var(--yellow); color:var(--ink); border-radius:12px; box-shadow:none; font-size:16px; padding:14px 22px; white-space:nowrap; }
 body.kasane .btn:hover { transform:none; background:#ffb800; }
 
-/* 最初の画面: 左に言葉、右に写真で埋まるこよみ */
+/* 最初の画面: 左に言葉、右に 1 日 1 枚の写真 */
 body.kasane .nav { background:var(--yellow); }
 body.kasane .nav .pill a { color:var(--ink); }
 .first { display:grid; grid-template-columns:minmax(0,1fr) auto; height:calc(100svh - 66px); min-height:600px; max-height:1000px; background:var(--yellow); }
@@ -103,14 +103,13 @@ body.kasane .say .btn:hover { background:#000; }
 .day b, .day i { position:absolute; z-index:1; left:9px; font-weight:600; font-style:normal; }
 .day b { top:8px; } .day i { bottom:8px; }
 .day i small { font-size:.65em; }
-.day.next { color:var(--ink); } .day.next img { opacity:.3; } .day.next::after { display:none; }
-.day.next i { font:700 12px/1 "Zen Kaku Gothic New", sans-serif; }
-.day.today { background:var(--yellow); color:var(--ink); cursor:pointer; overflow:visible; z-index:2; outline:5px solid var(--ink); outline-offset:-5px; }
+.day.today { grid-area:4/6/6/8; background:var(--yellow); color:var(--ink); cursor:pointer; outline:7px solid var(--ink); outline-offset:-7px; }
 .day.today::after { display:none; }
-.day.today b { font-size:22px; left:13px; top:13px; }
-.day.today svg { position:absolute; left:50%; top:50%; width:42%; transform:translate(-50%,-42%); fill:none; stroke:currentColor; stroke-width:2; stroke-linejoin:round; }
-.day.today em { position:absolute; inset:auto 0 13px; text-align:center; font:800 13px/1 "M PLUS Rounded 1c", sans-serif; }
-.day.today.done { color:#fff; } .day.today.done::after { display:block; } .day.today.done i { left:13px; bottom:13px; }
+.day.today svg { position:absolute; left:50%; top:46%; width:40%; transform:translate(-50%,-50%); fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; }
+.day.today em { position:absolute; inset:auto 0 13%; text-align:center; font:800 clamp(14px,1.9vw,30px)/1 "M PLUS Rounded 1c", sans-serif; }
+.day.today:hover:not(.done) { background:#ffd45c; }
+.day.today.done { color:#fff; outline:0; } .day.today.done::after { display:block; }
+.day.today.done b { left:16px; top:14px; font-size:44px; } .day.today.done i { left:auto; right:16px; bottom:14px; font-size:28px; }
 .day.today.done img { animation:pop .45s cubic-bezier(.2,1.4,.4,1); }
 .koyomi.fill .day.past { animation:put .3s both; animation-delay:calc(var(--n) * 38ms); }
 .koyomi.fill .day.today { animation:call .5s calc(var(--last) * 38ms + .2s) cubic-bezier(.2,1.6,.4,1) both; }
@@ -184,9 +183,8 @@ body.kasane .plan-table tbody th { font-weight:700; width:11em; }
   body.kasane .nav-in { padding:10px 16px; }
   body.kasane .say .btn { justify-content:center; padding:13px 6px; font-size:13px; letter-spacing:-.02em; }
   .day { font-size:12px; } .day b, .day i { left:5px; } .day b { top:5px; } .day i { bottom:5px; }
-  .day.next i { font-size:9px; letter-spacing:-.04em; }
-  .day.today { outline-width:3px; outline-offset:-3px; } .day.today b { font-size:14px; left:7px; top:7px; } .day.today em { display:none; } .day.today svg { width:50%; transform:translate(-50%,-34%); }
-  .day.today.done i { left:7px; bottom:7px; }
+  .day.today { outline-width:4px; outline-offset:-4px; }
+  .day.today.done b { left:9px; top:8px; font-size:26px; } .day.today.done i { right:9px; bottom:8px; font-size:17px; }
   .kion { padding:48px 0; } .kion-top, .line-note { width:calc(100% - 32px); }
   .kion h2 { font-size:min(10.7vw,60px); }
   .line { height:min(104vw,60svh); min-height:300px; }
@@ -212,11 +210,11 @@ body.kasane .plan-table tbody th { font-weight:700; width:11em; }
 <section class="first">
   <div class="say">
     <h1><span>毎日、</span><span>写真を</span><span>撮りたく</span><span>なる</span></h1>
-    <p>1 日 1 枚、撮るか選ぶだけ。気温と天気は自動で付いて、こよみが写真で埋まっていきます。先の日には、去年の同じ日の写真が薄く出ます。</p>
+    <p>1 日 1 枚、撮るか選ぶだけ。気温と天気は自動で付いて、毎日が写真で並びます。去年の同じ日の写真も、いっしょに出てきます。</p>
     <div class="cta"><a class="btn" href="https://apps.apple.com/jp/app/id6811230663?pt=129098959&amp;ct=lp&amp;mt=8">App Store でダウンロード</a><a class="btn" href="https://play.google.com/store/apps/details?id=com.kasanediary.app&amp;hl=ja&amp;referrer=utm_source%3Dlp">Google Play で手に入れよう</a></div>
     <p class="note">無料(一部の機能は買い切りの Pro 700 円)。iPhone・iPad・Android。写真は見本です。</p>
   </div>
-  <div class="koyomi" id="koyomi" role="group" aria-label="1 日 1 枚の写真で埋まったこよみ。きょうのマスだけ空いている"></div>
+  <div class="koyomi" id="koyomi" role="group" aria-label="1 日 1 枚の写真が並び、きょうの 1 枚だけ空いている"></div>
 </section>
 
 
@@ -362,46 +360,26 @@ body.kasane .plan-table tbody th { font-weight:700; width:11em; }
 
 <footer class="site"><div class="wrap"><span>© 2026 合同会社うみうしラボ</span><span><a href="./privacy.html">プライバシーポリシー</a> · <a href="./delete.html">データの削除について</a> · <a href="../">うみうしラボのプロダクト</a></span></div></footer>
 <script>
-// 最初の画面: 見た日を「きょう」にして、過ぎた 4 週間を写真で埋め、きょうのマスだけ空けておく
+// 最初の画面: 1 日 1 枚の写真を並べ、きょうの 1 枚だけ大きく空けておく
 (() => {
   const box = document.getElementById('koyomi');
-  // [写真, 最高気温]。きのうから順にさかのぼる
-  const PAST = [['a-21', 9], ['q-06', 8], ['c-03', 11], ['p-02', 12], ['a-12', 10], ['q-01', 9], ['q-21', 14], ['h-15', 6], ['q-12', 10], ['q-03', 11], ['a-15', 12], ['p-01', 13], ['q-07', 9], ['c-10', 11], ['k-07', 13], ['q-05', 8], ['a-11', 15], ['q-09', 14], ['q-04', 12], ['a-18', 13], ['q-13', 15], ['a-13', 16], ['q-02', 14], ['c-04', 11], ['f-07', 13], ['q-14', 15], ['a-19', 18], ['q-08', 12], ['f-03', 17], ['c-02', 16], ['q-15', 15], ['k-01', 10], ['q-10', 17], ['c-09', 16]];
-  // あしたから先。去年の同じ日の写真
-  const NEXT = [['p-07', 9], ['a-10', 12], ['q-22', 7], ['a-07', 11], ['q-23', 8], ['c-01', 6]];
-  const TODAY = ['f-06', 11];
-  const now = new Date();
-  const dow = now.getDay();
-  const before = 28 + dow;
-  const label = (off) => {
-    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + off);
-    const two = (n) => String(n).padStart(2, '0');
-    return d.getDate() === 1 ? `${two(d.getMonth() + 1)}.01` : String(d.getDate());
-  };
-  const img = (name) => `<img src="./img/koyomi/${name}.webp" width="300" height="345" alt="">`;
+  // [写真, 最高気温]。古い順。最後がきのう
+  const PAST = [['k-01', 10], ['q-15', 15], ['c-02', 16], ['f-03', 17], ['q-08', 12], ['a-19', 18], ['q-14', 15], ['f-07', 13], ['c-04', 11], ['q-02', 14], ['a-13', 16], ['q-13', 15], ['a-18', 13], ['q-04', 12], ['q-09', 14], ['a-11', 15], ['q-05', 8], ['k-07', 13], ['c-10', 11], ['q-07', 9], ['p-01', 13], ['a-15', 12], ['q-03', 11], ['q-12', 10], ['h-15', 6], ['q-21', 14], ['q-01', 9], ['a-12', 10], ['p-02', 12], ['c-03', 11], ['q-06', 8]];
+  const img = (name) => `<img src="./img/koyomi/${name}.webp" alt="">`;
   const temp = (t) => `<i>${t}<small>℃</small></i>`;
-  let html = '';
-  for (let off = -before; off <= 6 - dow; off++) {
-    if (off < 0) {
-      const [name, t] = PAST[-off - 1];
-      html += `<div class="day past" style="--n:${off + before}">${img(name)}<b>${label(off)}</b>${temp(t)}</div>`;
-    } else if (off === 0) {
-      html += `<button type="button" class="day today" aria-label="きょうの 1 枚を貼る"><b>${label(0)}</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.7"/></svg><em>きょうの1枚</em></button>`;
-    } else {
-      const [name, t] = NEXT[off - 1];
-      html += `<div class="day next">${img(name)}<b>${label(off)}</b><i>去年 ${t}℃</i></div>`;
-    }
-  }
-  box.style.setProperty('--last', before);
+  box.style.setProperty('--last', PAST.length);
   box.classList.add('fill');
-  box.innerHTML = html;
+  box.innerHTML = PAST.map(([name, t], n) => `<div class="day past" style="--n:${n}">${img(name)}${temp(t)}</div>`).join('')
+    + '<button type="button" class="day today" aria-label="きょうの 1 枚を貼る"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.7"/></svg><em>きょうの1枚</em></button>';
 
-  // きょうのマスを押すと、写真が入る。もう一度押すと空に戻る
+  // きょうのマスを押すと、写真が入って日付と気温が付く。もう一度押すと空に戻る
   const today = box.querySelector('.today');
   const empty = today.innerHTML;
+  const now = new Date();
+  const two = (n) => String(n).padStart(2, '0');
   today.addEventListener('click', () => {
     const done = today.classList.toggle('done');
-    today.innerHTML = done ? `${img(TODAY[0])}<b>${label(0)}</b>${temp(TODAY[1])}` : empty;
+    today.innerHTML = done ? `${img('today')}<b>${two(now.getMonth() + 1)}.${two(now.getDate())}</b>${temp(11)}` : empty;
     today.setAttribute('aria-label', done ? 'きょうの 1 枚を外す' : 'きょうの 1 枚を貼る');
   });
 })();
