@@ -160,7 +160,7 @@ body.kasane .say .btn:hover { background:#000; }
 .slice svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
 .slice[aria-pressed=true] .t { opacity:0; }
 .slice[aria-pressed=true] .cap { opacity:1; transition:opacity .25s .2s; }
-.line-note { margin:0; padding:10px 0; font-size:13px; color:var(--faint); }
+.line-note { margin:0; padding:0 0 10px; font-size:14px; font-weight:700; color:var(--ink); }
 
 /* 下の節 */
 body.kasane .feature .visual { flex-direction:column; align-items:center; }
@@ -223,7 +223,7 @@ body.kasane .plan-table tbody th { font-weight:700; width:11em; }
   .kion h2 { font-size:min(10.7vw,60px); }
   .line { height:min(104vw,60svh); min-height:300px; }
   .slice[aria-pressed=true] { flex-grow:6.5; }
-  .slice .t { font-size:16px; bottom:12px; }
+  .slice .t { font-size:13px; bottom:13px; }
   .slice .cap { inset:auto 10px 10px; }
   .slice .d { font-size:14px; } .slice .d b { font-size:26px; } .slice .w { font-size:18px; }
   body.kasane .feature { padding:48px 0; gap:28px; }
@@ -267,6 +267,7 @@ body.kasane .plan-table tbody th { font-weight:700; width:11em; }
 
   <section class="kion" aria-labelledby="kion-h">
     <div class="kion-top"><h2 id="kion-h"><span id="deg">16</span>℃の日、<br>この子なに着てた?</h2><p>けさは半袖? 長袖? 迷ったら、同じくらいの気温の日に着ていた服を見られます。朝のホームに、きょうの気温とその写真が並びます。夕方からはあしたの気温も出るので、前の晩に服を出しておけます。</p></div>
+    <p class="line-note">写真を押すか、左右になぞると、気温が変わります。</p>
   <div class="line" id="line" role="group" aria-label="気温ごとの、その日に着ていた服">
     <button type="button" class="slice" data-t="25" aria-pressed="false" aria-label="25℃の日。さくらんぼ柄の、半袖のワンピース"><img src="./img/kion-25.webp" width="1000" height="1200" alt="" loading="lazy" draggable="false"><span class="t">25</span><span class="cap"><span class="d">05.10<b>2025</b></span><span class="w"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>25<i>℃</i></span></span></button>
     <button type="button" class="slice" data-t="23" aria-pressed="false" aria-label="23℃の日。白い半袖のパーカーに、茶色の半ズボン"><img src="./img/kion-23.webp" width="1000" height="1200" alt="" loading="lazy" draggable="false"><span class="t">23</span><span class="cap"><span class="d">05.03<b>2025</b></span><span class="w"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>23<i>℃</i></span></span></button>
@@ -278,7 +279,6 @@ body.kasane .plan-table tbody th { font-weight:700; width:11em; }
     <button type="button" class="slice" data-t="6" aria-pressed="false" aria-label="6℃の日。赤い厚い上着に、白いニット帽"><img src="./img/kion-06.webp" width="1000" height="1200" alt="" loading="lazy" draggable="false"><span class="t">6</span><span class="cap"><span class="d">03.01<b>2026</b></span><span class="w"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>6<i>℃</i></span></span></button>
     <button type="button" class="slice" data-t="1" aria-pressed="false" aria-label="1℃の日。水色の厚い上着に、手袋とネックウォーマー"><img src="./img/kion-01.webp" width="1000" height="1200" alt="" loading="lazy" draggable="false"><span class="t">1</span><span class="cap"><span class="d">01.18<b>2026</b></span><span class="w"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M9 4l3 3 3-3M9 20l3-3 3 3"/></svg>1<i>℃</i></span></span></button>
   </div>
-    <p class="line-note">左右になぞると、気温が変わります。</p>
   </section>
 
   <section class="feature">
@@ -347,7 +347,7 @@ body.kasane .plan-table tbody th { font-weight:700; width:11em; }
     <details><summary>過去の写真の気温が付きません</summary><p>写真に位置情報がない場合、推測で気温を付けることはしません。頁の詳細で場所(ホーム地点か地名)を選ぶと、その日の気温が付きます。</p></details>
     <details id="cloud"><summary>昔の写真が取り込めません(Google フォトなどに置いている場合)</summary><p>かさね日記が取り込めるのは、端末の写真ライブラリにある写真です。機種変更のあとや、容量を空けるために端末から消したあとは、昔の写真が Google フォトや Amazon Photos にしか無いことがあります。そのときは、先にそれぞれのアプリで端末にダウンロードしてから取り込んでください。全部でなくても、子どもや植物など残したい写真だけで大丈夫です。どちらのアプリも、人物や「花」などのキーワードで写真を絞り込めます。</p><h3>iCloud 写真(iPhone・iPad)</h3><p>そのままで大丈夫です。「iPhone のストレージを最適化」をオンにしていても、写真ライブラリに撮影日と場所が残っているので取り込めます。</p><h3>Google フォト</h3><p>人物やキーワードで検索してから、写真を長押しして選び、そのまま指でなぞるとまとめて選べます。メニューの「ダウンロード」で端末に保存してください。撮影日と場所はダウンロードしても残ります(iPad・Android で確認済み)。</p><h3>Amazon Photos</h3><p>人物やキーワードで絞ってから写真をまとめて選び、「ダウンロード」で端末に保存してください。Android では撮影日と場所が残ることを確認しています。</p><h3>ダウンロードしたら</h3><p>かさね日記の 設定 →「過去の頁を取り込む」から、「取り込みを開始」を押してください。すでに記録がある日はそのままで、空いている日だけが埋まります。2 年分なら無料で取り込めます。取り込んだあとは、ダウンロードした写真を端末から消してもかまいません(かさね日記には縮小版が残ります)。</p></details>
     <details><summary>去年の同じ日に写真がありません</summary><p>前後 3 日以内でいちばん近い日の写真を「2 日前」のように表示します。それも無い場合は空の頁になります。</p></details>
-    <details><summary>iPhone と iPad で、同じ日記を見られますか?</summary><p>自動では同期しません。端末ごとに別の日記になります。もう 1 台へ写すときは、設定 →「バックアップ」から書き出して戻してください。</p></details>
+    <details><summary>iPhone と iPad で、同じ日記を見られますか?</summary><p>自動では同期しません。端末ごとに別の日記になります。もう 1 台にも入れるときは、設定 →「バックアップ」から書き出して戻してください。</p></details>
     <details><summary>データを全部消したい</summary><p>設定 →「バックアップ」のいちばん下の「すべて削除」か、アプリの削除で消えます。</p></details>
   </section>
 
@@ -445,6 +445,7 @@ body.kasane .plan-table tbody th { font-weight:700; width:11em; }
   const slices = [...line.querySelectorAll('.slice')];
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let now = slices.findIndex((s) => s.getAttribute('aria-pressed') === 'true');
+  let touched = false; // 見ている人が自分で動かしたら、自動の動きはやめる
   let timer = 0;
 
   // 数字は 1 度ずつ動かす
@@ -469,16 +470,38 @@ body.kasane .plan-table tbody th { font-weight:700; width:11em; }
     const r = line.getBoundingClientRect();
     return Math.min(slices.length - 1, Math.max(0, Math.floor((x - r.left) / r.width * slices.length)));
   };
-  line.addEventListener('pointermove', (e) => { show(at(e.clientX)); });
-  line.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') show(at(e.clientX)); });
+  // 指では、横に 10px 動いてから「なぞる」とみなす。置いただけ・縦に送っただけでは替えない
+  let from = null;
+  let dragging = false;
+  line.addEventListener('pointerdown', (e) => { touched = true; dragging = false; from = e.pointerType === 'mouse' ? null : e; });
+  line.addEventListener('pointermove', (e) => {
+    touched = true;
+    if (e.pointerType !== 'mouse' && !dragging) {
+      const dx = from ? Math.abs(e.clientX - from.clientX) : 0;
+      if (dx < 10 || dx < Math.abs(e.clientY - from.clientY)) return;
+      dragging = true;
+    }
+    show(at(e.clientX));
+  });
   slices.forEach((s, i) => {
-    s.addEventListener('click', (e) => { if (e.detail === 0) show(i); });
-    s.addEventListener('focus', () => { if (s.matches(':focus-visible')) { show(i); } });
+    // 押したときは、等分した位置ではなく、押した写真そのものを開く(マウスは、乗せた時点で選ばれている)
+    s.addEventListener('click', (e) => { if (e.detail === 0 || (from && !dragging)) show(i); });
+    s.addEventListener('focus', () => { if (s.matches(':focus-visible')) { touched = true; show(i); } });
   });
   line.addEventListener('keydown', (e) => {
     const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
     if (d && slices[now + d]) { e.preventDefault(); slices[now + d].focus(); }
   });
+
+  // 見えたら 1 度だけ、となりの 2 つを開いて戻し、動く帯だと見せる
+  if (!still) {
+    new IntersectionObserver(([e], io) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      const start = now;
+      [start + 1, start + 2, start].forEach((i, n) => setTimeout(() => { if (!touched) show(i); }, 700 + n * 800));
+    }, { threshold: 0.6 }).observe(line);
+  }
 })();
 </script>
 <script src="../assets/site.js?v=20261110"></script>
