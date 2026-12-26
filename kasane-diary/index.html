@@ -84,7 +84,7 @@ body.kasane .pill a { padding:6px 0; }
 body.kasane .btn { background:var(--yellow); color:var(--ink); border-radius:12px; box-shadow:none; font-size:16px; padding:14px 22px; white-space:nowrap; }
 body.kasane .btn:hover { transform:none; background:#ffb800; }
 
-/* 最初の画面: 左に言葉、右に写真で埋まるこよみ */
+/* 最初の画面: 左に言葉、右にきょう・去年・2 年前の写真 */
 body.kasane .nav { background:var(--yellow); }
 body.kasane .nav .pill a { color:var(--ink); }
 .first { display:grid; grid-template-columns:minmax(0,1fr) auto; height:calc(100svh - 66px); min-height:600px; max-height:1000px; background:var(--yellow); }
@@ -98,7 +98,21 @@ body.kasane .say .btn { background:var(--ink); color:#fff; padding:13px 14px; fo
 @media (min-width:1001px) and (max-width:1360px) { .say { --below:385px; } .say .cta { flex-wrap:wrap; } }
 body.kasane .say .btn:hover { background:#000; }
 .say p.note { margin-top:10px; font-size:13px; color:var(--ink); } .say p.note b { font-weight:700; }
-.koyomi { display:grid; grid-template-columns:repeat(7,1fr); grid-template-rows:auto repeat(5,1fr); height:100%; aspect-ratio:7/6; max-width:64vw; gap:3px; background:#fff; padding:3px 0 0 3px; }
+/* きょうの写真を大きく、その下に去年と 2 年前の同じ日 */
+.years { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1.55fr 1fr; gap:4px; height:100%; width:min(62vw,(100svh - 66px) * 1.15,1150px); min-width:min(62vw,690px); padding-left:4px; background:#fff; }
+.years figure { position:relative; overflow:hidden; min-height:0; margin:0; }
+.years .now { grid-column:1 / -1; }
+.years img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 35%; }
+.years figure::after { content:""; position:absolute; inset:auto 0 0; height:42%; background:linear-gradient(transparent, rgba(0,0,0,.6)); }
+.years figcaption { position:absolute; z-index:1; inset:auto 16px 12px; display:flex; align-items:baseline; gap:10px; color:#fff; font:600 17px/1 "Fraunces", serif; white-space:nowrap; }
+.years b { font:800 26px/1 "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", sans-serif; } .years .now b { font-size:44px; }
+.years i { margin-left:auto; font-style:normal; font-size:24px; } .years .now i { font-size:36px; } .years small { font-size:.6em; }
+
+/* 空いた日を埋めたくなる: こよみ */
+.umeru { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.7fr); gap:56px; align-items:center; padding:72px 0; }
+.umeru h2 { margin:0; font-size:clamp(28px,3.1vw,44px); line-height:1.2; }
+.umeru p { margin:20px 0 0; font-size:17px; line-height:1.85; color:var(--mute); }
+.koyomi { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); grid-template-rows:auto repeat(5,minmax(0,1fr)); aspect-ratio:7/6; gap:3px; background:#fff; }
 .koyomi .w { color:var(--ink); font:700 13px/26px "Zen Kaku Gothic New", sans-serif; text-align:center; } .koyomi .sun { color:#c93a28; } .koyomi .sat { color:#2563b8; }
 .day { position:relative; overflow:hidden; min-width:0; min-height:0; margin:0; padding:0; border:0; background:#eceef0; color:#fff; font:600 17px/1 "Fraunces", serif; text-align:left; }
 .day img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
@@ -169,23 +183,31 @@ body.kasane .last .btn:hover { background:#000; }
 body.kasane footer.site { margin-top:0; border:0; }
 body.kasane .grid { gap:36px 48px; }
 body.kasane .glass { border:0; padding:0; border-radius:0; backdrop-filter:none; -webkit-backdrop-filter:none; }
-body.kasane .glass.use img { border-radius:0; }
-body.kasane .glass.use figcaption { padding:12px 0 0; }
-body.kasane .chips { display:block; margin-top:0; }
-body.kasane .chips span { display:block; border:0; border-bottom:1px solid var(--glass-line); border-radius:0; padding:14px 0; font-size:17px; }
+.cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:40px 28px; }
+.card .pic { overflow:hidden; aspect-ratio:1; background:#f4f3ee; }
+.card .pic img, .card .pic video { display:block; width:100%; height:100%; object-fit:cover; object-position:50% 12%; }
+.card h3 { margin:14px 0 4px; font-size:18px; } .card p { margin:0; color:var(--mute); font-size:15px; line-height:1.7; }
+body.kasane .card .play { margin:0; padding:8px 0 0; font-size:13px; }
+.uses-h { margin:56px 0 16px; font-size:20px; }
+.uses { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; }
+.uses figure { margin:0; } .uses img { width:100%; height:auto; } .uses figcaption { padding-top:8px; font-size:14px; line-height:1.5; }
 body.kasane .plan-wrap { overflow-x:auto; }
 body.kasane .plan-table { width:100%; border-collapse:collapse; font-size:15px; }
 body.kasane .plan-table th, body.kasane .plan-table td { padding:14px 16px 14px 0; border-bottom:1px solid var(--glass-line); text-align:left; vertical-align:top; }
 body.kasane .plan-table thead th { font-weight:700; border-bottom:2px solid var(--ink); }
 body.kasane .plan-table tbody th { font-weight:700; width:11em; }
 
+@media (max-width:359px) { .years figure:not(.now) time { display:none; } }
 @media (max-width:1000px) { .kion-top { grid-template-columns:1fr; } }
 @media (max-width:900px), (max-aspect-ratio:1/1) {
   .first { display:flex; flex-direction:column; height:auto; min-height:0; max-height:none; }
   .say { display:contents; }
   .say h1 { order:0; margin:0; padding:4px 16px 16px; font-size:min(14.2vw,120px); line-height:1.1; white-space:nowrap; } /* 書体が読めないスマホでも 2 行に収まる大きさ */
   .say h1 span { display:inline; } .say h1 span:nth-child(2)::after { content:"\A"; white-space:pre; }
-  .koyomi { order:1; width:100%; max-width:none; height:auto; aspect-ratio:7/5.7; gap:2px; padding:2px 0; }
+  .years { order:1; width:100%; min-width:0; height:auto; aspect-ratio:390/366; gap:3px; padding:0; }
+  .years figcaption { inset:auto 10px 9px; gap:7px; font-size:12px; } .years b { font-size:18px; } .years .now b { font-size:30px; } .years i { font-size:16px; } .years .now i { font-size:24px; }
+  .umeru { grid-template-columns:minmax(0,1fr); gap:28px; padding:48px 0; }
+  .koyomi { width:100vw; margin-left:calc(50% - 50vw); gap:2px; }
   .say > p { order:2; padding:18px 16px 0; max-width:none; }
   .say .cta { order:3; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin:0; padding:14px 16px 0; }
   .say > p.note { order:4; padding:10px 16px 22px; margin:0; }
@@ -205,6 +227,9 @@ body.kasane .plan-table tbody th { font-weight:700; width:11em; }
   .slice .cap { inset:auto 10px 10px; }
   .slice .d { font-size:14px; } .slice .d b { font-size:26px; } .slice .w { font-size:18px; }
   body.kasane .feature { padding:48px 0; gap:28px; }
+  body.kasane section.block { padding:44px 0; }
+  .cards { grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px 12px; } .card h3 { margin-top:10px; font-size:16px; } .card p { font-size:13px; }
+  .uses-h { margin-top:36px; } .uses { display:flex; gap:8px; margin-inline:-16px; padding-inline:16px; overflow-x:auto; scroll-snap-type:x proximity; } .uses figure { flex:0 0 32%; scroll-snap-align:center; } .uses figcaption { font-size:12px; }
   body.kasane .plan-table { font-size:14px; } body.kasane .plan-table th, body.kasane .plan-table td { padding:10px 10px 10px 0; } body.kasane .plan-table tbody th { width:7.5em; }
 }
 @media (prefers-reduced-motion:reduce) { .slice, .slice .cap, .day { transition:none !important; animation:none !important; } }
@@ -226,7 +251,11 @@ body.kasane .plan-table tbody th { font-weight:700; width:11em; }
     <div class="cta"><a class="btn" href="https://apps.apple.com/jp/app/id6811230663?pt=129098959&amp;ct=lp&amp;mt=8">App Store で入れる</a><a class="btn" href="https://play.google.com/store/apps/details?id=com.kasanediary.app&amp;hl=ja&amp;referrer=utm_source%3Dlp">Google Play で入れる</a></div>
     <p class="note"><b>無料・アカウント登録なし・写真は端末の中だけ</b><br>iPhone・iPad・Android。載せている写真は見本です。</p>
   </div>
-  <div class="koyomi" id="koyomi" role="group" aria-label="4 月のこよみ。ほとんどの日が子どもの写真で埋まり、真ん中にきょうの 15 日の写真が大きくある。先の日には、去年の土日の写真が薄く出ている"></div>
+  <div class="years">
+    <figure class="now"><img src="./img/years-2026.webp" width="1400" height="1100" alt="手を振って笑う子ども" fetchpriority="high"><figcaption><b>きょう</b><time datetime="2026-04-15">2026.4.15</time><i>16<small>℃</small></i></figcaption></figure>
+    <figure><img src="./img/years-2025.webp" width="900" height="760" alt="チョコレートを口のまわりに付けて笑う、1 年前の写真"><figcaption><b>去年</b><time datetime="2025-04-15">2025.4.15</time><i>17<small>℃</small></i></figcaption></figure>
+    <figure><img src="./img/years-2024.webp" width="900" height="760" alt="赤ちゃんのころの、2 年前の写真"><figcaption><b>2 年前</b><time datetime="2024-04-15">2024.4.15</time><i>18<small>℃</small></i></figcaption></figure>
+  </div>
 </section>
 
 
@@ -236,23 +265,8 @@ body.kasane .plan-table tbody th { font-weight:700; width:11em; }
     <div class="visual"><div class="phone"><video data-play src="./img/tour.mp4" poster="./img/tour.webp" width="720" height="1560" muted loop playsinline controls preload="none" aria-label="アプリの画面の動画。写真の取り込み、こよみ、去年の同じ日、記念日、共有の順に進む"></video></div></div>
   </section>
 
-  <section class="feature">
-    <div class="text"><h2>けさは半袖?<br>長袖?</h2><p>迷ったら、同じくらいの気温の日に着ていた服を見られます。朝のホームに、きょうの最高・最低気温と、その写真が並んでいます。夕方からはあしたの気温も出るので、前の晩に服を出しておけます。</p></div>
-    <div class="visual"><div class="phone"><img src="./img/app-07.webp" alt="きょうの気温と、同じくらいの気温だった日の写真が並ぶホーム" loading="lazy"></div></div>
-  </section>
-
-  <section class="feature flip">
-    <div class="text"><h2>0 歳、1 歳、2 歳、<br>3 歳の同じ日。</h2><p>「こんなに小さかったんだ」が、毎日見つかります。きょうの写真のすぐ下に、去年・2 年前の同じ日。写真を押すと画面いっぱいに広がり、左右に払うとほかの年へ移ります。</p></div>
-    <div class="visual"><div class="phone"><img src="./img/app-02.webp" alt="きょうの写真の下に、去年と 2 年前の同じ日の写真が並ぶホーム" loading="lazy"></div></div>
-  </section>
-
-  <section class="feature">
-    <div class="text"><h2>ひと月を、<br>ぱらぱら。</h2><p>好きな日から 1 週間 / 1 か月 / 3 か月 / 1 年ぶんを、1 日ずつめくります。前の年にも写真がある日は、去年・2 年前の同じ日も並べて。子どもの成長や庭の季節の移り変わりが、数秒で見比べられます。</p></div>
-    <div class="visual"><div class="phone"><video src="./img/parapara.mp4" poster="./img/parapara.webp" width="720" height="1560" muted loop playsinline controls preload="none" data-play aria-label="4 月 1 日から 15 日までの写真を 1 日ずつめくる動画。終わりのほうは、去年と 2 年前の写真も下に並ぶ"></video></div></div>
-  </section>
-
   <section class="kion" aria-labelledby="kion-h">
-    <div class="kion-top"><h2 id="kion-h"><span id="deg">16</span>℃の日、<br>この子なに着てた?</h2><p>きょうやあした、または自分で決めた気温と同じくらいだった日の写真を、これまでの記録から大きく並べます。どの写真にもその日の気温が重なっているので、毎朝の服選びや衣替えの目安に。</p></div>
+    <div class="kion-top"><h2 id="kion-h"><span id="deg">16</span>℃の日、<br>この子なに着てた?</h2><p>けさは半袖? 長袖? 迷ったら、同じくらいの気温の日に着ていた服を見られます。朝のホームに、きょうの気温とその写真が並びます。夕方からはあしたの気温も出るので、前の晩に服を出しておけます。</p></div>
   <div class="line" id="line" role="group" aria-label="気温ごとの、その日に着ていた服">
     <button type="button" class="slice" data-t="25" aria-pressed="false" aria-label="25℃の日。さくらんぼ柄の、半袖のワンピース"><img src="./img/kion-25.webp" width="1000" height="1200" alt="" loading="lazy" draggable="false"><span class="t">25</span><span class="cap"><span class="d">05.10<b>2025</b></span><span class="w"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>25<i>℃</i></span></span></button>
     <button type="button" class="slice" data-t="23" aria-pressed="false" aria-label="23℃の日。白い半袖のパーカーに、茶色の半ズボン"><img src="./img/kion-23.webp" width="1000" height="1200" alt="" loading="lazy" draggable="false"><span class="t">23</span><span class="cap"><span class="d">05.03<b>2025</b></span><span class="w"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>23<i>℃</i></span></span></button>
@@ -267,54 +281,19 @@ body.kasane .plan-table tbody th { font-weight:700; width:11em; }
     <p class="line-note">左右になぞると、気温が変わります。</p>
   </section>
 
-  <section class="feature flip">
-    <div class="text"><h2>空いた日を、<br>埋めたくなる。</h2><p>1 日 1 枚、撮るか選ぶだけ。場所・気温・天気は自動で付きます。この先の日には去年の同じ日の写真が薄く出るので、次に撮るのが楽しみになります。撮り忘れた日は、カメラロールからあとで埋められます。</p></div>
-    <div class="visual"><div class="phone"><img src="./img/app-05.webp" alt="4 月が写真で埋まり、この先の日と 5 月に去年の写真が薄く出るこよみ" loading="lazy"></div></div>
-  </section>
-
   <section class="feature">
-    <div class="text"><h2>アプリを開かなくても、<br>去年のきょう。</h2><p>ホーム画面のウィジェットに、去年のきょうの写真と気温が出ます。写真を押すと、その日の頁が開きます。きょうの 1 枚がまだの日は、空いたところを押すとカメラが開きます。</p></div>
-    <div class="visual"><div class="phone" style="max-width:400px;aspect-ratio:1320 / 1640"><img src="./img/widget.webp" width="960" height="1193" alt="iPhone のホーム画面に置いたウィジェット。左がきょうの空いた欄、右が去年のきょうの写真と 17℃" loading="lazy"></div></div>
-  </section>
-
-  <section class="feature flip">
-    <div class="text"><h2>生まれた日から、<br>かさねられる。</h2><p>無料で 2 年分、Pro なら生まれた日から全部。3 歳・4 歳の子なら、0 歳の同じ日からきょうまでが 1 頁に並びます。スクリーンショットは選びません。2 年より前の写真がカメラロールに何日分あるかもわかります(iPhone)。</p></div>
-    <div class="visual"><div class="phone"><img src="./img/app-01.webp" alt="取り込みのあと、去年・2 年前の同じ日の写真が並んだところ" loading="lazy"></div></div>
-  </section>
-
-  <section class="feature">
-    <div class="text"><h2>広い画面に、<br>大きく並ぶ。</h2><p>iPad では、きょうの写真を大きく、そのまわりに先週・先月・去年からの同じ日が並びます。横に持つと、写真がもっと並びます。こよみも、ぱらぱらも、広い画面いっぱいに。</p></div>
-    <div class="visual"><div class="phone" style="max-width:460px;aspect-ratio:2064 / 2752;border-radius:16px"><img src="./img/ipad-home.webp" alt="iPad のホーム。きょうの写真が大きく、去年からの同じ日の写真が並ぶ" loading="lazy" style="border-radius:15px"></div></div>
-  </section>
-
-  <section class="feature flip">
-    <div class="text"><h2>誕生日も、結婚記念日も、<br>毎年の同じ日に。</h2><p>ホームの右上の ☆ から、誕生日や結婚記念日を足せます。その日の頁の ☆ からも。毎年その日、ホームの日付の下に「結婚記念日 · 5 周年」「はなの誕生日 · 3 歳」と出て、去年までの同じ日の写真が並びます。まだ撮っていなければ「記念日の1枚を貼る」、夜のお知らせも記念日の文に。こよみでは記念日の日に★が付き、その月の記念日が月の下に並びます。写真の無い昔の日も、設定から日付で足せます。</p></div>
+    <div class="text"><h2>0 歳、1 歳、2 歳の<br>同じ日。誕生日も。</h2><p>「こんなに小さかったんだ」が、毎日見つかります。誕生日や記念日を入れておくと、その日のホームに「はなの誕生日 · 2 歳」と出て、生まれた日からの写真が並びます。</p></div>
     <div class="visual"><div class="phone"><img src="./img/app-09.webp" alt="日付の下に「はなの誕生日 · 2 歳」と出ているホーム。去年と、生まれた日の写真が下に並ぶ" loading="lazy"></div></div>
   </section>
 
-  <section class="feature">
-    <div class="text"><h2>同じ場所の日も、<br>1 画面に。</h2><p>旅行先の頁の下には、同じ場所に前に来たときの写真が並びます。場所の名前を押すと、そこへ来た日が 1 つの頁に。「前に来たときは、こんなに小さかったね」がすぐに見られます。写真を押せば、その日の頁へ。家の近くなど、いつもの場所では出しません。</p></div>
-    <div class="visual"><div class="phone"><img src="./img/app-12.webp" alt="「長野県 松本市」に来た日の写真が、日付と気温つきで 1 画面に並ぶ頁" loading="lazy"></div></div>
+  <section class="umeru">
+    <div class="text"><h2>空いた日を、<br>埋めたくなる。</h2><p>1 日 1 枚、撮るか選ぶだけ。場所・気温・天気は自動で付きます。この先の日には去年の写真が薄く出るので、次に撮るのが楽しみに。撮り忘れた日は、あとから埋められます。</p></div>
+    <div class="koyomi" id="koyomi" role="group" aria-label="4 月のこよみ。ほとんどの日が子どもの写真で埋まり、真ん中のきょう、15 日だけ空いている。先の日には、去年の土日の写真が薄く出ている"></div>
   </section>
-
-  <section class="feature flip">
-    <div class="text"><h2>送る前に、<br>画像を整える。</h2><p>画像で共有する前に、見本を見ながら地(いつもの・白・夜)と下のひとことを選べます。日記の文を写真の上に重ねて指で動かしたり、並べる年を選んだり、顔をかくしたりもできます。見本の字をさわると消え、もう一度さわると戻ります。記念日の日は、下に記念日の名前が入ります。Pro なら地の色が 6 色増え、数字の書体(手書き・まるい)を選べ、天気と気温や「かさね日記」の字を消せます。</p></div>
-    <div class="visual"><div class="phone"><img src="./img/app-10.webp" alt="七五三の日の頁を共有する前の画面。着物の写真の下に、去年と 2 年前の同じ日が並ぶ" loading="lazy"></div></div>
-  </section>
-
-  <section class="statement"><h2>ほかにも。</h2></section>
-  <div class="grid">
-    <div class="glass"><h3>生まれた日から全部(Pro)</h3><p>無料で取り込めるのは 2 年分、頁に並ぶのは 3 年前までです。Pro なら取り込みに期限がなく、4 年前・5 年前…と、記録がある限り同じ日が並びます。昔の写真が Google フォトなどにしか無いときは、<a href="#cloud">先に端末へ</a>。</p></div>
-    <div class="glass"><h3>「何の日記?」で 1 枚を選ぶ(Pro)</h3><p>子ども・ペット・空、または見本に似たもの(ビオトープや鉢植え、いつもの景色など)を選ぶと、取り込みのときにその日の写真の中からテーマに合う 1 枚を選びます。写真の中身の判定は端末の中だけで行います。</p></div>
-    <div class="glass"><h3>動画や画像にして家族に送る</h3><p>ぱらぱらを、画面で見ているまま(前の年とかさねて・速さも)動画にして、LINE などで送れます。1 年ぶんでも 5 分に収めます。きょうや好きな日の頁を、去年・2 年前と並べた 1 枚の画像にもできます。1 年の 12 か月を 1 枚にした画像も作れます。</p></div>
-    <div class="glass"><h3>テーマカラーを選べる</h3><p>日記の表紙を選ぶように、9 色からアプリの色を選べます。朱・若葉・海は無料。山吹・藤・桜・栗・墨・夜は Pro の色で、紙の色ごと替わります(栗はクラフト紙、墨は灰色の紙、夜は暗い紙)。共有する画像や動画もその色になります。</p></div>
-    <div class="glass"><h3>スマホが壊れても残る(Pro)</h3><p>日記を自動で残し、新しいスマホで戻せます。iPhone・iPad は iCloud に、Android は選んだフォルダ(Google ドライブなど)に。</p></div>
-    <div class="glass"><h3>写真は端末の中だけ</h3><p>アカウント登録は不要。写真と記録は端末内にだけ保存され、外部のサーバーには送られません(Pro の自動保存をオンにしたときだけ、ご自身の iCloud や選んだフォルダにも残します)。</p></div>
-  </div>
 
   <section class="block" id="pricing">
     <h2>無料と Pro の違い</h2>
-    <p style="color:var(--mute);max-width:44em;margin:-8px 0 24px">基本の 3 年日記と気温での服選びは無料で使えます。Pro は買い切り(700 円)で、月額はかかりません。</p>
+    <p style="color:var(--mute);max-width:44em;margin:-8px 0 24px">基本の 3 年日記と気温での服選びは無料で使えます。Pro は買い切り(700 円)で、月額はかかりません。写真と記録はスマホの中だけに保存され、開発者のサーバーには送られません(Pro の自動保存をオンにしたときだけ、ご自身の iCloud や選んだフォルダにも残します)。アカウント登録も要りません。</p>
     <div class="plan-wrap"><table class="plan-table" aria-label="無料と Pro の違い">
       <thead><tr><th>項目</th><th>無料(0 円)</th><th>Pro(買い切り 700 円)</th></tr></thead>
       <tbody>
@@ -329,25 +308,24 @@ body.kasane .plan-table tbody th { font-weight:700; width:11em; }
     </table></div>
   </section>
 
-  <section class="block" id="uses">
-    <h2>なにを、かさねる?</h2>
-    <p style="color:var(--mute);max-width:44em;margin:-8px 0 28px">写真なら、なんでも 1 日 1 枚。気温と天気はどれにも付きます。取り込みのときに「何の日記?」で子ども・ペット・空などを選ぶと、その日の写真からテーマに合う 1 枚を選びます(Pro)。</p>
-    <div class="grid use-grid"><figure class="glass use"><img src="./img/use-kids.webp" alt="子どもの去年・2年前の同じ日の写真" loading="lazy"><figcaption><h3>子ども</h3><p>去年のいまごろ、なに着てた? 毎朝の服選びと、成長の記録をいっしょに。</p></figcaption></figure><figure class="glass use"><img src="./img/use-dog.webp" alt="犬の去年・2年前の同じ日の写真" loading="lazy"><figcaption><h3>犬</h3><p>うちの子の 1 歳、2 歳、3 歳。散歩の日の気温も残ります。</p></figcaption></figure><figure class="glass use"><img src="./img/use-cat.webp" alt="猫の去年・2年前の同じ日の写真" loading="lazy"><figcaption><h3>猫</h3><p>子猫だったころと、いまを同じ日で。</p></figcaption></figure><figure class="glass use"><img src="./img/use-sky.webp" alt="空の去年・2年前の同じ日の写真" loading="lazy"><figcaption><h3>空</h3><p>いつもの窓から見た空を、季節ごとに。</p></figcaption></figure><figure class="glass use"><img src="./img/use-garden.webp" alt="庭や鉢植えの去年・2年前の同じ日の写真" loading="lazy"><figcaption><h3>庭・鉢植え</h3><p>去年の同じ日、どこまで育っていた? 植えどきや衣替えの目安に。</p></figcaption></figure><figure class="glass use"><img src="./img/use-outfit.webp" alt="自分の服の去年・2年前の同じ日の写真" loading="lazy"><figcaption><h3>自分の服</h3><p>この気温の日、なにを着ていた? コーデの記録に。</p></figcaption></figure></div>
-  </section>
-
-  <section class="statement"><h2>こんな方に。</h2>
-    <div class="chips"><span>3 歳・4 歳の子の写真が、カメラロールにたまっている方</span><span>子どもの服装で毎朝迷う方、成長の記録も残したい方</span><span>家庭菜園やガーデニングで、季節ごとの育ち方を比べたい方</span><span>自分のコーデ記録・服装記録を気温と一緒に残したい方</span><span>日記は続かないけれど、写真 1 枚なら続けられそうな方</span></div>
-  </section>
-
-  <section class="block faq" id="faq">
-    <h2>よくある質問</h2>
-    <details><summary>写真はどこに保存されますか?</summary><p>すべて端末の中だけに保存され、開発者を含む外部のサーバーには送られません(Pro の「自動で保存」をオンにした場合のみ、ご自身の iCloud Drive や選んだフォルダに複製を保存します)。「何の日記?」で写真の中身(人の顔や犬・空など)を見るときも、判定は端末の中だけで行います。アプリを削除すると端末内の写真と記録も消えます。</p></details>
-    <details><summary>気温はどこから取っていますか?</summary><p>Open-Meteo の天気データを使っています。位置は約 10km の精度に丸めてから問い合わせます。</p></details>
-    <details><summary>過去の写真の気温が付きません</summary><p>写真に位置情報がない場合、推測で気温を付けることはしません。頁の詳細で場所(ホーム地点か地名)を選ぶと、その日の気温が付きます。</p></details>
-    <details id="cloud"><summary>昔の写真が取り込めません(Google フォトなどに置いている場合)</summary><p>かさね日記が取り込めるのは、端末の写真ライブラリにある写真です。機種変更のあとや、容量を空けるために端末から消したあとは、昔の写真が Google フォトや Amazon Photos にしか無いことがあります。そのときは、先にそれぞれのアプリで端末にダウンロードしてから取り込んでください。全部でなくても、子どもや植物など残したい写真だけで大丈夫です。どちらのアプリも、人物や「花」などのキーワードで写真を絞り込めます。</p><h3>iCloud 写真(iPhone・iPad)</h3><p>そのままで大丈夫です。「iPhone のストレージを最適化」をオンにしていても、写真ライブラリに撮影日と場所が残っているので取り込めます。</p><h3>Google フォト</h3><p>人物やキーワードで検索してから、写真を長押しして選び、そのまま指でなぞるとまとめて選べます。メニューの「ダウンロード」で端末に保存してください。撮影日と場所はダウンロードしても残ります(iPad・Android で確認済み)。</p><h3>Amazon Photos</h3><p>人物やキーワードで絞ってから写真をまとめて選び、「ダウンロード」で端末に保存してください。Android では撮影日と場所が残ることを確認しています。</p><h3>ダウンロードしたら</h3><p>かさね日記の 設定 →「過去の頁を取り込む」から、「取り込みを開始」を押してください。すでに記録がある日はそのままで、空いている日だけが埋まります。2 年分なら無料で取り込めます。取り込んだあとは、ダウンロードした写真を端末から消してもかまいません(かさね日記には縮小版が残ります)。</p></details>
-    <details><summary>去年の同じ日に写真がありません</summary><p>前後 3 日以内でいちばん近い日の写真を「2 日前」のように表示します。それも無い場合は空の頁になります。</p></details>
-    <details><summary>iPhone と iPad で、同じ日記を見られますか?</summary><p>自動では同期しません。端末ごとに別の日記になります。もう 1 台へ写すときは、設定 →「バックアップ」から書き出して戻してください。</p></details>
-    <details><summary>データを全部消したい</summary><p>設定 →「バックアップ」のいちばん下の「すべて削除」か、アプリの削除で消えます。</p></details>
+  <section class="block" id="more">
+    <h2>ほかにも。</h2>
+    <div class="cards">
+      <div class="card"><div class="pic"><video src="./img/parapara.mp4" poster="./img/parapara.webp" width="720" height="1560" muted loop playsinline controls preload="none" data-play aria-label="4 月 1 日から 15 日までの写真を 1 日ずつめくる動画。終わりのほうは、去年と 2 年前の写真も下に並ぶ"></video></div><h3>ひと月をぱらぱら</h3><p>1 日ずつめくって、成長を数秒で。動画にして LINE などで送れます。</p></div>
+      <div class="card"><div class="pic"><img src="./img/widget.webp" alt="iPhone のホーム画面に置いたウィジェット。左がきょうの空いた欄、右が去年のきょうの写真と 17℃" loading="lazy"></div><h3>ウィジェット</h3><p>アプリを開かなくても、ホーム画面に去年のきょう。</p></div>
+      <div class="card"><div class="pic"><img src="./img/app-12.webp" alt="「長野県 松本市」に来た日の写真が、日付と気温つきで 1 画面に並ぶ頁" loading="lazy"></div><h3>同じ場所の日</h3><p>旅行先や帰省先で、前に来たときの写真が並びます。</p></div>
+      <div class="card"><div class="pic"><img src="./img/app-10.webp" alt="七五三の日の頁を共有する前の画面。着物の写真の下に、去年と 2 年前の同じ日が並ぶ" loading="lazy"></div><h3>家族に送る 1 枚</h3><p>ひとことを足したり、顔をかくしたりしてから送れます。</p></div>
+      <div class="card"><div class="pic"><img src="./img/ipad-home.webp" alt="iPad のホーム。きょうの写真が大きく、去年からの同じ日の写真が並ぶ" loading="lazy"></div><h3>iPad</h3><p>きょうの写真のまわりに、先週・先月・去年からの同じ日。</p></div>
+      <div class="card"><div class="pic"><img src="./img/app-01.webp" alt="取り込みのあと、去年・2 年前の同じ日の写真が並んだところ" loading="lazy"></div><h3>生まれた日から(Pro)</h3><p>3 歳・4 歳の子なら、0 歳の同じ日からきょうまでが 1 頁に。昔の写真が Google フォトなどにあるときは、<a href="#cloud">先に端末へ</a>。</p></div>
+    </div>
+    <h3 class="uses-h" id="uses">子ども以外も、1 日 1 枚。</h3>
+    <div class="uses">
+      <figure><img src="./img/use-dog.webp" width="600" height="760" alt="犬の去年・2 年前の同じ日の写真" loading="lazy"><figcaption>犬の 1 歳、2 歳、3 歳</figcaption></figure>
+      <figure><img src="./img/use-cat.webp" width="600" height="760" alt="猫の去年・2 年前の同じ日の写真" loading="lazy"><figcaption>子猫だったころ</figcaption></figure>
+      <figure><img src="./img/use-garden.webp" width="600" height="760" alt="庭や鉢植えの去年・2 年前の同じ日の写真" loading="lazy"><figcaption>庭・家庭菜園</figcaption></figure>
+      <figure><img src="./img/use-outfit.webp" width="600" height="760" alt="自分の服の去年・2 年前の同じ日の写真" loading="lazy"><figcaption>毎日のコーデ</figcaption></figure>
+      <figure><img src="./img/use-sky.webp" width="600" height="760" alt="空の去年・2 年前の同じ日の写真" loading="lazy"><figcaption>いつもの空</figcaption></figure>
+    </div>
   </section>
 
   <section class="block">
@@ -362,6 +340,17 @@ body.kasane .plan-table tbody th { font-weight:700; width:11em; }
     </div>
   </section>
 
+  <section class="block faq" id="faq">
+    <h2>よくある質問</h2>
+    <details><summary>写真はどこに保存されますか?</summary><p>すべて端末の中だけに保存され、開発者を含む外部のサーバーには送られません(Pro の「自動で保存」をオンにした場合のみ、ご自身の iCloud Drive や選んだフォルダに複製を保存します)。「何の日記?」で写真の中身(人の顔や犬・空など)を見るときも、判定は端末の中だけで行います。アプリを削除すると端末内の写真と記録も消えます。</p></details>
+    <details><summary>気温はどこから取っていますか?</summary><p>Open-Meteo の天気データを使っています。位置は約 10km の精度に丸めてから問い合わせます。</p></details>
+    <details><summary>過去の写真の気温が付きません</summary><p>写真に位置情報がない場合、推測で気温を付けることはしません。頁の詳細で場所(ホーム地点か地名)を選ぶと、その日の気温が付きます。</p></details>
+    <details id="cloud"><summary>昔の写真が取り込めません(Google フォトなどに置いている場合)</summary><p>かさね日記が取り込めるのは、端末の写真ライブラリにある写真です。機種変更のあとや、容量を空けるために端末から消したあとは、昔の写真が Google フォトや Amazon Photos にしか無いことがあります。そのときは、先にそれぞれのアプリで端末にダウンロードしてから取り込んでください。全部でなくても、子どもや植物など残したい写真だけで大丈夫です。どちらのアプリも、人物や「花」などのキーワードで写真を絞り込めます。</p><h3>iCloud 写真(iPhone・iPad)</h3><p>そのままで大丈夫です。「iPhone のストレージを最適化」をオンにしていても、写真ライブラリに撮影日と場所が残っているので取り込めます。</p><h3>Google フォト</h3><p>人物やキーワードで検索してから、写真を長押しして選び、そのまま指でなぞるとまとめて選べます。メニューの「ダウンロード」で端末に保存してください。撮影日と場所はダウンロードしても残ります(iPad・Android で確認済み)。</p><h3>Amazon Photos</h3><p>人物やキーワードで絞ってから写真をまとめて選び、「ダウンロード」で端末に保存してください。Android では撮影日と場所が残ることを確認しています。</p><h3>ダウンロードしたら</h3><p>かさね日記の 設定 →「過去の頁を取り込む」から、「取り込みを開始」を押してください。すでに記録がある日はそのままで、空いている日だけが埋まります。2 年分なら無料で取り込めます。取り込んだあとは、ダウンロードした写真を端末から消してもかまいません(かさね日記には縮小版が残ります)。</p></details>
+    <details><summary>去年の同じ日に写真がありません</summary><p>前後 3 日以内でいちばん近い日の写真を「2 日前」のように表示します。それも無い場合は空の頁になります。</p></details>
+    <details><summary>iPhone と iPad で、同じ日記を見られますか?</summary><p>自動では同期しません。端末ごとに別の日記になります。もう 1 台へ写すときは、設定 →「バックアップ」から書き出して戻してください。</p></details>
+    <details><summary>データを全部消したい</summary><p>設定 →「バックアップ」のいちばん下の「すべて削除」か、アプリの削除で消えます。</p></details>
+  </section>
+
   <section class="statement last">
     <h2>入れたら、まず取り込み。</h2>
     <p>数分で去年の今日が並びます。</p>
@@ -371,39 +360,45 @@ body.kasane .plan-table tbody th { font-weight:700; width:11em; }
 
 <footer class="site"><div class="wrap"><span>© 2026 合同会社うみうしラボ</span><span><a href="./privacy.html">プライバシーポリシー</a> · <a href="./delete.html">データの削除について</a> · <a href="../">うみうしラボのプロダクト</a></span></div></footer>
 <script>
-// 最初の画面: 2026 年 4 月(日曜始まりで 15 日が真ん中に来る月)。きょうの 15 日まで毎日埋まっていて、先の日は去年の土日の写真を半透明で出す。写真の無い日は日付だけ
+// 「空いた日を、埋めたくなる」のこよみ: 2026 年 4 月(日曜始まりで 15 日が真ん中に来る月)。きょうの 15 日だけ空き、先の日は去年の土日の写真を半透明で出す。写真の無い日は日付だけ
 (() => {
   const box = document.getElementById('koyomi');
   // [日, 写真, 最高気温]。左上から順。真ん中(18 番目)がきょう
   const PAST = [['29'], ['30'], ['31'], ['4.01', '81932151', 14], ['2', '83596642', 16], ['3', '85874638', 17], ['4', '85876052', 15], ['5', '84261165', 16], ['6', '84456856', 14], ['7', '85969796', 16], ['8', '86583570', 13], ['9', '87276396', 19], ['10', '83771729', 16], ['11', '85543247', 12], ['12', '84262019', 16], ['13', '82864968', 11], ['14', '87384050', 12]];
   const NEXT = [['16'], ['17'], ['18', '86582216', 20], ['19'], ['20'], ['21'], ['22'], ['23'], ['24'], ['25', '83677682', 17], ['26', '83505436', 21], ['27'], ['28'], ['29'], ['30'], ['5.01'], ['2', '84456706', 23]];
-  const img = (name) => `<img src="./img/koyomi/${name}.webp" width="300" height="345" alt="">`;
+  const img = (name) => `<img src="./img/koyomi/${name}.webp" width="300" height="345" alt="" loading="lazy">`;
   const temp = (t) => `<i>${t}<small>℃</small></i>`;
   const blank = (d) => `<div class="day none"><b>${d}</b></div>`;
   const first = PAST.findIndex((p) => p[1]);
   box.style.setProperty('--last', PAST.length - first);
-  box.classList.add('fill');
   box.innerHTML = [...'日月火水木金土'].map((w) => `<span class="w${w === '日' ? ' sun' : w === '土' ? ' sat' : ''}" aria-hidden="true">${w}</span>`).join('')
     + PAST.map(([d, name, t], n) => name ? `<div class="day past" style="--n:${n - first}">${img(name)}<b>${d}</b>${temp(t)}</div>` : blank(d)).join('')
     + '<button type="button" class="day today" aria-label="きょうの 1 枚を貼る"><b>15</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.7"/></svg><em>きょうの1枚</em></button>'
     + NEXT.map(([d, name, t]) => name ? `<div class="day next">${img(name)}<b>${d}</b><i>去年 ${t}℃</i></div>` : blank(d)).join('');
 
-  // きょうのマスに写真が入る。歯抜けに見えないよう写真が入った状態で始め、自動で「空き → 写真」を 2 回見せる。押したらそこで止めて、押すたびに切り替える
+  // きょうのマスに写真が入る。こよみが見えたら自動で「空き → 写真」を 2 回見せて、写真で止める。押したらそこで止めて、押すたびに切り替える
   const today = box.querySelector('.today');
   const empty = today.innerHTML;
+  const photo = './img/koyomi/today.webp';
   const flip = () => {
     const done = today.classList.toggle('done');
-    today.innerHTML = done ? `<img src="./img/koyomi/today.webp" width="520" height="598" alt=""><b>15</b>${temp(16)}` : empty;
+    today.innerHTML = done ? `<img src="${photo}" width="520" height="598" alt=""><b>15</b>${temp(16)}` : empty;
     today.setAttribute('aria-label', done ? 'きょうの 1 枚を外す' : 'きょうの 1 枚を貼る');
   };
-  flip();
   let timer = 0;
-  let left = 4;
+  let left = 3;
   const auto = () => {
     flip();
     if (--left > 0) timer = setTimeout(auto, today.classList.contains('done') ? 3600 : 1800);
   };
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setTimeout(auto, 3400);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    new IntersectionObserver(([e], io) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      box.classList.add('fill');
+      if (left > 0) timer = setTimeout(auto, 3000);
+    }, { threshold: 0.4 }).observe(box);
+  }
   today.addEventListener('click', () => { clearTimeout(timer); left = 0; flip(); });
 })();
 // アプリの動画: 半分見えたら音なしで流し、離れたら止める。操作バーは画面の字幕にかぶるので外し、下のボタンか動画を押して止める。
@@ -416,7 +411,7 @@ body.kasane .plan-table tbody th { font-weight:700; width:11em; }
     button.type = 'button';
     button.className = 'play';
     button.textContent = '動画を止める';
-    v.closest('.phone').after(button);
+    v.closest('.phone, .pic').after(button);
     v.controls = false;
     const play = () => v.play().catch((e) => {
       if (e.name === 'NotAllowedError') { v.controls = true; button.hidden = true; }
