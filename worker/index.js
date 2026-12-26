@@ -42,6 +42,30 @@ async function serve(request, env, url) {
   return new Response(nf.body, { status: 404, headers: nf.headers });
 }
 
+// 動画を途中から返す。iPhone の Safari は、頼んだ範囲だけ (206) を返さないサーバーの動画を再生しない。ASSETS は範囲の頼みを無視して 200 で全部返すので、ここで切り出す
+async function videoRange(request, res) {
+  const m = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get('range') || '');
+  if (request.method !== 'GET' || res.status !== 200 || !m || (!m[1] && !m[2])) {
+    const all = new Response(res.body, res);
+    all.headers.set('accept-ranges', 'bytes');
+    return all;
+  }
+  const buf = await res.arrayBuffer();
+  const size = buf.byteLength;
+  const start = m[1] ? Number(m[1]) : Math.max(0, size - Number(m[2]));
+  const end = m[1] && m[2] ? Math.min(Number(m[2]), size - 1) : size - 1;
+  const headers = new Headers(res.headers);
+  headers.set('accept-ranges', 'bytes');
+  if (start > end) {
+    headers.delete('content-length');
+    headers.set('content-range', `bytes */${size}`);
+    return new Response(null, { status: 416, headers });
+  }
+  headers.set('content-range', `bytes ${start}-${end}/${size}`);
+  headers.set('content-length', String(end - start + 1));
+  return new Response(buf.slice(start, end + 1), { status: 206, headers });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -65,7 +89,8 @@ export default {
 
     const counted = COUNTED.has(path) || path.startsWith(COUNTED_PREFIX);
     if (!counted) {
-      const r = await serve(request, env, url);
+      const found = await serve(request, env, url);
+      const r = path.endsWith('.mp4') ? await videoRange(request, found) : found;
       // 仮の URL (workers.dev) は検索に載せない。本番と同じ中身が 2 か所に出るのを避ける
       if (url.hostname === 'umiushi-lab.com' || r.status >= 300) return r;
       const o = new Response(r.body, r);
