@@ -88,12 +88,14 @@ body.kasane .btn:hover { transform:none; background:#ffb800; }
 body.kasane .nav { background:var(--yellow); }
 body.kasane .nav .pill a { color:var(--ink); }
 .first { display:grid; grid-template-columns:minmax(0,1fr) auto; height:calc(100svh - 66px); min-height:600px; max-height:1000px; background:var(--yellow); }
-.say { align-self:end; padding:0 32px 36px 40px; container-type:inline-size; }
-.say h1 { margin:0 0 24px -.04em; font-size:min(24cqi,17svh,168px); line-height:1.02; letter-spacing:-.04em; }
+/* 見出しの大きさは、下の文・ボタン・注の高さ(--below)を引いた残りで決める。低い画面でも、注が黄色の外へ出ない */
+.say { --below:300px; align-self:end; padding:0 32px 32px 40px; container-type:inline-size; }
+.say h1 { margin:0 0 24px -.04em; font-size:min(24cqi,max(100svh - 66px,600px) / 4.08 - var(--below) / 4.08,168px); line-height:1.02; letter-spacing:-.04em; }
 .say h1 span { display:block; }
 .say p { margin:0; max-width:31em; font-size:16px; line-height:1.7; }
-.say .cta { margin-top:18px; gap:10px; }
-body.kasane .say .btn { background:var(--ink); color:#fff; padding:14px 20px; }
+.say .cta { margin-top:18px; gap:8px; flex-wrap:nowrap; }
+body.kasane .say .btn { background:var(--ink); color:#fff; padding:13px 14px; font-size:14px; letter-spacing:-.02em; white-space:nowrap; }
+@media (min-width:1001px) and (max-width:1360px) { .say { --below:385px; } .say .cta { flex-wrap:wrap; } }
 body.kasane .say .btn:hover { background:#000; }
 .say p.note { margin-top:10px; font-size:13px; color:var(--ink); }
 .koyomi { display:grid; grid-template-columns:repeat(7,1fr); grid-template-rows:auto repeat(5,1fr); height:100%; aspect-ratio:7/6; max-width:64vw; gap:3px; background:#fff; padding:3px 0 0 3px; }
