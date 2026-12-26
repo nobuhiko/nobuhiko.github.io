@@ -227,7 +227,7 @@ body.kasane .plan-table tbody th { font-weight:700; width:11em; }
 <main class="wrap">
   <section class="feature flip" id="features">
     <div class="text"><h2>動いているところを、<br>27 秒で。</h2><p>撮りためた写真をまとめて読みこむ。こよみが写真でうまる。去年の同じ日を開く。七五三に☆を付けて、家族に送る。</p></div>
-    <div class="visual"><div class="phone"><video id="tour" src="./img/tour.mp4" poster="./img/tour.webp" width="720" height="1560" muted loop playsinline controls preload="none" aria-label="アプリの画面の動画。写真の取り込み、こよみ、去年の同じ日、記念日、共有の順に進む"></video></div></div>
+    <div class="visual"><div class="phone"><video data-play src="./img/tour.mp4" poster="./img/tour.webp" width="720" height="1560" muted loop playsinline controls preload="none" aria-label="アプリの画面の動画。写真の取り込み、こよみ、去年の同じ日、記念日、共有の順に進む"></video></div></div>
   </section>
 
   <section class="feature">
@@ -236,8 +236,13 @@ body.kasane .plan-table tbody th { font-weight:700; width:11em; }
   </section>
 
   <section class="feature flip">
-    <div class="text"><h2>0 歳、1 歳、2 歳、<br>3 歳の同じ日。</h2><p>きょうの写真と、去年・2 年前の同じ日の写真を並べたまま、1 日ずつ同時にめくります。好きな日から 1 週間 / 1 か月 / 3 か月 / 1 年ぶん。子どもの成長や庭の季節の移り変わりが、数秒で見比べられます。</p></div>
+    <div class="text"><h2>0 歳、1 歳、2 歳、<br>3 歳の同じ日。</h2><p>きょうの写真のすぐ下に、去年・2 年前の同じ日の写真が並びます。写真を押すと画面いっぱいに広がり、左右に払うとほかの年の同じ日へ移ります。</p></div>
     <div class="visual"><div class="phone"><img src="./img/app-02.webp" alt="きょうの写真の下に、去年と 2 年前の同じ日の写真が並ぶホーム" loading="lazy"></div></div>
+  </section>
+
+  <section class="feature">
+    <div class="text"><h2>ひと月を、<br>ぱらぱら。</h2><p>好きな日から 1 週間 / 1 か月 / 3 か月 / 1 年ぶんを、1 日ずつめくります。前の年にも写真がある日は、去年・2 年前の同じ日も並べて。子どもの成長や庭の季節の移り変わりが、数秒で見比べられます。</p></div>
+    <div class="visual"><div class="phone"><video src="./img/parapara.mp4" poster="./img/parapara.webp" width="720" height="1560" muted loop playsinline controls preload="none" data-play aria-label="4 月 1 日から 15 日までの写真を 1 日ずつめくる動画。終わりのほうは、去年と 2 年前の写真も下に並ぶ"></video></div></div>
   </section>
 
   <section class="kion" aria-labelledby="kion-h">
@@ -262,6 +267,11 @@ body.kasane .plan-table tbody th { font-weight:700; width:11em; }
   </section>
 
   <section class="feature">
+    <div class="text"><h2>アプリを開かなくても、<br>去年のきょう。</h2><p>ホーム画面のウィジェットに、去年のきょうの写真と気温が出ます。写真を押すと、その日の頁が開きます。きょうの 1 枚がまだの日は、空いたところを押すとカメラが開きます。</p></div>
+    <div class="visual"><div class="phone" style="max-width:400px;aspect-ratio:1320 / 1640"><img src="./img/widget.webp" width="960" height="1193" alt="iPhone のホーム画面に置いたウィジェット。左がきょうの空いた欄、右が去年のきょうの写真と 17℃" loading="lazy"></div></div>
+  </section>
+
+  <section class="feature flip">
     <div class="text"><h2>生まれた日から、<br>かさねられる。</h2><p>カメラロールの過去の写真から 1 日 1 枚を選んで取り込み、当時の気温を後から付けます。無料で 2 年分、Pro なら生まれた日から全部。3 歳・4 歳の子なら、0 歳の同じ日からきょうまでが 1 頁に並びます。入れたその日に、去年・2 年前の同じ日が並びます。スクリーンショットは選びません。しばらく開かなくても、抜けた日はカメラロールから埋められます。取り込みが終わると、できた頁の写真が画面いっぱいに並びます。2 年より前の写真がカメラロールに何日分あるかもわかります(iPhone)。</p></div>
     <div class="visual"><div class="phone"><img src="./img/app-01.webp" alt="取り込みのあと、去年・2 年前の同じ日の写真が並んだところ" loading="lazy"></div></div>
   </section>
@@ -297,7 +307,6 @@ body.kasane .plan-table tbody th { font-weight:700; width:11em; }
     <div class="glass"><h3>生まれた日から全部(Pro)</h3><p>無料で取り込めるのは 2 年分、頁に並ぶのは 3 年前までです。Pro なら取り込みに期限がなく、4 年前・5 年前…と、記録がある限り同じ日が並びます。昔の写真が Google フォトなどにしか無いときは、<a href="#cloud">先に端末へ</a>。</p></div>
     <div class="glass"><h3>「何の日記?」で 1 枚を選ぶ(Pro)</h3><p>子ども・ペット・空、または見本に似たもの(ビオトープや鉢植え、いつもの景色など)を選ぶと、取り込みのときにその日の写真の中からテーマに合う 1 枚を選びます。写真の中身の判定は端末の中だけで行います。</p></div>
     <div class="glass"><h3>動画や画像にして家族に送る</h3><p>ぱらぱらを、画面で見ているまま(前の年とかさねて・速さも)動画にして、LINE などで送れます。1 年ぶんでも 5 分に収めます。きょうや好きな日の頁を、去年・2 年前と並べた 1 枚の画像にもできます。1 年の 12 か月を 1 枚にした画像も作れます。</p></div>
-    <div class="glass"><h3>ホーム画面のウィジェット</h3><p>アプリを開かなくても、ホーム画面に去年のきょうの写真と気温が出ます。押すと、その日の頁が開きます。</p></div>
     <div class="glass"><h3>テーマカラーを選べる</h3><p>日記の表紙を選ぶように、9 色からアプリの色を選べます。朱・若葉・海は無料。山吹・藤・桜・栗・墨・夜は Pro の色で、紙の色ごと替わります(栗はクラフト紙、墨は灰色の紙、夜は暗い紙)。共有する画像や動画もその色になります。</p></div>
     <div class="glass"><h3>スマホが壊れても残る(Pro)</h3><p>日記を自動で残し、新しいスマホで戻せます。iPhone・iPad は iCloud に、Android は選んだフォルダ(Google ドライブなど)に。</p></div>
     <div class="glass"><h3>写真は端末の中だけ</h3><p>アカウント登録は不要。写真と記録は端末内にだけ保存され、外部のサーバーには送られません(Pro の自動保存をオンにしたときだけ、ご自身の iCloud や選んだフォルダにも残します)。</p></div>
@@ -404,16 +413,17 @@ body.kasane .plan-table tbody th { font-weight:700; width:11em; }
 })();
 // アプリの動画: 半分見えたら音なしで流し、離れたら止める。動きを減らす設定と、自分で止めたあとは自動で流さない
 (() => {
-  const v = document.getElementById('tour');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  let ours = false;
-  let stopped = false;
-  v.addEventListener('pause', () => { if (!ours) stopped = true; ours = false; });
-  v.addEventListener('play', () => { stopped = false; });
-  new IntersectionObserver(([e]) => {
-    if (e.isIntersecting) { if (!stopped) v.play().catch(() => {}); }
-    else if (!v.paused) { ours = true; v.pause(); }
-  }, { threshold: 0.5 }).observe(v);
+  document.querySelectorAll('video[data-play]').forEach((v) => {
+    let ours = false;
+    let stopped = false;
+    v.addEventListener('pause', () => { if (!ours) stopped = true; ours = false; });
+    v.addEventListener('play', () => { stopped = false; });
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { if (!stopped) v.play().catch(() => {}); }
+      else if (!v.paused) { ours = true; v.pause(); }
+    }, { threshold: 0.5 }).observe(v);
+  });
 })();
 // 気温の帯: 気温を選ぶと、その日の写真が広がり、見出しの数字が替わる
 (() => {
