@@ -7,7 +7,7 @@
 2. ページを作り直す: `python3 tools/build-noremamo.py`
 3. `git add noremamo tools && git commit`(sitemap.xml の日付は、コミットのときに自動で変わる)。main に push すると公開される
 
-- 見た目は `noremamo/noremamo.css`(藍・生成り・金茶。色と字はロゴに合わせる。朱は「承認」にだけ使い、動くのは、のれんだけ)。WordPress のページだけ、前の `noremamo/shisa.css` のまま。変えたら `tools/build-noremamo.py` の `CSS_VER` を進める(古い CSS が残らないように)
+- 見た目は `noremamo/noremamo.css`(藍・生成り・金茶。色と字はロゴに合わせる。朱は「承認」にだけ使い、動くのは、のれんだけ。先頭の 1 万円の案内の箱だけは、ストアの箱と同じ赤にしている)。WordPress のページだけ、前の `noremamo/shisa.css` のまま。変えたら `tools/build-noremamo.py` の `CSS_VER` を進める(古い CSS が残らないように)
 - 上の帯・フッター・head は `tools/build-noremamo.py` が付ける
 - 共有用の画像(og.png)の元は `tools/og/`(EC-CUBE のページは `noremamo.html`)。Chrome で 1200x630 に撮る
 - よくある質問を足したら、meta の FAQPage にも同じ文を入れる(画面に無い質問をデータにだけ入れない)
