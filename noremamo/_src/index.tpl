@@ -190,6 +190,9 @@
 <p class="picklabel">オーナーズストアから、無料で入手する</p>
 <div class="pick"><a class="cta" href="https://www.ec-cube.net/products/detail.php?product_id={{store.v43}}">4.2・4.3 のお店</a><a class="cta" href="https://www.ec-cube.net/products/detail.php?product_id={{store.v41}}">4.0・4.1 のお店</a><a class="cta" href="https://www.ec-cube.net/products/detail.php?product_id={{store.v30}}">3.0 のお店</a></div>
 <div class="fuda"><div><small>かんたん点検</small><b>{{price.check|yen}}<span> 円</span></b></div><div><small>1 回の点検と直し(初回)</small><b>{{price.first|yen}}<span> 円</span></b></div></div>
+{{#offer}}
+<div class="saisho"><b>最初の {{offer.shops}} 店は、初回が <em>{{offer.price|yen}} 円</em>です</b><p>プラグインの「プラン」の画面から申し込み、<wbr>支払い画面でコード <strong>{{offer.code}}</strong> を入れてください。</p></div>
+{{/offer}}
 </div></div>
 
 <div class="mittsu"><div class="wrap">
@@ -276,7 +279,7 @@
 <h2 class="t">料金</h2>
 <div class="free">プラグインを入れるのと、かんたん点検は無料です</div>
 <div class="price">
-<div class="p"><span class="step">まず</span><h3>1 回の点検と直し</h3><div class="yen">{{price.first|yen}}<small> 円 / 初回</small></div><p class="note">2 回目からは {{price.repeat|yen}} 円</p><ul><li>カスタマイズの中まで調べて、承認で直します</li><li>承認は、いくつ押しても同じ料金です</li><li>残りは最初の点検から 7 日以内なら「続けて点検」で回数を使わず片付けられます</li></ul></div>
+<div class="p"><span class="step">まず</span><h3>1 回の点検と直し</h3><div class="yen">{{price.first|yen}}<small> 円 / 初回</small></div>{{#offer}}<p class="saki">最初の {{offer.shops}} 店は、初回が <b>{{offer.price|yen}} 円</b>です。支払い画面でコード <b>{{offer.code}}</b> を入れてください。</p>{{/offer}}<p class="note">2 回目からは {{price.repeat|yen}} 円</p><ul><li>カスタマイズの中まで調べて、承認で直します</li><li>承認は、いくつ押しても同じ料金です</li><li>残りは最初の点検から 7 日以内なら「続けて点検」で回数を使わず片付けられます</li></ul></div>
 <div class="arrow" aria-hidden="true"></div>
 <div class="p opt"><span class="step">そのあと、続けるなら<b>任意</b></span><h3>毎日の見張り</h3><div class="yen">{{price.watch|yen}}<small> 円 / 月</small></div><ul><li>新しい脆弱性のお知らせを、その日のうちに確かめます</li><li>{{say.watch_fix}}</li><li>いつでも解約できます。{{say.cancel}}</li></ul></div>
 </div>

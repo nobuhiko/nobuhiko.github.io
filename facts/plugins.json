@@ -15,6 +15,7 @@
    "repeat": 30000,
    "watch": 50000
   },
+  "offer": { "shops": 5, "price": 10000, "code": "NOREN3" },
   "video": {
    "main": "Uz8Q0_rCLJU",
    "lift": "Umm_ymK4IlQ"

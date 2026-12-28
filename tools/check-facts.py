@@ -46,6 +46,8 @@ def part(text: str, start):
 def main() -> int:
     bad = []
     ok_yen = {f"{v:,}" for v in F["price"].values()}
+    if F.get("offer"):
+        ok_yen.add(f'{F["offer"]["price"]:,}')
     for name, start, prices, skip in TARGETS:
         f = ROOT / name
         body = part(f.read_text(encoding="utf-8"), start)
