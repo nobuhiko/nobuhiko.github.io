@@ -17,7 +17,7 @@ SRC = ROOT / "noremamo" / "_src"
 BASE = "https://umiushi-lab.com/noremamo/"
 HUB_NAME = "のれまも"
 ORG = {"@type": "Organization", "name": "合同会社うみうしラボ", "url": "https://umiushi-lab.com/"}
-CSS_VER = "20261228a"
+CSS_VER = "20261228b"
 # 見た目は 2 枚。EC-CUBE のページは noremamo.css(藍・生成り・金茶)、WordPress のページ(theme-wp)は前のままの shisa.css
 FONTS_NEW = "https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
 FONTS_OLD = "https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap"
@@ -33,9 +33,10 @@ FACTS = json.loads((ROOT / "facts" / "plugins.json").read_text(encoding="utf-8")
 
 def fill(text: str, src: Path) -> str:
     """原稿の穴 {{price.first}}・{{price.first|yen}}・{{say.total}} を、facts/plugins.json の値で埋める。無い名前は止める"""
-    # {{#offer}}…{{/offer}} は、最初の数店だけの値段。facts/plugins.json の offer を null にすると、中ごと消える
-    text = re.sub(r"\{\{#offer\}\}\n?(.*?)\{\{/offer\}\}\n?" if FACTS.get("offer") else r"\{\{#offer\}\}.*?\{\{/offer\}\}\n?",
-                  (lambda m: m.group(1)) if FACTS.get("offer") else "", text, flags=re.S)
+    # {{#offer}}…{{/offer}}・{{#season}}…{{/season}} は、いまだけの文。facts/plugins.json のその名前を null にすると、中ごと消える
+    for name in ("offer", "season"):
+        text = re.sub(r"\{\{#%s\}\}\n?(.*?)\{\{/%s\}\}\n?" % (name, name),
+                      lambda m: m.group(1) if FACTS.get(name) else "", text, flags=re.S)
 
     def one(m):
         v = FACTS

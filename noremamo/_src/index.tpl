@@ -191,7 +191,7 @@
 <div class="pick"><a class="cta" href="https://www.ec-cube.net/products/detail.php?product_id={{store.v43}}">4.2・4.3 のお店</a><a class="cta" href="https://www.ec-cube.net/products/detail.php?product_id={{store.v41}}">4.0・4.1 のお店</a><a class="cta" href="https://www.ec-cube.net/products/detail.php?product_id={{store.v30}}">3.0 のお店</a></div>
 <div class="fuda"><div><small>かんたん点検</small><b>{{price.check|yen}}<span> 円</span></b></div><div><small>1 回の点検と直し(初回)</small><b>{{price.first|yen}}<span> 円</span></b></div></div>
 {{#offer}}
-<div class="saisho"><b>最初の {{offer.shops}} 店は、初回が <em>{{offer.price|yen}} 円</em>です</b><p>プラグインの「プラン」の画面から申し込み、<wbr>支払い画面でコード <strong>{{offer.code}}</strong> を入れてください。</p></div>
+<div class="saisho">{{#season}}<p class="season">{{season}}</p>{{/season}}<b>最初の {{offer.shops}} 店は、初回が <em>{{offer.price|yen}} 円</em>です</b><p>プラグインの「プラン」の画面から申し込み、<wbr>支払い画面でコード <strong>{{offer.code}}</strong> を入れてください。</p></div>
 {{/offer}}
 </div></div>
 

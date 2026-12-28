@@ -47,6 +47,7 @@ header.top .lab{opacity:.75}
 .saisho{width:fit-content;max-width:100%;margin:22px auto 0;background:var(--ki);color:var(--ai-d);border-top:5px solid var(--kin);padding:16px 28px 18px}
 .saisho b{display:block;font-family:var(--min);font-weight:800;font-size:clamp(20px,2.6vw,28px);line-height:1.45;word-break:auto-phrase;text-wrap:balance}
 .saisho em{font-style:normal;white-space:nowrap;background:linear-gradient(transparent 66%,rgba(203,167,108,.6) 66%)}
+.saisho p.season{margin:0 0 8px;padding:0 0 9px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.6;text-wrap:balance}
 .saisho p{margin:6px 0 0;font-size:15px;line-height:1.7;word-break:auto-phrase}
 .saisho strong{letter-spacing:.06em;white-space:nowrap}
 .p .saki{margin:8px 0 10px;padding:10px 14px;background:rgba(203,167,108,.2);border-left:4px solid var(--kin);font-size:15px;line-height:1.7}
