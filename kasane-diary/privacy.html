@@ -27,6 +27,7 @@
   <h2>1. 端末内に保存する情報</h2>
   <ul>
     <li>写真(縮小版とサムネイル)、ひとこと(メモ)、撮影日時</li>
+    <li>動画から貼ったときは、選んだ場面の写真と、その場面までの数秒の映像(音は入りません)</li>
     <li>その日の天気と最高・最低気温</li>
     <li>撮影地の位置情報(緯度経度を小数第 2 位に丸めた、約 1km の精度)と市区町村名</li>
     <li>設定(ホーム地点、リマインド時刻)</li>
@@ -40,14 +41,14 @@
     <li>日付(または期間)</li>
   </ul>
   <p>写真、メモ、氏名、メールアドレスなど個人を特定できる情報は送信しません。Open-Meteo の取り扱いは同サービスのポリシーに従います。</p>
-  <p><strong>自動で保存(Pro)</strong>: 設定でオンにした場合に限り、写真(縮小版とサムネイル)と記録の一覧(上の 1. の情報)を、iOS ではあなたの iCloud Drive の「かさね日記」フォルダに、Android ではあなたが選んだフォルダに、アプリを開いたときに保存します。保存先はあなた自身の iCloud またはフォルダで、開発者のサーバーには送信しません。iCloud での取り扱いは Apple のポリシーに、選んだフォルダがクラウドサービスのアプリのものであれば、そのサービスのポリシーに従います。オフにすると、それ以降は保存しません(保存済みのファイルは、ファイル App などから削除できます)。</p>
+  <p><strong>自動で保存(Pro)</strong>: 設定でオンにした場合に限り、写真(縮小版とサムネイル)、動画から切り出した数秒の映像、記録の一覧(上の 1. の情報)を、iOS ではあなたの iCloud Drive の「かさね日記」フォルダに、Android ではあなたが選んだフォルダに、アプリを開いたときに保存します。保存先はあなた自身の iCloud またはフォルダで、開発者のサーバーには送信しません。iCloud での取り扱いは Apple のポリシーに、選んだフォルダがクラウドサービスのアプリのものであれば、そのサービスのポリシーに従います。オフにすると、それ以降は保存しません(保存済みのファイルは、ファイル App などから削除できます)。</p>
   <p><strong>Pro の購入</strong>: 購入と復元の確認に <a href="https://www.revenuecat.com/" target="_blank" rel="noopener">RevenueCat</a> を使います。RevenueCat には、アプリが作る匿名の利用者 ID、購入の記録、端末の種類・OS とアプリの版などの技術情報を送ります。購入そのものは App Store(iOS)または Google Play(Android)で行い、支払いの情報は RevenueCat にも開発者にも届きません。また iOS では、Apple の検索広告から入れた人かを知るため、Apple が端末で作る広告の帰属情報(AdServices のトークン)を送ります。写真や記録、氏名やメールアドレスは送りません。RevenueCat の取り扱いは同社のポリシーに従います。</p>
   <p>ホーム地点や写真の場所を地名で検索する場合、入力した地名を、日本語の地名は<a href="https://www.gsi.go.jp/" target="_blank" rel="noopener">国土地理院</a>の地名検索 API に、それで見つからない地名や日本語以外の地名は Open-Meteo の地名検索 API に送信します。</p>
 
   <h2>3. 利用する端末の機能と権限</h2>
   <ul>
     <li><strong>カメラ</strong>: きょうの 1 枚を撮影するため</li>
-    <li><strong>写真ライブラリ</strong>: 写真を選ぶため、および過去の写真を取り込むため。取り込み時は写真の撮影日時と位置情報(EXIF)を読み取り、当時の気温を付けるために使います。「何の日記?」のテーマで取り込むときは、写真に写っているもの(顔の有無や、犬・空などの種類)を端末の OS の機能(iOS の Vision、Android の ML Kit)で判定し、テーマに合う 1 枚を選びます。判定は端末内で行い、写真や判定結果を外部に送信しません</li>
+    <li><strong>写真ライブラリ</strong>: 写真や動画を選ぶため、および過去の写真を取り込むため。取り込み時は写真の撮影日時と位置情報(EXIF)を読み取り、当時の気温を付けるために使います。「何の日記?」のテーマで取り込むときは、写真に写っているもの(顔の有無や、犬・空などの種類)を端末の OS の機能(iOS の Vision、Android の ML Kit)で判定し、テーマに合う 1 枚を選びます。動画から貼るときは、動画の中のいくつかの場面を読み、写りのよさ(顔の写り方、ぶれ、明るさ)を同じ機能などで比べます。判定や読み取りは端末内で行い、写真・動画や判定結果を外部に送信しません。元の動画は書き換えません</li>
     <li><strong>位置情報</strong>: 現在地の気温を取得するため。取得した位置は丸めてから保存・送信します</li>
     <li><strong>通知</strong>: 設定した時刻に「きょうの 1 枚」をお知らせするため(端末内で予約するローカル通知です)</li>
   </ul>
@@ -79,7 +80,7 @@
   <h2>9. お問い合わせ</h2>
   <p><a href="mailto:info@umiushi-lab.com">info@umiushi-lab.com</a></p>
 
-  <footer>制定日: 2026 年 9 月 11 日 / 改定日: 2026 年 12 月 7 日<br>© 2026 合同会社うみうしラボ · <a href="../en/kasane-diary/privacy.html" hreflang="en" lang="en">English</a></footer>
+  <footer>制定日: 2026 年 9 月 11 日 / 改定日: 2027 年 1 月 11 日<br>© 2026 合同会社うみうしラボ · <a href="../en/kasane-diary/privacy.html" hreflang="en" lang="en">English</a></footer>
 </main>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YYZQDTEPR0"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YYZQDTEPR0');</script>
