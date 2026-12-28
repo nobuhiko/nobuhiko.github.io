@@ -13,6 +13,7 @@
 
 ## 中身
 - `price`: 円の数字。原稿では `{{price.first|yen}}` → 50,000、`{{price.first}}` → 50000(構造化データ用)
+- `offer`: 最初の数店だけの初回の値段と、紹介ページ用のコード(ストアは NOREN1、プランの画面は NOREN2)。原稿の `{{#offer}}…{{/offer}}` の中に出る。店の数が埋まったら `null` にしてページを作り直すと、LP から消える
 - `store`: オーナーズストアの product_id
 - `say`: 何度も出る、決まった文
 - `never`: 書かない言い方と、その理由。`tools/check-facts.py` が探す
