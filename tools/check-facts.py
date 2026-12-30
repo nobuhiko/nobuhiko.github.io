@@ -3,6 +3,7 @@
 
 見るもの:
 - 書かないと決めた言い方(never)が残っていないか
+- サイトの全ページに、全ページで書かないと決めた言い方(site.never)が残っていないか(外すページは site.skip)
 - のれまもの値段として、正本に無い金額が書かれていないか
 - noremamo/ のページが、いまの原稿と正本から作ったものと同じか(作り直し忘れ)
 直すのは正本か、そのファイル。使い方: python3 tools/check-facts.py
@@ -14,7 +15,11 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-F = json.loads((ROOT / "facts" / "plugins.json").read_text(encoding="utf-8"))["noremamo"]
+FACTS = json.loads((ROOT / "facts" / "plugins.json").read_text(encoding="utf-8"))
+F = FACTS["noremamo"]
+SITE = FACTS["site"]
+# 全ページを見るときに入らない所(道具・ひな形・公開しないもの)
+NOT_PAGES = (".git/", "node_modules/", "tools/", "facts/", ".wrangler/", ".tmp/")
 
 # (ファイル, 見る範囲の始まりの行, 値段も見るか, 見逃す言い方)。範囲は、その行から次の同じ深さの見出しまで。None はファイル全体
 # トップと llms.txt は、ほかの製品(買い切りで税込のプラグインなど)も載っているので、のれまもの所だけを見る
@@ -61,6 +66,16 @@ def main() -> int:
             for m in re.finditer(r"([0-9]{1,3}(?:,[0-9]{3})+|[0-9]+) ?円", body):
                 if m.group(1) not in ok_yen:
                     bad.append(f"{name}: 正本に無い金額「{m.group(0)}」")
+    # サイトの全ページ。上の TARGETS は「選んだページ」だけなので、決めた言い方がほかのページに残る(2026-12-30)。ここは「外すページ」を書く形
+    pages = sorted(list(ROOT.rglob("*.html")) + list(ROOT.rglob("*.tpl")) + [ROOT / "llms.txt"])
+    for f in pages:
+        name = f.relative_to(ROOT).as_posix()
+        if name.startswith(NOT_PAGES) or any(name.startswith(k) for k in SITE["skip"]):
+            continue
+        body = f.read_text(encoding="utf-8")
+        for n in SITE["never"]:
+            if n["text"] in body:
+                bad.append(f"{name}: 「{n['text']}」が残っている。{n['why']}")
     before = {p: p.read_bytes() for p in (ROOT / "noremamo").rglob("index.html")}
     subprocess.run([sys.executable, str(ROOT / "tools" / "build-noremamo.py")], check=True, capture_output=True)
     for p, old in before.items():

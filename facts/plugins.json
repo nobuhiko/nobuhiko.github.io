@@ -1,5 +1,16 @@
 {
  "_about": "プラグインごとの事実の正本。値段・ストアの ID・決まった言い方は、ここを直してから tools/build-noremamo.py で作り直す。ページの原稿(_src/*.tpl)には {{price.first|yen}} のように穴を書く。読み方は facts/README.md",
+ "site": {
+  "_about": "サイトの全ページ(.html と llms.txt)で書かない言い方。tools/check-facts.py が、skip に無いページを全部見る。新しいページは何もしなくても見られる",
+  "never": [
+   {"text": "お客さん", "why": "のれまもは「お客さま」(利用規約と同じ)、EC-CUBE プラグインのページは「お客様」(2026-12-30)"}
+  ],
+  "skip": {
+   "noremamo/wordpress/index.html": "本人 2026-12-14: WordPress は当面そのまま",
+   "noremamo/_src/wordpress.tpl": "同上(WordPress のページの原稿)",
+   "en/": "英語のページ"
+  }
+ },
  "noremamo": {
   "name": "のれまも",
   "url": "https://umiushi-lab.com/noremamo/",
