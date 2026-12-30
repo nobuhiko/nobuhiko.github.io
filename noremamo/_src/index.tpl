@@ -4,13 +4,13 @@
  "type": "lp",
  "crumb": "のれまも",
  "title": "のれまも | カスタマイズした EC-CUBE を承認ひとつで最新に。脆弱性も直す | うみうしラボ",
- "description": "のれん(お店の信用)を守るプラグイン。カスタマイズがあって上げられない EC-CUBE を承認ひとつで最新にし、カスタマイズの中の弱点まで直して、新しい弱点を毎日見張ります。お店の画面が開かなくなったら、すぐ元に戻します。かんたん点検は無料です。",
+ "description": "のれん(お店の信用)を守るプラグイン。カスタマイズがあって上げられない EC-CUBE を承認ひとつで最新にし、カスタマイズの中の脆弱性まで直して、新しい脆弱性を毎日見張ります。お店の画面が開かなくなったら、すぐ元に戻します。かんたん点検は無料です。",
  "jsonld": [
   {
    "@type": "SoftwareApplication",
    "name": "のれまも",
    "alternateName": "EC-CUBE の脆弱性を AI で診断・修正するプラグイン",
-   "description": "のれん(お店の信用)を守るプラグイン。カスタマイズがあって上げられない EC-CUBE を承認ひとつで最新にし、カスタマイズの中の弱点まで直して、新しい弱点を毎日見張ります。お店の画面が開かなくなったら、すぐ元に戻します。",
+   "description": "のれん(お店の信用)を守るプラグイン。カスタマイズがあって上げられない EC-CUBE を承認ひとつで最新にし、カスタマイズの中の脆弱性まで直して、新しい脆弱性を毎日見張ります。お店の画面が開かなくなったら、すぐ元に戻します。",
    "applicationCategory": "SecurityApplication",
    "operatingSystem": "EC-CUBE 3.0, EC-CUBE 4.0, EC-CUBE 4.1, EC-CUBE 4.2, EC-CUBE 4.3",
    "inLanguage": "ja",
@@ -114,7 +114,7 @@
    "embedUrl": "https://www.youtube-nocookie.com/embed/{{video.main}}",
    "contentUrl": "https://www.youtube.com/watch?v={{video.main}}",
    "publisher": {
-    "@type": "Organization",
+    "@type": "Organization", "@id": "https://umiushi-lab.com/#organization",
     "name": "合同会社うみうしラボ",
     "url": "https://umiushi-lab.com/"
    }
