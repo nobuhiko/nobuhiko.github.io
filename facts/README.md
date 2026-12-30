@@ -19,7 +19,7 @@
 - `say`: 何度も出る、決まった文
 - `never`: 書かない言い方と、その理由。`tools/check-facts.py` が探す
 - `site.never`(いちばん上の `site`): サイトの全ページで書かない言い方。`tools/check-facts.py` が、`site.skip` に無いページを全部探す。新しいページも自動で入る。1 か所で言い方を決めたら、ここに足す
-- `maker.plugins`: オーナーズストアの一覧を「全バージョン」(`ecversion=all`)で開いたときの「全 ◯ 件」を、個人(`partner_id=690`)と法人(`partner_id=3060`)で足した数
+- `maker.plugins`: オーナーズストアの一覧を「全バージョン」(`ecversion=all`)で開いたときの「全 ◯ 件」。2027-01-04 に個人(`partner_id=690`)のプラグインが会社(`partner_id=3060`)へ移ったので、会社の一覧の件数だけを数える(それまでは 2 つを足していた)
 
 ## まだつないでいないもの
 - のれまも以外のプラグイン(`ec-cube/` の LP、`ec-cube/plugin-links.json`)。1 つずつ足す

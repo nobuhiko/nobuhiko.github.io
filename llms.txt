@@ -94,8 +94,7 @@
 - お問い合わせ: info@umiushi-lab.com
 - 公式外部リンク:
   - EC-CUBE インテグレートパートナー: https://www.ec-cube.net/integrate/partner/partner.php?partner_id=3060
-  - EC-CUBE オーナーズストア (うみうしラボ): https://www.ec-cube.net/products/list.php?partner_id=3060
-  - EC-CUBE オーナーズストア (個人開発分): https://www.ec-cube.net/products/list.php?partner_id=690
+  - EC-CUBE オーナーズストア (うみうしラボ。2012 年から個人で出してきたプラグインも、2027-01 からここ): https://www.ec-cube.net/products/list.php?partner_id=3060&ecversion=all
   - WordPress.org プロフィール: https://profiles.wordpress.org/umiushilab/
   - GitHub (法人): https://github.com/umiushi-lab
   - GitHub (代表・EC-CUBE コミッター): https://github.com/nobuhiko
