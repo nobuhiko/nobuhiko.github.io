@@ -135,7 +135,7 @@
      "name": "1 回ですべて直りますか?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "直せるものは、承認すれば直る形まで出します。残りは「続けて点検」で片付けます(最初の点検から 7 日のあいだ、回数は使いません)。"
+      "text": "直せるものは、承認すれば直る形まで出します。1 回で直しきれなかった分は、「続けて点検」で片付けます(最初の点検から 7 日のあいだ、回数は使いません)。"
      }
     },
     {
@@ -156,7 +156,7 @@
     },
     {
      "@type": "Question",
-     "name": "制作会社ですが、お客さんのお店に入れられますか?",
+     "name": "制作会社ですが、お客さまのお店に入れられますか?",
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "入れられます。複数のお店でのご利用は、メールでご相談ください。"
@@ -220,7 +220,7 @@
 <section class="v deep"><div class="wrap">
 <h2 class="t">見つけたもの、直したもの</h2>
 <div class="cases">
-<div class="case wide"><b>ほかのお客さんの<em>カートが開けるページ</em></b><p>EC-CUBE もプラグインも最新のお店でした。そのお店のために作られたページの中にありました。</p><small>実際のお店(お店の側で修正済み、2026 年 11 月)</small></div>
+<div class="case wide"><b>ほかのお客さまの<em>カートが開けるページ</em></b><p>EC-CUBE もプラグインも最新のお店でした。そのお店のために作られたページの中にありました。</p><small>実際のお店(お店の側で修正済み、2026 年 11 月)</small></div>
 <div class="case"><b><em>40 秒</em>で、Web シェルを見つけた</b><p>画像の置き場に、不正なプログラムが置かれていました。同じファイルで点検を動かすと、始めて 40 秒で見つけて隔離しました。</p><small>実際のお店</small></div>
 <div class="case" id="php2shell"><b><em>PHP2Shell</em> の対策を入れた</b><p>PHP の番号が変わらないレンタルサーバーで、当たるかを見分けて対策を入れ、外から確かめました。<a href="ec-cube-php/">バージョン対応表</a></p><small>検証用のお店(EC-CUBE 4.2、PHP 7.4)</small></div>
 <div class="case"><b>4.2 → 4.3 を、承認から <em>19 秒</em></b><p>4.2.0 のお店を、4.3 の最新まで上げました。</p><small>検証用のお店</small></div>
@@ -279,7 +279,7 @@
 <h2 class="t">料金</h2>
 <div class="free">プラグインを入れるのと、かんたん点検は無料です</div>
 <div class="price">
-<div class="p"><span class="step">まず</span><h3>1 回の点検と直し</h3><div class="yen">{{price.first|yen}}<small> 円 / 初回</small></div>{{#offer}}<p class="saki">最初の {{offer.shops}} 店は、初回が <b>{{offer.price|yen}} 円</b>です。支払い画面でコード <b>{{offer.code}}</b> を入れてください。</p>{{/offer}}<p class="note">2 回目からは {{price.repeat|yen}} 円</p><ul><li>カスタマイズの中まで調べて、承認で直します</li><li>承認は、いくつ押しても同じ料金です</li><li>残りは最初の点検から 7 日以内なら「続けて点検」で回数を使わず片付けられます</li></ul></div>
+<div class="p"><span class="step">まず</span><h3>1 回の点検と直し</h3><div class="yen">{{price.first|yen}}<small> 円 / 初回</small></div>{{#offer}}<p class="saki">最初の {{offer.shops}} 店は、初回が <b>{{offer.price|yen}} 円</b>です。支払い画面でコード <b>{{offer.code}}</b> を入れてください。</p>{{/offer}}<p class="note">2 回目からは {{price.repeat|yen}} 円</p><ul><li>カスタマイズの中まで調べて、承認で直します</li><li>承認は、いくつ押しても同じ料金です</li><li>1 回で直しきれなかった分は、最初の点検から 7 日以内なら「続けて点検」で、回数を使わずに片付けられます</li></ul></div>
 <div class="arrow" aria-hidden="true"></div>
 <div class="p opt"><span class="step">そのあと、続けるなら<b>任意</b></span><h3>毎日の見張り</h3><div class="yen">{{price.watch|yen}}<small> 円 / 月</small></div><ul><li>新しい脆弱性のお知らせを、その日のうちに確かめます</li><li>{{say.watch_fix}}</li><li>いつでも解約できます。{{say.cancel}}</li></ul></div>
 </div>
@@ -311,10 +311,10 @@
 <h2 class="t">よくある質問</h2>
 <div class="faq">
 <details><summary>お店のデータやパスワードは?</summary><p>パスワードはお預かりしません。データベースの中身(お客さまの情報)とアクセスのログは読みません。点検で読んだプログラムのファイルは、AI(Anthropic の Claude)に送ります。送った内容は、AI の学習には使われません。</p></details>
-<details><summary>1 回ですべて直りますか?</summary><p>直せるものは、承認すれば直る形まで出します。残りは「続けて点検」で片付けます(最初の点検から 7 日のあいだ、回数は使いません)。</p></details>
+<details><summary>1 回ですべて直りますか?</summary><p>直せるものは、承認すれば直る形まで出します。1 回で直しきれなかった分は、「続けて点検」で片付けます(最初の点検から 7 日のあいだ、回数は使いません)。</p></details>
 <details><summary>直せないものは、どうなりますか?</summary><p>いまできる守りを入れて、残っている危なさを報告に書きます。制作会社やサーバー会社にそのまま渡せる文も付けます。</p></details>
 <details><summary>セキュリティ診断(脆弱性診断)とは、何が違いますか?</summary><p>多くの診断は、報告書にまとめる所までです。このプラグインは、その先の「直す」までを行います。</p></details>
-<details><summary>制作会社ですが、お客さんのお店に入れられますか?</summary><p>入れられます。複数のお店でのご利用は、メールでご相談ください。</p></details>
+<details><summary>制作会社ですが、お客さまのお店に入れられますか?</summary><p>入れられます。複数のお店でのご利用は、メールでご相談ください。</p></details>
 <details><summary>EC-CUBE 公式の注意喚起(/_fragment・ECCUBE_AUTH_MAGIC)には対応していますか?</summary><p>対応しています。1 回の点検と毎日の見張りで、/_fragment と /index.php/_fragment が外から開けるか、署名の鍵(ECCUBE_AUTH_MAGIC)が初期値・空のままかを確かめます。開いていれば、承認で塞ぎます。動いているお店の鍵は変えません(変えると、会員と管理者が全員ログインできなくなります)。3.0 のお店は、開発用の index_dev.php も見ます。無料のかんたん点検では見ていません。</p></details>
 <details><summary>お支払いの方法は?</summary><p>クレジットカードです。プラグインの「プラン」の画面から申し込みます。</p></details>
 </div>
