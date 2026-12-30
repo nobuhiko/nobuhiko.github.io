@@ -7,6 +7,8 @@ const COUNTED = new Set(['/shisa/explain-thumb.jpg', '/shisa/lift-thumb.jpg']);
 const COUNTED_PREFIX = '/os/';
 // 数える参照元 (ここ以外から来た分は数えない。自分のサイトの中で表示された分を除くため)
 const SOURCES = ['ec-cube.net', 'wordpress.org'];
+// 消したページと、その送り先
+const GONE = [['/kasane-diary/kion', '/kasane-diary/'], ['/en/kasane-diary/last-year-today', '/en/kasane-diary/']];
 const BOT = /bot|crawl|spider|slurp|preview|monitor|curl|wget|python|headless/i;
 
 function today() {
@@ -85,6 +87,11 @@ export default {
     // 診断プラグインのページは 2026-12-13 に /shisa/ から /noremamo/ (のれんまもり) へ移した。数える画像 (COUNTED) だけは /shisa/ に残す
     if ((path === '/shisa' || path.startsWith('/shisa/')) && !COUNTED.has(path)) {
       return Response.redirect(new URL('/noremamo' + path.slice('/shisa'.length) + url.search, url).toString(), 301);
+    }
+
+    // 「去年の今日は何℃?」の道具は 2026-12-30 に消した(本人「作る必要がない」)。検索や共有で残った URL は、紹介ページへ送る
+    for (const [from, to] of GONE) {
+      if (path === from || path.startsWith(from + '/')) return Response.redirect(new URL(to, url).toString(), 301);
     }
 
     const counted = COUNTED.has(path) || path.startsWith(COUNTED_PREFIX);
