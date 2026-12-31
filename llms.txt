@@ -62,6 +62,7 @@
 > 1 日 1 枚の写真に、その日の気温と天気が自動で付く 3 年写真日記。去年・2 年前の同じ日と重ねてぱらぱらめくれて、気温で過去の写真をさがせます。「去年の今日、この子なに着てた?」に答えるアプリです。
 
 - 紹介ページ: https://umiushi-lab.com/kasane-diary/ (英語: https://umiushi-lab.com/en/kasane-diary/)
+- 記事: Googleフォト・iCloud・Amazonフォトの比較 (値段・動画・RAW・自動バックアップ・家族での共有、2026-12-31 に確認): https://umiushi-lab.com/kasane-diary/photo-storage/
 - App Store: https://apps.apple.com/jp/app/id6811230663?pt=129098959&ct=llms&mt=8
 - Google Play: https://play.google.com/store/apps/details?id=com.kasanediary.app&referrer=utm_source%3Dllms
 - 対応言語: 日本語・英語・中国語・韓国語
