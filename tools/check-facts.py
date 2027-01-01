@@ -8,6 +8,7 @@
 - sitemap.xml に載っている日本語のページに、ほかのページからの入口(リンク)が 1 本以上あるか
 - 頭・パンくず・足が、parts/ の型から作ったものと同じか(tools/build-parts.py の作り直し忘れ)。型を使うページに、手書きの頭や足が無いか
 - 読むページ(記事・規約)が、content/ の Markdown から作ったものと同じか(tools/build-pages.py の作り直し忘れ、HTML の手直し)
+- 見えるパンくずと、構造化データのパンくずが同じか
 - のれまもの値段として、正本に無い金額が書かれていないか
 - noremamo/ のページが、いまの原稿と正本から作ったものと同じか(作り直し忘れ)
 直すのは正本か、そのファイル。使い方: python3 tools/check-facts.py
@@ -40,7 +41,8 @@ TARGETS = [
 
 
 # 手書きの HTML のまま、頭・パンくず・足だけを parts/ の型から入れるページ(紹介ページなど)。読むページ(記事・規約)は content/ の Markdown から丸ごと作るので、ここには入れない
-KATA = ["kasane-diary/index.html"]
+KATA = ["index.html", "kasane-diary/index.html", "tabiehon/index.html", "ec-cube/index.html", "ec-cube/aio/index.html", "ec-cube/ai-assistant/index.html",
+        "ec-cube/accounting-link/index.html", "ec-cube/guest/index.html", "ec-cube/refund-request/index.html"]
 
 
 def part(text: str, start):
@@ -92,6 +94,30 @@ def orphans() -> list:
     return out
 
 
+def crumbs() -> list:
+    """見えるパンくずと、構造化データのパンくず(BreadcrumbList)が同じか(2027-01-01。8 枚で、構造化データにだけパンくずがあった)。
+    Google は、読者に表示されない内容をマークアップしないように書いている。"""
+    out = []
+    for f in sorted(ROOT.rglob("*.html")):
+        name = f.relative_to(ROOT).as_posix()
+        if name.startswith(NOT_PAGES) or name.startswith(("en/", "parts/")) or "/_src/" in name:
+            continue
+        s = f.read_text(encoding="utf-8")
+        m = re.search(r'<nav class="ul-crumbs".*?</nav>', s, re.S)
+        seen = [re.sub(r"<[^>]+>", "", li).strip() for li in re.findall(r"<li[^>]*>(.*?)</li>", m.group(0), re.S)] if m else None
+        data = None
+        for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
+            d = json.loads(block)
+            for n in (d.get("@graph", [d]) if isinstance(d, dict) else d):
+                if n.get("@type") == "BreadcrumbList":
+                    data = [i.get("name") for i in n["itemListElement"]]
+                    if len(data) < 2:
+                        out.append(f"{name}: パンくずの構造化データは、項目が 2 つ以上要る")
+        if seen != data:
+            out.append(f"{name}: 見えるパンくず {seen} と、構造化データのパンくず {data} が違う")
+    return out
+
+
 def main() -> int:
     bad = []
     ok_yen = {f"{v:,}" for v in F["price"].values()}
@@ -125,6 +151,7 @@ def main() -> int:
                 if n["text"] in h:
                     bad.append(f"{name}: リンク先「{h}」。{n['why']}")
     bad += orphans()
+    bad += crumbs()
     # 頭・パンくず・足は parts/ の 1 つの型から(2027-01-01)。ページの側で手を入れたら、ここで落ちる
     import importlib.util
     spec = importlib.util.spec_from_file_location("build_parts", ROOT / "tools" / "build-parts.py")

@@ -6,7 +6,7 @@
 
 ページには印だけを置く。印と印のあいだは、この道具が毎回書き直す(手で直しても消える):
     <!-- part:header product=kasane en=../en/kasane-diary/ -->…<!-- /part -->
-    <!-- part:crumbs product=kasane title=プライバシーポリシー -->…<!-- /part -->
+    <!-- part:crumbs product=eccube title="AIO プラグイン" -->…<!-- /part -->   (空白の入る名前は " " で囲む)
     <!-- part:footer product=kasane -->…<!-- /part -->
 - product=: どの製品のページか(tools/build-parts.py の PRODUCTS の名前)。トップや特商法には付けない
 - en=: 英語のページがあるときだけ、その場所
@@ -46,7 +46,7 @@ def rel(page: Path, target: str) -> str:
 
 def render(page: Path, name: str, args: str) -> str:
     """印に書いた文字(product=… en=… title=…)から作る。"""
-    return render_opts(page, name, dict(a.split("=", 1) if "=" in a else (a, "") for a in args.split()))
+    return render_opts(page, name, {k: v.strip('"') for k, v in re.findall(r'(\w+)(?:=("[^"]*"|\S+))?', args)})
 
 
 def render_opts(page: Path, name: str, opts: dict) -> str:

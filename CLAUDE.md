@@ -16,7 +16,8 @@
 - 頭・パンくず・足・題名まわり・OGP・構造化データは、ビューワーが付ける。見た目は `assets/doc.css`(本文)と `assets/chrome.css`(頭と足)の 2 つだけで決まる。ページごとの `<style>` は無い
 - 作られた HTML は手で直さない(検査で落ちる)。本文で使えない形が要るときは、ビューワーに部品を足す(`tools/build-pages.py` の `BLOCKS` と `assets/doc.css`)。いまある部品は `:::app`(製品の紹介の枠)、`:::kv`(項目と中身の表)、`:::faq`(よくある質問。見える形と構造化データを同じ文から作る)
 - **読むページは、9 枚とも Markdown**: かさね日記の記事と規約 2 枚、たびえほんの規約 2 枚、のれまもの記事 2 枚と利用規約、特商法。`noremamo/_src/*.tpl` に残っているのは、のれまもの紹介ページ 2 枚(EC-CUBE 版・WordPress 版)だけ
-- 頭と足の型は `parts/header.html`・`crumbs.html`・`footer.html`。製品の名前・置き場・規約類は `tools/build-parts.py` の `PRODUCTS`。手書きの HTML で型を使うページは `tools/check-facts.py` の `KATA`(いまは、かさね日記の紹介ページ)
+- 頭・パンくず・足の型は `parts/header.html`・`crumbs.html`・`footer.html` の 1 組で、日本語の全ページが使う(`404.html` だけ別。どの深さの URL でも出るので、リンクを / から書いている)。製品の名前・置き場・規約類は `tools/build-parts.py` の `PRODUCTS`。手書きの HTML で型を使うページは `tools/check-facts.py` の `KATA`、のれまもの紹介ページは `tools/build-noremamo.py` が同じ型を呼ぶ。見た目は `assets/chrome.css` だけで決まる
+- 英語のページ(`en/`)は、まだ手書きの頭と足(型の文字が日本語なので、英語の型を作ってから移す)
 
 
 ## 出し方(2026-11-24〜、Cloudflare Workers)
