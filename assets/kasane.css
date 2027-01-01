@@ -1,25 +1,19 @@
-/* かさね日記のページ(紹介・記事・プライバシーポリシー・データの削除)で共通の地と字、頭と足(2027-01-01)。
-   ページの中の <style> には、そのページだけの形を書く。地・字・頭・足は、ここだけで決める */
+/* かさね日記のページ(紹介・記事・プライバシーポリシー・データの削除)で共通の地と字(2027-01-01)。
+   ページの中の <style> には、そのページだけの形を書く。地と字は、ここだけで決める。頭・パンくず・足は assets/chrome.css(全ページ共通) */
 body.kasane { --bg:#fff; --ink:#15181c; --mute:#4b5259; --faint:#6a727a; --glass:#fff; --glass-line:#dfe3e6; --nav:#fff; --radius:0px; background:#fff; font-family:"Zen Kaku Gothic New", "Hiragino Sans", sans-serif; font-weight:500; }
 body.kasane h1, body.kasane h2 { font-weight:900; letter-spacing:-.02em; font-feature-settings:"palt"; }
 body.kasane :focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
-body.kasane .nav { position:static; border:0; backdrop-filter:none; -webkit-backdrop-filter:none; }
-body.kasane .pill { border:0; padding:0; background:none; gap:20px; }
-body.kasane .pill a { padding:6px 0; color:var(--ink); }
 body.kasane .btn { background:var(--ink); color:#fff; border-radius:12px; box-shadow:none; font-size:16px; padding:14px 22px; white-space:nowrap; }
 body.kasane .btn:hover { transform:none; background:#000; }
 
 /* 読むページ(記事・プライバシーポリシー・データの削除): 幅をせまく、字を大きく */
-body.kasane.doc .nav-in, body.kasane.doc main, body.kasane.doc footer.site .wrap { max-width:808px; }
+body.kasane.doc main { max-width:808px; }
 body.kasane.doc main.wrap { padding-top:40px; }
-body.kasane.doc .crumbs ol { display:flex; flex-wrap:wrap; margin:0 0 20px; padding:0; list-style:none; font-size:14px; line-height:1.7; color:var(--mute); }
-body.kasane.doc .crumbs li + li::before { content:"›"; margin:0 .6em; }
-body.kasane.doc .crumbs a { text-underline-offset:3px; }
 body.kasane.doc main .asof { margin:0 0 32px; font-size:15px; color:var(--mute); }
 body.kasane.doc main h1 { margin:0 0 16px; font-size:clamp(28px,4.6vw,38px); line-height:1.35; }
 body.kasane.doc main h2 { margin:64px 0 20px; font-size:clamp(22px,3vw,28px); line-height:1.45; letter-spacing:-.01em; }
-/* 1 行は 40 字まで(表は幅いっぱい)。本文の字間は字の大きさの 2%(デジタル庁デザインシステムと同じ) */
-body.kasane.doc main :is(h1, h2, p, ul, ol) { max-width:42.5rem; }
+/* 本文の 1 行は 40 字まで(見出しと表は幅いっぱい。見出しを 40 字の幅で切ると、入る題名が 2 行に割れた 2027-01-01)。本文の字間は字の大きさの 2%(デジタル庁デザインシステムと同じ) */
+body.kasane.doc main :is(p, ul, ol) { max-width:42.5rem; }
 body.kasane.doc main :is(p, li) { letter-spacing:.02em; line-break:strict; }
 body.kasane.doc main :is(h1, h2) { word-break:auto-phrase; text-wrap:balance; }
 body.kasane.doc main p { margin:0 0 1.2em; font-size:17px; line-height:1.95; }

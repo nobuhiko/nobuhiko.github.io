@@ -71,7 +71,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="../../assets/site.css?v=20261110">
-<link rel="stylesheet" href="../../assets/kasane.css?v=20270101">
+<link rel="stylesheet" href="../../assets/chrome.css?v=20270101">
+<link rel="stylesheet" href="../../assets/kasane.css?v=20270101c">
 <style>
 /* 地・字・頭・足・見出し・本文は assets/kasane.css(かさね日記の全ページで共通)。ここは、この記事だけの形(アプリの紹介の枠と表) */
 .app { display:grid; grid-template-columns:minmax(0,1fr) 200px; gap:40px; align-items:center; }
@@ -94,20 +95,14 @@ body.kasane.doc main .src { max-width:none; } body.kasane.doc main .src li { mar
 </style>
 </head>
 <body class="light kasane doc">
-<!-- part:kasane-header -->
-<header class="nav">
-  <div class="nav-in">
-    <a class="brand" href="../"><img src="../img/icon.png" alt="">かさね日記</a>
-    <nav class="pill"><a href="../../">うみうしラボ</a></nav>
-  </div>
-</header>
+<!-- part:header product=kasane -->
+<header class="ul-head"><div class="in"><div class="where"><a href="../../"><img src="../../apple-touch-icon.png" alt="" width="28" height="28">うみうしラボ</a><span class="sep" aria-hidden="true">›</span><a href="../">かさね日記</a></div><nav aria-label="サイト"><a href="../../#products">プロダクト</a><a href="../../#yomimono">読みもの</a><a href="../../#company">会社</a></nav></div></header>
 <!-- /part -->
 <main class="wrap">
-  <!-- part:kasane-crumbs title=写真クラウドの比較 -->
-<nav class="crumbs" aria-label="パンくず"><ol><li><a href="../../">うみうしラボ</a></li><li><a href="../">かさね日記</a></li><li aria-current="page">写真クラウドの比較</li></ol></nav>
+  <!-- part:crumbs product=kasane title=写真クラウドの比較 -->
+<nav class="ul-crumbs" aria-label="パンくず"><ol><li><a href="../../">うみうしラボ</a></li><li><a href="../">かさね日記</a></li><li aria-current="page">写真クラウドの比較</li></ol></nav>
 <!-- /part -->
   <h1><span>Googleフォト・iCloud・Amazonフォトの比較</span> <span>写真の保存先はどれがいい?</span></h1>
-  <p class="asof">値段と仕様は、<time datetime="2026-12-31">2026年12月31日</time>に各社の公式ページとApp Storeで確かめました。</p>
   <p>動画をたくさん撮る人と、Androidの人には、Googleフォトが合います。2TBで比べると月1,450円で、3社の中でいちばん安く使えます。</p>
   <p>iPhoneだけを使う人には、iCloudが合います。撮った写真と動画が、元の画質のまま自動で上がります。</p>
   <p>Amazonのプライム会員で、残したいのがほとんど写真なら、Amazonフォト(Amazon Photos)が合います。会費のほかにお金を払わなくても、写真を枚数の制限なしで置けます。ただし、動画は5GBまでです。</p>
@@ -168,14 +163,15 @@ body.kasane.doc main .src { max-width:none; } body.kasane.doc main .src li { mar
     <img src="../../assets/kasane-today.webp" width="600" height="1304" alt="かさね日記のきょうの画面。きょうの気温と、同じくらいの気温だった日の写真、去年の同じ日の写真が並ぶ" loading="lazy">
   </div>
   <h2>確かめたページ</h2>
+  <p>値段と仕様は、<time datetime="2026-12-31">2026年12月31日</time>に各社の公式ページとApp Storeで確かめました。</p>
   <ul class="src">
     <li>Google: <a href="https://apps.apple.com/jp/app/google-one/id1451784328">Google Oneの値段(App Store)</a>、<a href="https://gemini.google/jp/subscriptions/">400GBと5TBの値段</a>、<a href="https://support.google.com/photos/answer/6193313?hl=ja&amp;co=GENIE.Platform%3DAndroid">バックアップの条件とRAWの対応機種</a>、<a href="https://support.google.com/photos/answer/6220791?hl=ja&amp;co=GENIE.Platform%3DiOS">画質の選び方</a>、<a href="https://support.google.com/googleone/answer/9004015?hl=ja&amp;co=GENIE.Platform%3DDesktop">容量を家族と分ける方法</a>、<a href="https://support.google.com/photos/answer/7378858?hl=ja&amp;co=GENIE.Platform%3DAndroid">パートナーとの共有</a>、<a href="https://support.google.com/photos/answer/6131416?hl=ja&amp;co=GENIE.Platform%3DAndroid">共有アルバム</a></li>
     <li>Apple: <a href="https://support.apple.com/ja-jp/108047">iCloud+の値段</a>、<a href="https://support.apple.com/ja-jp/108782">iCloud写真の使い方と対応形式</a>、<a href="https://support.apple.com/ja-jp/101559">同期が止まる条件</a>、<a href="https://support.apple.com/ja-jp/119916">Apple ProRAWの大きさ</a>、<a href="https://support.apple.com/ja-jp/118229">共有写真ライブラリ</a>、<a href="https://support.apple.com/ja-jp/148868">共有アルバム</a></li>
     <li>Amazon: <a href="https://apps.apple.com/jp/app/amazon-photos/id621574163">Amazon Photosの値段(App Store)</a>、<a href="https://www.amazon.co.jp/gp/help/customer/display.html?nodeId=GC4942XQ5M2T7HGF">使える容量</a>、<a href="https://www.amazon.co.jp/gp/help/customer/display.html?nodeId=G34EUPKVMYFW8N2U">プライム会費</a>、<a href="https://www.amazon.co.jp/gp/help/customer/display.html?nodeId=GGU2SU8Y22DZYRMQ">対応するファイルの形式</a>、<a href="https://www.amazon.co.jp/gp/help/customer/display.html?nodeId=GLSS4222BAQWWB3S">ファミリーフォルダ</a>、<a href="https://www.amazon.co.jp/b?ie=UTF8&amp;node=5262648051">動画の時間の目安</a></li>
   </ul>
 </main>
-<!-- part:kasane-footer -->
-<footer class="site"><div class="wrap"><span>© 2027 合同会社うみうしラボ</span><span><a href="../">かさね日記</a> · <a href="../privacy.html">プライバシーポリシー</a> · <a href="../delete.html">データの削除について</a> · <a href="../../">うみうしラボのプロダクト</a></span></div></footer>
+<!-- part:footer product=kasane -->
+<footer class="ul-foot"><div class="in"><p class="row"><b>プロダクト</b><a href="../">かさね日記</a><a href="../../tabiehon/">たびえほん</a><a href="https://kirerumae.com/">きれるまえ</a><a href="../../noremamo/">のれまも</a><a href="../../ec-cube/">EC-CUBE プラグイン</a><a href="https://seaslug.world/">世界のウミウシ</a></p><p class="row"><a href="../../#yomimono">読みもの</a><a href="../../#company">会社</a></p><p class="row"><a href="../../tokushoho.html">特定商取引法に基づく表記</a><a href="../privacy.html">プライバシーポリシー</a><a href="../delete.html">データの削除について</a></p><p class="copy">© 2027 合同会社うみうしラボ</p></div></footer>
 <!-- /part -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YYZQDTEPR0"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YYZQDTEPR0');</script>

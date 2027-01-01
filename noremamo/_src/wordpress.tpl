@@ -138,7 +138,7 @@
     },
     {
      "@type": "Question",
-     "name": "制作会社ですが、お客さんのサイトに入れられますか?",
+     "name": "制作会社ですが、お客さまのサイトに入れられますか?",
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "入れられます。複数サイトでのご利用は、メール(info@umiushi-lab.com)でご相談ください。"
@@ -259,7 +259,7 @@
 <details><summary>有料の診断・修正では、サイトのデータやパスワードはどう扱われますか?</summary><p>管理画面のパスワードはお預かりしません。データベースの中身(記事・ユーザー・コメント・個人情報)とアクセスのログは読みません。点検で読んだプログラムファイルは、AI(Anthropic の Claude)に送ります。送った内容は、AI の学習には使われません。</p></details>
 <details><summary>1 回ですべて直りますか?</summary><p>直せるものは承認すれば直る形まで出します。残りは「続けて点検」で片付けます(最初の点検から 7 日以内なら回数は使いません)。</p></details>
 <details><summary>購入した有料テーマや有料プラグインが一覧に出ました。問題がありますか?</summary><p>一覧に出ただけで問題とは限りません。WordPress.org の審査や自動更新の対象外で、販売元から独自に更新されるコードであることを示しています。更新が止まっていないか、中身の確認が必要かを判断する材料として表示します。</p></details>
-<details><summary>制作会社ですが、お客さんのサイトに入れられますか?</summary><p>入れられます。複数サイトでのご利用は、メール(info@umiushi-lab.com)でご相談ください。</p></details>
+<details><summary>制作会社ですが、お客さまのサイトに入れられますか?</summary><p>入れられます。複数サイトでのご利用は、メール(info@umiushi-lab.com)でご相談ください。</p></details>
 </div></section>
 
 <section><div class="wrap">

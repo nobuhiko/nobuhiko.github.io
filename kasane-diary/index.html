@@ -70,16 +70,15 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap"></noscript>
 <link rel="stylesheet" href="../assets/site.css?v=20261110">
-<link rel="stylesheet" href="../assets/kasane.css?v=20270101">
+<link rel="stylesheet" href="../assets/chrome.css?v=20270101">
+<link rel="stylesheet" href="../assets/kasane.css?v=20270101c">
 <style>
 /* 2026-12-26: 飾りの色は置かない。色が出るのは写真と、気温の帯(色 = 気温)だけ。地・字・頭・足は assets/kasane.css(かさね日記の全ページで共通)。ここは、このページだけの形 */
 
 /* 上の帯 */
-body.kasane .nav-in { max-width:none; padding:14px 40px; }
 
 /* 最初の画面: 色は置かない。きょうの写真の上に言葉、となりに去年と 2 年前の同じ日 */
 .first { display:grid; grid-template-columns:minmax(0,1.62fr) minmax(400px,1fr); grid-template-rows:minmax(0,1fr) auto; gap:0 4px; height:calc(100svh - 58px); min-height:600px; max-height:1000px; }
-body.kasane .nav-in { padding-block:10px; }
 .now { position:relative; grid-row:1 / 3; overflow:hidden; color:#fff; }
 .now img, .before img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 .now img { object-position:56% 50%; }
@@ -175,7 +174,6 @@ body.kasane .last { padding:56px 0 88px; }
 body.kasane .last p { color:var(--ink); }
 body.kasane .last .btn { background:var(--ink); color:#fff; }
 body.kasane .last .btn:hover { background:#000; }
-body.kasane footer.site { margin-top:0; border:0; }
 body.kasane .grid { gap:36px 48px; }
 body.kasane .glass { border:0; padding:0; border-radius:0; backdrop-filter:none; -webkit-backdrop-filter:none; }
 .cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:40px 28px; }
@@ -207,7 +205,6 @@ body.kasane .plan-table tbody th { font-weight:700; width:11em; }
   .koyomi { width:100vw; margin-left:calc(50% - 50vw); gap:2px; }
 }
 @media (max-width:700px) {
-  body.kasane .nav-in { padding:8px 16px; }
   .koyomi .w { font-size:11px; line-height:20px; } .day { font-size:12px; } .day b, .day i { left:5px; } .day b { top:5px; } .day i { bottom:5px; }
   .day.next i { font-size:9px; letter-spacing:-.04em; }
   .day.today { outline-width:3px; outline-offset:-3px; } .day.today b { font-size:17px; left:7px; top:7px; } .day.today em { bottom:9px; font-size:10px; letter-spacing:-.04em; } .day.today svg { width:36%; }
@@ -230,13 +227,8 @@ body.kasane .plan-table tbody th { font-weight:700; width:11em; }
 
 </head>
 <body class="light kasane">
-<!-- part:kasane-header opt en=../en/kasane-diary/ -->
-<header class="nav">
-  <div class="nav-in">
-    <a class="brand" href="./"><img src="./img/icon.png" alt="">かさね日記</a>
-    <nav class="pill"><a class="opt" href="#features">できること</a><a class="opt" href="#faq">よくある質問</a><a href="../en/kasane-diary/" hreflang="en" lang="en">English</a><a href="../">うみうしラボ</a></nav>
-  </div>
-</header>
+<!-- part:header product=kasane en=../en/kasane-diary/ -->
+<header class="ul-head"><div class="in"><div class="where"><a href="../"><img src="../apple-touch-icon.png" alt="" width="28" height="28">うみうしラボ</a><span class="sep" aria-hidden="true">›</span><a href="./">かさね日記</a></div><nav aria-label="サイト"><a href="../#products">プロダクト</a><a href="../#yomimono">読みもの</a><a href="../#company">会社</a><a href="../en/kasane-diary/" hreflang="en" lang="en">English</a></nav></div></header>
 <!-- /part -->
 
 <section class="first">
@@ -358,8 +350,8 @@ body.kasane .plan-table tbody th { font-weight:700; width:11em; }
   </section>
 </main>
 
-<!-- part:kasane-footer -->
-<footer class="site"><div class="wrap"><span>© 2027 合同会社うみうしラボ</span><span><a href="./">かさね日記</a> · <a href="./privacy.html">プライバシーポリシー</a> · <a href="./delete.html">データの削除について</a> · <a href="../">うみうしラボのプロダクト</a></span></div></footer>
+<!-- part:footer product=kasane -->
+<footer class="ul-foot"><div class="in"><p class="row"><b>プロダクト</b><a href="./">かさね日記</a><a href="../tabiehon/">たびえほん</a><a href="https://kirerumae.com/">きれるまえ</a><a href="../noremamo/">のれまも</a><a href="../ec-cube/">EC-CUBE プラグイン</a><a href="https://seaslug.world/">世界のウミウシ</a></p><p class="row"><a href="../#yomimono">読みもの</a><a href="../#company">会社</a></p><p class="row"><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="./privacy.html">プライバシーポリシー</a><a href="./delete.html">データの削除について</a></p><p class="copy">© 2027 合同会社うみうしラボ</p></div></footer>
 <!-- /part -->
 <script>
 // 「空いた日を、埋めたくなる」のこよみ: 2026 年 4 月(日曜始まりで 15 日が真ん中に来る月)。きょうの 15 日だけ空き、先の日は去年の土日の写真を半透明で出す。写真の無い日は日付だけ
