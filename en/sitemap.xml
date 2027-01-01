@@ -3,7 +3,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://umiushi-lab.com/en/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://umiushi-lab.com/en/kasane-diary/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://umiushi-lab.com/en/kasane-diary/photo-storage/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://umiushi-lab.com/en/kasane-diary/privacy.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://umiushi-lab.com/en/kasane-diary/delete.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://umiushi-lab.com/en/noremamo/ec-cube-php/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://umiushi-lab.com/en/noremamo/ec-cube-system-error/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://umiushi-lab.com/en/shisa/</loc><lastmod>2027-01-01</lastmod></url>
 </urlset>

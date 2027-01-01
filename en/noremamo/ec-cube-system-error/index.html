@@ -1,0 +1,292 @@
+<!doctype html>
+<!-- content/en/noremamo/ec-cube-system-error.md から tools/build-pages.py が作る。このファイルを手で直さない(直すのは content/en/noremamo/ec-cube-system-error.md と parts/) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EC-CUBE System Error (システムエラーが発生しました。): Finding the Cause and Fixing It (2.x, 3.0, 4.x) | Umiushi Lab</title>
+<meta name="description" content="What to do when EC-CUBE shows &quot;システムエラーが発生しました。&quot; (a system error has occurred). The screen does not show the cause; the log on the server does. Where the logs are in EC-CUBE 2.x, 3.0 and 4.x, how to read them, and how to fix common causes.">
+<meta property="og:title" content="EC-CUBE System Error: Finding the Cause and Fixing It (2.x, 3.0, 4.x)">
+<meta property="og:description" content="What to do when EC-CUBE shows &quot;システムエラーが発生しました。&quot; (a system error has occurred). The screen does not show the cause; the log on the server does. Where the logs are in EC-CUBE 2.x, 3.0 and 4.x, how to read them, and how to fix common causes.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://umiushi-lab.com/en/noremamo/ec-cube-system-error/">
+<meta property="og:site_name" content="Umiushi Lab">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://umiushi-lab.com/noremamo/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://umiushi-lab.com/en/noremamo/ec-cube-system-error/">
+<link rel="alternate" type="text/markdown" href="https://umiushi-lab.com/en/noremamo/ec-cube-system-error.md">
+<link rel="alternate" hreflang="ja" href="https://umiushi-lab.com/noremamo/ec-cube-system-error/">
+<link rel="alternate" hreflang="en" href="https://umiushi-lab.com/en/noremamo/ec-cube-system-error/">
+<link rel="alternate" hreflang="x-default" href="https://umiushi-lab.com/en/noremamo/ec-cube-system-error/">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "EC-CUBE system error (システムエラーが発生しました。): how to find the cause and fix it",
+   "description": "What to do when EC-CUBE shows \"システムエラーが発生しました。\" (a system error has occurred). The screen does not show the cause; the log on the server does. Where the logs are in EC-CUBE 2.x, 3.0 and 4.x, how to read them, and how to fix common causes.",
+   "inLanguage": "en",
+   "datePublished": "2027-01-01",
+   "dateModified": "2027-01-01",
+   "mainEntityOfPage": "https://umiushi-lab.com/en/noremamo/ec-cube-system-error/",
+   "image": "https://umiushi-lab.com/noremamo/og.png",
+   "author": {
+    "@type": "Organization",
+    "@id": "https://umiushi-lab.com/#organization",
+    "name": "Umiushi Lab LLC",
+    "url": "https://umiushi-lab.com/en/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://umiushi-lab.com/#organization",
+    "name": "Umiushi Lab LLC",
+    "url": "https://umiushi-lab.com/en/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Where is the EC-CUBE system error log?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "In EC-CUBE 4.x it is site-(date).log in var/log/prod/, in 3.0 it is site_(date).log in app/log/, and in 2.x it is data/logs/error.log. In the admin screen, you can read it in the log viewer under the system settings."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is it safe to delete the cache?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "In 4.x, the contents of var/cache are rebuilt the next time a page is opened. They hold no product or order data. Delete only what is inside var/cache, and do not delete var as a whole. Logs and sessions are also inside var."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is \"システムエラーが発生しました。\" different from \"ページがみつかりません。\"?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. \"ページがみつかりません。\" (page not found) appears for a wrong URL or a missing page (404), and \"アクセスできません。\" (access denied) appears when you lack permission (403). \"システムエラーが発生しました。\" appears when the program stopped partway (500)."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Umiushi Lab",
+     "item": "https://umiushi-lab.com/en/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Noremamo",
+     "item": "https://umiushi-lab.com/en/shisa/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "EC-CUBE system error",
+     "item": "https://umiushi-lab.com/en/noremamo/ec-cube-system-error/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="icon" href="../../../favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../../../assets/chrome.css?v=20270101g">
+<link rel="stylesheet" href="../../../assets/doc.css?v=20270101g">
+</head>
+<body class="doc">
+<header class="ul-head"><div class="in"><div class="where"><a href="../../"><img src="../../../apple-touch-icon.png" alt="" width="28" height="28">Umiushi Lab</a><span class="sep" aria-hidden="true">›</span><a href="../../shisa/">Noremamo</a></div><nav aria-label="Site"><a href="../../#products">Products</a><a href="../../#guides">Guides</a><a href="../../#company">Company</a><a href="../../../noremamo/ec-cube-system-error/" hreflang="ja" lang="ja">日本語</a></nav></div></header>
+<main>
+<nav class="ul-crumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Umiushi Lab</a></li><li><a href="../../shisa/">Noremamo</a></li><li aria-current="page">EC-CUBE system error</li></ol></nav>
+<h1>EC-CUBE &quot;System Error&quot; (システムエラーが発生しました。): How to Find the Cause and Fix It</h1>
+<p>The screen that says "システムエラーが発生しました。大変お手数ですが、サイト管理者までご連絡ください。" ("A system error has occurred. Please contact the site administrator.") does not show the cause. The cause is recorded in a log on the server. Try opening the admin screen, then go to the section that matches.</p>
+<ul>
+<li><a href="#admin-ok">When you can get into the admin screen</a>: a shop page or part of the admin screen shows the error</li>
+<li><a href="#admin-ng">When you can't get into the admin screen either</a>: the login screen is also blank or shows an error</li>
+</ul>
+<p>This page is a translation of our Japanese article. We checked the facts on December 31, 2026, against the source code of EC-CUBE 2.x, 3.0 and 4.x and on a test shop (EC-CUBE 4.3.1-p1, PHP 8.3). EC-CUBE's admin screen is in Japanese, so menu names are given in Japanese with an English gloss.</p>
+<h2 id="admin-ok">When you can get into the admin screen</h2>
+<h3>1. Open the log in the admin screen</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="When you can get into the admin screen"><table>
+<thead>
+<tr>
+<th scope="col">EC-CUBE</th>
+<th scope="col">Where to open</th>
+<th scope="col">File to choose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">4.x</th>
+<td>設定 → システム設定 → ログ表示 (Settings → System → Log viewer)</td>
+<td><code>site-2026-12-31.log</code> (the day of the error)</td>
+</tr>
+<tr>
+<th scope="row">3.0</th>
+<td>設定 → システム情報設定 → EC-CUBE ログ表示 (Settings → System information → EC-CUBE log viewer)</td>
+<td><code>site_2026-12-31.log</code> (the day of the error)</td>
+</tr>
+<tr>
+<th scope="row">2.x</th>
+<td>システム設定 → EC-CUBE ログ表示 (System → EC-CUBE log viewer)</td>
+<td>The error log file</td>
+</tr>
+</tbody>
+</table></div>
+<p>In 4.x, the log viewer stays empty when you first open it. Choose a file and press 読み込む (Load), and the lines appear from the newest.</p>
+<h3>2. Read the error line</h3>
+<p>In 4.x, look for "システムエラーが発生しました。" near the time the error appeared.</p>
+<pre><code>[2026-12-31T07:20:19.714992+09:00] front.ERROR … システムエラーが発生しました。
+[&quot;Call to a member function getName() on null&quot;,
+&quot;/(path to the shop)/app/Customize/Controller/BadController.php&quot;,8, …
+</code></pre>
+<p>Read three things. The first quoted text is what happened, the next is the file path, and the number after it is the line number. In the example above, a customization stopped at line 8.</p>
+<p>The file path tells you whom to ask.</p>
+<ul>
+<li><code>app/Customize/</code> or <code>app/template/</code>: the shop's own customization. Ask the agency that built it.</li>
+<li><code>app/Plugin/(name)/</code>: the plugin with that name. Ask the plugin's author.</li>
+<li><code>src/</code> or <code>vendor/</code>: EC-CUBE itself or a library. The cause may be elsewhere, so look further along the same line for <code>app/Plugin/</code> or <code>app/Customize/</code>.</li>
+</ul>
+<h3>3. Decide the fix from the words in the log (4.x)</h3>
+<table>
+<thead>
+<tr>
+<th>Words in the log</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Class "Plugin\…" not found</code></td>
+<td>A plugin's files are gone but an old cache remains</td>
+<td>Clear the cache (step 4 below)</td>
+</tr>
+<tr>
+<td><code>Unknown column</code><br><code>no such column</code></td>
+<td>The database lacks a column the program uses. This happens partway through a version upgrade or a plugin update</td>
+<td>For an upgrade, check that the schema update and the migration were both run. Official <a href="https://doc4.ec-cube.net/update43x">upgrade steps for 4.3 (Japanese)</a></td>
+</tr>
+<tr>
+<td><code>….twig</code> and<br><code>Unexpected token</code></td>
+<td>A mistake in a Twig template</td>
+<td>Put the line named in the log back to what it was before the edit</td>
+</tr>
+<tr>
+<td><code>Call to a member function … on null</code></td>
+<td>The program went on without data it expected. A bug in a customization or plugin</td>
+<td>From the file path, tell the author, including the line number</td>
+</tr>
+</tbody>
+</table>
+<h3>4. Right after installing a plugin, clear the cache</h3>
+<p>Clear the cache under コンテンツ管理 → キャッシュ管理 (Content → Cache) in 4.x and 3.0. If the error remains, disable the plugin you installed in the plugin list.</p>
+<p>Next time, switch on maintenance mode under コンテンツ管理 → メンテナンス管理 (Content → Maintenance) before installing (4.x).</p>
+<h2 id="admin-ng">When you can't get into the admin screen either</h2>
+<p>This is when the login screen is blank, shows "システムエラーが発生しました。", or the server returns a 500 error. From here you need your hosting company's file manager, or FTP. If you have never used them, ask your agency with the <a href="#send">message you can send as it is</a> below.</p>
+<h3>1. Open the log on the server</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="When you can&#x27;t get into the admin screen either"><table>
+<thead>
+<tr>
+<th scope="col">EC-CUBE</th>
+<th scope="col">Log file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">4.x</th>
+<td><code>var/log/prod/site-2026-12-31.log</code> (one per day)</td>
+</tr>
+<tr>
+<th scope="row">3.0</th>
+<td><code>app/log/site_2026-12-31.log</code> (one per day)</td>
+</tr>
+<tr>
+<th scope="row">2.x</th>
+<td><code>data/logs/error.log</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>In 4.x, look for a line with "システムエラーが発生しました。" or "CRITICAL". Read it the same way as in step 2 of <a href="#admin-ok">When you can get into the admin screen</a>.</p>
+<p>If there is no such line, EC-CUBE may be stopping before it starts. Look at the error log in your hosting company's control panel.</p>
+<h3>2. Decide the fix from the words in the log (4.x)</h3>
+<table>
+<thead>
+<tr>
+<th>Words in the log</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Parse error</code></td>
+<td>A mistake in the code. This happens right after a customization or plugin file was replaced</td>
+<td>Put the file named in the log back to the previous one</td>
+</tr>
+<tr>
+<td><code>Unable to create the</code> … <code>directory</code></td>
+<td><code>var/cache</code> is not writable</td>
+<td>Fix the owner and write permission of <code>var</code>. Official <a href="https://doc4.ec-cube.net/quickstart/permission">permission settings (Japanese)</a></td>
+</tr>
+<tr>
+<td><code>Connection refused</code><br><code>Access denied</code></td>
+<td>The database cannot be reached</td>
+<td>Check your hosting company's incident notices. Then check <code>DATABASE_URL</code> in <code>.env</code></td>
+</tr>
+</tbody>
+</table>
+<h3>3. Right after installing a plugin, clear the cache (4.x)</h3>
+<p>Delete the folders inside <code>var/cache/</code>. They are rebuilt the next time a page is opened. Do not delete <code>var</code> as a whole.</p>
+<p>If the shop still does not open, disable the plugin you installed. Log in to the server over SSH and run this command in the EC-CUBE directory.</p>
+<pre><code>bin/console eccube:plugin:disable --code=(plugin code)
+</code></pre>
+<p>Source: <a href="https://doc4.ec-cube.net/plugin_error">EC-CUBE 4 developer documentation, plugin errors (Japanese)</a></p>
+<h2>What not to do on a live shop</h2>
+<ul>
+<li><strong>Setting <code>APP_DEBUG=1</code> in <code>.env</code>.</strong> The screen shows the cause in detail, but visitors see it too. The official documentation also says to always turn it off on a public site.</li>
+<li><strong>Pasting the log as it is somewhere public.</strong> It contains visitors' IP addresses and more. When you ask a question, copy only what happened, the file path and the line number.</li>
+</ul>
+<p>If the error appeared during checkout, compare the order list with your payment provider's dashboard, and check for orders where only the payment went through.</p>
+<p>Source: <a href="https://doc4.ec-cube.net/debug_mode">EC-CUBE 4 developer documentation, debug mode (Japanese)</a></p>
+<h2 id="send">A message you can send as it is to your agency or the plugin author</h2>
+<pre><code>EC-CUBE shows &quot;システムエラーが発生しました。&quot; (system error). Please find the cause.
+Page where it appears: (URL)
+Admin screen: (can log in / blank or error, cannot log in)
+First noticed: (date and time)
+When it appears: (always / only when logged in / only at checkout)
+Changed just before: (plugin, template, PHP version, server / nothing)
+EC-CUBE and PHP versions: (if known)
+Log line: (what happened, file path, line number, if known)
+</code></pre>
+<p>If you changed the PHP version just before the error, first check <a href="../ec-cube-php/">EC-CUBE and PHP version compatibility</a> to see whether your EC-CUBE runs on that PHP.</p>
+<h2>FAQ</h2>
+<p class="qa"><strong>Where is the EC-CUBE system error log?</strong><br>In EC-CUBE 4.x it is site-(date).log in var/log/prod/, in 3.0 it is site_(date).log in app/log/, and in 2.x it is data/logs/error.log. In the admin screen, you can read it in the log viewer under the system settings.</p>
+<p class="qa"><strong>Is it safe to delete the cache?</strong><br>In 4.x, the contents of var/cache are rebuilt the next time a page is opened. They hold no product or order data. Delete only what is inside var/cache, and do not delete var as a whole. Logs and sessions are also inside var.</p>
+<p class="qa"><strong>Is "システムエラーが発生しました。" different from "ページがみつかりません。"?</strong><br>Yes. "ページがみつかりません。" (page not found) appears for a wrong URL or a missing page (404), and "アクセスできません。" (access denied) appears when you lack permission (403). "システムエラーが発生しました。" appears when the program stopped partway (500).</p>
+<h2>When the log doesn't tell you the cause</h2>
+<p>Umiushi Lab's "Noremamo" is a plugin you use from the EC-CUBE admin screen (3.0 and 4.0 to 4.3). In the paid check, an AI reads the system error log and looks for the cause. If the cause is in a customization, it prepares a fix and applies it after you approve. The free quick check does not read logs. The plugin and its pages are in Japanese.</p>
+<p>It cannot be used while the admin screen itself is blank or showing the system error.</p>
+<p class="cta"><a class="btn" href="../../../noremamo/">See Noremamo for EC-CUBE (Japanese)</a></p>
+</main>
+<footer class="ul-foot"><div class="in"><p class="row"><b>Products</b><a href="../../kasane-diary/">Kasane</a><a href="../../shisa/">Noremamo</a><a href="https://en.seaslug.world/">SEASLUG.WORLD</a></p><p class="row"><a href="../../#guides">Guides</a><a href="../../#company">Company</a></p><p class="row"><a href="../../../tokushoho.html">Legal notice (Japanese)</a><a href="../../../noremamo/terms.html">Terms of service (Japanese)</a></p><p class="copy">© 2027 Umiushi Lab LLC</p></div></footer>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YYZQDTEPR0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YYZQDTEPR0');</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8e368a03b62f48a98ec3d3205e06c11d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

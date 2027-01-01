@@ -1,0 +1,259 @@
+<!doctype html>
+<!-- content/en/noremamo/ec-cube-php.md から tools/build-pages.py が作る。このファイルを手で直さない(直すのは content/en/noremamo/ec-cube-php.md と parts/) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EC-CUBE and PHP Version Compatibility (3.0, 4.0 to 4.3) | Checking for the PHP2Shell Fix | Umiushi Lab</title>
+<meta name="description" content="Which PHP versions each EC-CUBE release runs on. EC-CUBE 4.3 runs on PHP 8.1 to 8.3, 4.2 on 7.4 to 8.1, and 3.0 on 5.3.9 to 7.1. Also how to check whether the fix for the PHP vulnerability PHP2Shell has reached your shop&#x27;s server.">
+<meta property="og:title" content="EC-CUBE and PHP Version Compatibility (3.0, 4.0 to 4.3)">
+<meta property="og:description" content="Which PHP versions each EC-CUBE release runs on. EC-CUBE 4.3 runs on PHP 8.1 to 8.3, 4.2 on 7.4 to 8.1, and 3.0 on 5.3.9 to 7.1. Also how to check whether the fix for the PHP vulnerability PHP2Shell has reached your shop&#x27;s server.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://umiushi-lab.com/en/noremamo/ec-cube-php/">
+<meta property="og:site_name" content="Umiushi Lab">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://umiushi-lab.com/noremamo/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://umiushi-lab.com/en/noremamo/ec-cube-php/">
+<link rel="alternate" type="text/markdown" href="https://umiushi-lab.com/en/noremamo/ec-cube-php.md">
+<link rel="alternate" hreflang="ja" href="https://umiushi-lab.com/noremamo/ec-cube-php/">
+<link rel="alternate" hreflang="en" href="https://umiushi-lab.com/en/noremamo/ec-cube-php/">
+<link rel="alternate" hreflang="x-default" href="https://umiushi-lab.com/en/noremamo/ec-cube-php/">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "EC-CUBE and PHP version compatibility (3.0, 4.0 to 4.3), and how to check for the PHP2Shell fix",
+   "description": "Which PHP versions each EC-CUBE release runs on. EC-CUBE 4.3 runs on PHP 8.1 to 8.3, 4.2 on 7.4 to 8.1, and 3.0 on 5.3.9 to 7.1. Also how to check whether the fix for the PHP vulnerability PHP2Shell has reached your shop's server.",
+   "inLanguage": "en",
+   "datePublished": "2027-01-01",
+   "dateModified": "2027-01-01",
+   "mainEntityOfPage": "https://umiushi-lab.com/en/noremamo/ec-cube-php/",
+   "image": "https://umiushi-lab.com/noremamo/og.png",
+   "author": {
+    "@type": "Organization",
+    "@id": "https://umiushi-lab.com/#organization",
+    "name": "Umiushi Lab LLC",
+    "url": "https://umiushi-lab.com/en/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://umiushi-lab.com/#organization",
+    "name": "Umiushi Lab LLC",
+    "url": "https://umiushi-lab.com/en/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Which PHP versions does EC-CUBE 4.3 support?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "EC-CUBE 4.3 supports PHP 8.1 to 8.3."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which PHP versions does EC-CUBE 3.0 support?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "EC-CUBE 3.0 supports PHP 5.3.9 to 7.1. Support for all of these PHP versions has ended."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which PHP versions does EC-CUBE 4.2 support?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "EC-CUBE 4.2 supports PHP 7.4 to 8.1. PHP 8.2 and 8.3 are supported by EC-CUBE 4.3."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does PHP 8.1 or earlier get the PHP2Shell fix?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It depends on the server. For PHP 7.4, 8.0 and 8.1, the PHP development team provides the source of the fix on GitHub, and each hosting company or OS distributor decides whether to apply it. Some companies also applied fixes of their own to PHP 7.3 down to 5. The version number does not change, so read your hosting company's announcements. This is a special case for PHP2Shell only."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I tell from the PHP version number whether the fix is in?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "If the number is 8.2.35, 8.3.36, 8.4.27 or 8.5.12 or later, the fix is in. With an earlier number, the number alone cannot tell you either way, because many hosting companies apply fixes without changing it (this is also true for supported versions, 8.2 and later). Read the hosting company's announcements or ask them."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Umiushi Lab",
+     "item": "https://umiushi-lab.com/en/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Noremamo",
+     "item": "https://umiushi-lab.com/en/shisa/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "EC-CUBE and PHP versions",
+     "item": "https://umiushi-lab.com/en/noremamo/ec-cube-php/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="icon" href="../../../favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../../../assets/chrome.css?v=20270101g">
+<link rel="stylesheet" href="../../../assets/doc.css?v=20270101g">
+</head>
+<body class="doc">
+<header class="ul-head"><div class="in"><div class="where"><a href="../../"><img src="../../../apple-touch-icon.png" alt="" width="28" height="28">Umiushi Lab</a><span class="sep" aria-hidden="true">›</span><a href="../../shisa/">Noremamo</a></div><nav aria-label="Site"><a href="../../#products">Products</a><a href="../../#guides">Guides</a><a href="../../#company">Company</a><a href="../../../noremamo/ec-cube-php/" hreflang="ja" lang="ja">日本語</a></nav></div></header>
+<main>
+<nav class="ul-crumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Umiushi Lab</a></li><li><a href="../../shisa/">Noremamo</a></li><li aria-current="page">EC-CUBE and PHP versions</li></ol></nav>
+<h1>EC-CUBE and PHP Version Compatibility</h1>
+<p>Each EC-CUBE release runs on a fixed range of PHP versions. Find your shop's row in the table below. The same table shows how to check whether the fix for the PHP vulnerability "PHP2Shell" is in place.</p>
+<p>This page is a translation of our Japanese article. The facts were checked against the sources below on November 15, 2026, and the 3.0 row was added on December 30, 2026. Most sources, and the hosting companies named here, are Japanese.</p>
+<h2>PHP versions for each EC-CUBE release</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="PHP versions for each EC-CUBE release"><table>
+<thead>
+<tr>
+<th scope="col">EC-CUBE</th>
+<th scope="col">PHP it runs on</th>
+<th scope="col">How to check for PHP2Shell</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">4.3</th>
+<td>8.1 to 8.3</td>
+<td>If the version is 8.2.35 or 8.3.36 or later, the fix is in. For earlier numbers, same as the rows below</td>
+</tr>
+<tr>
+<th scope="row">4.2</th>
+<td>7.4 to 8.1</td>
+<td>Check whether your hosting company applied the fix</td>
+</tr>
+<tr>
+<th scope="row">4.1 and 4.0</th>
+<td>7.3 to 7.4<br>(4.0.0 to 4.0.1: 7.1 to 7.2; 4.0.2 to 4.0.3: 7.1 to 7.3; from 4.0.4: 7.1 to 7.4)</td>
+<td>Check whether your hosting company applied the fix</td>
+</tr>
+<tr>
+<th scope="row">3.0</th>
+<td>5.3.9 to 7.1</td>
+<td>Check whether your hosting company applied the fix</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sources: <a href="https://doc4.ec-cube.net/quickstart/requirement">EC-CUBE 4 developer documentation, system requirements (Japanese)</a>, <a href="https://doc.ec-cube.net/quickstart_requirement">EC-CUBE 3.0 developer documentation, system requirements (Japanese)</a></p>
+<h2>Fixed versions of PHP for PHP2Shell</h2>
+<p>The PHP vulnerability "PHP2Shell" was handled as a special case. Fixes were also made for old versions back to PHP 5, whose support has ended, and most Japanese shared hosting companies have finished applying them. Whether the fix reached the PHP used by a shop on EC-CUBE 4.2, 4.1, 4.0 or 3.0 depends on the server. Read your hosting company's announcements to find out.</p>
+<p>This applies to PHP2Shell only. PHP versions whose support has ended do not normally receive new fixes. This page explains how to check whether the PHP2Shell fix has reached your shop, and how to move to a newer PHP afterward.</p>
+<p>PHP2Shell (CVE-2026-109618 / CVE-2026-109619) is a vulnerability in PHP itself, published on October 21, 2026. It can let someone outside run programs on the server without logging in.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Fixed versions of PHP for PHP2Shell"><table>
+<thead>
+<tr>
+<th scope="col">PHP</th>
+<th scope="col">Version with the fix</th>
+<th scope="col">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">8.5</th>
+<td>8.5.12 or later</td>
+<td></td>
+</tr>
+<tr>
+<th scope="row">8.4</th>
+<td>8.4.27 or later</td>
+<td></td>
+</tr>
+<tr>
+<th scope="row">8.3</th>
+<td>8.3.36 or later</td>
+<td>EC-CUBE 4.3 runs on it</td>
+</tr>
+<tr>
+<th scope="row">8.2</th>
+<td>8.2.35 or later</td>
+<td>EC-CUBE 4.3 runs on it. Support for PHP 8.2 ends on December 31, 2026</td>
+</tr>
+<tr>
+<th scope="row">8.1, 8.0, 7.4</th>
+<td>Fixed (the version number does not change)</td>
+<td>Support has ended. As a special case, the PHP development team provides the source of the fix on GitHub, and hosting companies and OS distributors apply it. EC-CUBE 4.2, 4.1 and 4.0 run on these</td>
+</tr>
+<tr>
+<th scope="row">7.3 down to 5</th>
+<td>Fixed (the version number does not change)</td>
+<td>Support has ended. This time, shared hosting companies applied fixes themselves. For example, Xserver announced that it applied the fix to PHP 5.1 to 8.1. EC-CUBE 3.0 (5.3.9 to 7.1) and part of 4.1 and 4.0 run on these</td>
+</tr>
+</tbody>
+</table></div>
+<p>The numbers in the table are the fixed versions released by the PHP development team. Even with an earlier number, a hosting company or OS distributor may have applied the fix without changing the number.</p>
+<p>According to IPA (Japan's Information-technology Promotion Agency), this vulnerability was added to the US CISA list of known exploited vulnerabilities on October 26, 2026. IPA says it knows of no cases of damage in Japan (as of its update on November 2, 2026).</p>
+<p>Sources: <a href="https://www.php.net/archive/2026.php">PHP news archive (2026)</a>, <a href="https://www.ipa.go.jp/security/security-alert/2026/alert20261022.html">IPA security alert (Japanese)</a></p>
+<h2>Putting the two tables together</h2>
+<ul>
+<li><strong>EC-CUBE 4.3 on PHP 8.2 or 8.3</strong>: If PHP is 8.2.35 or 8.3.36 or later, the fix is in. Even with an earlier number, the hosting company may have applied the fix without changing the number. In that case, follow steps 1 to 5 below.</li>
+<li><strong>EC-CUBE 4.3 on PHP 8.1</strong>: You can switch PHP to 8.2 or 8.3. Before switching, check that your installed plugins run on that PHP.</li>
+<li><strong>EC-CUBE 4.2, 4.1, 4.0 or 3.0</strong>: Whether the fix reached PHP 5.3 to 8.1 depends on the server. Read your hosting company's announcements, following steps 1 to 5 below.</li>
+</ul>
+<h2>What to check when your number is earlier than the fixed version</h2>
+<p><strong>1. Don't decide by the PHP version number.</strong> A fix applied by a hosting company may not show in the number. This is true for supported versions (8.2 and later) as well. For example, PHP on ConoHa WING stayed at 7.4.33, 8.0.30, 8.1.34, 8.2.34 and 8.3.35. All of them had been rebuilt on the night of October 21, 2026 (we checked this on a server we rent, on November 15, 2026). Xserver announced that it applied the fix to PHP 5.1 to 8.1 and did not change the version shown.</p>
+<p>You can see when PHP was built under "Build Date" in phpinfo. If the date is before the publication date (October 21, 2026), PHP has not been rebuilt yet. If it is later, PHP has been rebuilt, but that alone does not prove the fix is in, so confirm with step 2 or 3.</p>
+<p><strong>2. On shared hosting, read the hosting company's announcements.</strong> An announcement about the PHP vulnerability says which versions received the fix. Many Japanese companies announced, between October 22 and 26, 2026, that they had finished applying fixes back to PHP 5. See whether the PHP your shop uses is included.</p>
+<p><strong>3. On a VPS or cloud server, update it yourself.</strong> Updating PHP is the customer's job. You, or the company that manages the server for you, install the update from the OS distributor (Ubuntu, AlmaLinux and so on).</p>
+<p><strong>4. If you can't find an announcement, ask.</strong> Here is a message you can send as it is.</p>
+<pre><code>I have a question about the PHP vulnerability CVE-2026-109618 / CVE-2026-109619 (PHP2Shell).
+The PHP version on my server is (version).
+Have the fixes for these two CVEs been applied to this PHP?
+If yes, when were they applied?
+If no, when do you plan to apply them?
+</code></pre>
+<p><strong>5. What to do until the fix arrives.</strong> The official PHP announcement lists settings such as <code>session.upload_progress.enabled=0</code> followed by a PHP restart. It says these go in php.ini or the server configuration, and do not work through <code>ini_set()</code> or <code>.user.ini</code>. It also says they reduce the risk and do not replace the fix.</p>
+<p>Sources: <a href="https://www.xserver.ne.jp/php_vulnerability.php">Xserver, about the PHP vulnerability (Japanese)</a>, <a href="https://www.php.net/archive/2026.php">PHP news archive (2026)</a></p>
+<h2>After PHP2Shell: what to do about unsupported PHP</h2>
+<p>Support for PHP 8.1 and earlier has ended. PHP2Shell received fixes as a special case, but the next vulnerability may not. To move to a supported PHP (8.2 or later), upgrade EC-CUBE to 4.3.</p>
+<p>An upgrade across release lines, such as 4.2 to 4.3, means checking one by one that your customizations and installed plugins run on the new line.</p>
+<p>First, use steps 1 to 5 above to confirm that your current PHP is safe. Next, update to the latest patch release in the same line (for example, 4.2.1 to 4.2.3). Then plan the move to 4.3.</p>
+<h2>FAQ</h2>
+<p class="qa"><strong>Which PHP versions does EC-CUBE 4.3 support?</strong><br>EC-CUBE 4.3 supports PHP 8.1 to 8.3.</p>
+<p class="qa"><strong>Which PHP versions does EC-CUBE 3.0 support?</strong><br>EC-CUBE 3.0 supports PHP 5.3.9 to 7.1. Support for all of these PHP versions has ended.</p>
+<p class="qa"><strong>Which PHP versions does EC-CUBE 4.2 support?</strong><br>EC-CUBE 4.2 supports PHP 7.4 to 8.1. PHP 8.2 and 8.3 are supported by EC-CUBE 4.3.</p>
+<p class="qa"><strong>Does PHP 8.1 or earlier get the PHP2Shell fix?</strong><br>It depends on the server. For PHP 7.4, 8.0 and 8.1, the PHP development team provides the source of the fix on GitHub, and each hosting company or OS distributor decides whether to apply it. Some companies also applied fixes of their own to PHP 7.3 down to 5. The version number does not change, so read your hosting company's announcements. This is a special case for PHP2Shell only.</p>
+<p class="qa"><strong>Can I tell from the PHP version number whether the fix is in?</strong><br>If the number is 8.2.35, 8.3.36, 8.4.27 or 8.5.12 or later, the fix is in. With an earlier number, the number alone cannot tell you either way, because many hosting companies apply fixes without changing it (this is also true for supported versions, 8.2 and later). Read the hosting company's announcements or ask them.</p>
+<h2>Checking your own shop with a plugin</h2>
+<p>Umiushi Lab's plugin "Noremamo" for EC-CUBE (4.0 to 4.3) does these checks inside your shop. The plugin and its pages are in Japanese.</p>
+<ul>
+<li>Free quick check: confirms that EC-CUBE itself and your plugins are at versions that include the official fixes. It also lists PHP's end-of-support date and the plugins that would stop working after a PHP upgrade.</li>
+<li>Paid check and fix: instead of deciding by the PHP number, it reads the distributor's records and PHP's build date to tell whether the fix is in. The report includes a message to send to your hosting company.</li>
+</ul>
+<p class="cta"><a class="btn" href="../../../noremamo/#php2shell">See Noremamo for EC-CUBE (Japanese)</a></p>
+</main>
+<footer class="ul-foot"><div class="in"><p class="row"><b>Products</b><a href="../../kasane-diary/">Kasane</a><a href="../../shisa/">Noremamo</a><a href="https://en.seaslug.world/">SEASLUG.WORLD</a></p><p class="row"><a href="../../#guides">Guides</a><a href="../../#company">Company</a></p><p class="row"><a href="../../../tokushoho.html">Legal notice (Japanese)</a><a href="../../../noremamo/terms.html">Terms of service (Japanese)</a></p><p class="copy">© 2027 Umiushi Lab LLC</p></div></footer>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YYZQDTEPR0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YYZQDTEPR0');</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8e368a03b62f48a98ec3d3205e06c11d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
