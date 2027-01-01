@@ -6,6 +6,7 @@
 - サイトの全ページに、全ページで書かないと決めた言い方(site.never)が残っていないか(外すページは site.skip)
 - 日本語のページに、英語のページへ飛ぶリンク(site.never_href)が無いか
 - sitemap.xml に載っている日本語のページに、ほかのページからの入口(リンク)が 1 本以上あるか
+- 頭・パンくず・足が、parts/ の型から作ったものと同じか(tools/build-parts.py の作り直し忘れ)。型を使うページに、手書きの頭や足が無いか
 - のれまもの値段として、正本に無い金額が書かれていないか
 - noremamo/ のページが、いまの原稿と正本から作ったものと同じか(作り直し忘れ)
 直すのは正本か、そのファイル。使い方: python3 tools/check-facts.py
@@ -35,6 +36,10 @@ TARGETS = [
     ("index.html", 'id="security"', False, ()),
 ]
 # WordPress のページ(noremamo/wordpress/)と英語のページ(en/shisa/)は、まだ見ていない(本人 2026-12-14: WordPress は当面そのまま)
+
+
+# 頭・パンくず・足を parts/ の型から作ると決めたページ(2027-01-01 はかさね日記の 4 枚から。型に移したら、ここに足す)
+KATA = ["kasane-diary/index.html", "kasane-diary/photo-storage/index.html", "kasane-diary/privacy.html", "kasane-diary/delete.html"]
 
 
 def part(text: str, start):
@@ -119,6 +124,23 @@ def main() -> int:
                 if n["text"] in h:
                     bad.append(f"{name}: リンク先「{h}」。{n['why']}")
     bad += orphans()
+    # 頭・パンくず・足は parts/ の 1 つの型から(2027-01-01)。ページの側で手を入れたら、ここで落ちる
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("build_parts", ROOT / "tools" / "build-parts.py")
+    bp = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bp)
+    for p in bp.pages():
+        name = p.relative_to(ROOT).as_posix()
+        now = p.read_text(encoding="utf-8")
+        if bp.build(p) != now:
+            bad.append(f"{name}: 頭・パンくず・足が parts/ の型と違う。python3 tools/build-parts.py を回して git add する(直すのは parts/ の中)")
+        outside = bp.MARK.sub("", now)
+        for tag in ("<header", "<footer", 'class="crumbs"'):
+            if tag in outside:
+                bad.append(f"{name}: 型の外に手書きの「{tag}」がある。頭・パンくず・足は parts/ から入れる")
+    for name in KATA:
+        if "<!-- part:" not in (ROOT / name).read_text(encoding="utf-8"):
+            bad.append(f"{name}: 頭と足の印(<!-- part:… -->)が無い。このページは parts/ の型から作る")
     before = {p: p.read_bytes() for p in (ROOT / "noremamo").rglob("index.html")}
     subprocess.run([sys.executable, str(ROOT / "tools" / "build-noremamo.py")], check=True, capture_output=True)
     for p, old in before.items():

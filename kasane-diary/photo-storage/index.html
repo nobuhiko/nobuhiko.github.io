@@ -71,29 +71,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="../../assets/site.css?v=20261110">
+<link rel="stylesheet" href="../../assets/kasane.css?v=20270101">
 <style>
-/* 地と字は、かさね日記の紹介ページと同じ(白い地に墨の字。飾りの色は置かない) */
-body.doc { --bg:#fff; --ink:#15181c; --mute:#4b5259; --faint:#6a727a; --glass:#fff; --glass-line:#dfe3e6; --nav:#fff; background:#fff; font-family:"Zen Kaku Gothic New", "Hiragino Sans", sans-serif; font-weight:500; }
-body.doc :focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
-body.doc .nav { position:static; border:0; backdrop-filter:none; -webkit-backdrop-filter:none; }
-body.doc .pill { border:0; padding:0; background:none; gap:20px; }
-body.doc .pill a { padding:6px 0; color:var(--ink); }
-body.doc .nav-in, body.doc main, body.doc footer.site .wrap { max-width:808px; }
-main.wrap { padding-top:40px; }
-.crumbs ol { display:flex; flex-wrap:wrap; margin:0 0 20px; padding:0; list-style:none; font-size:14px; line-height:1.7; color:var(--mute); }
-.crumbs li + li::before { content:"›"; margin:0 .6em; }
-.crumbs a { text-underline-offset:3px; }
-main .asof { margin:0 0 32px; font-size:15px; color:var(--mute); }
+/* 地・字・頭・足・見出し・本文は assets/kasane.css(かさね日記の全ページで共通)。ここは、この記事だけの形(アプリの紹介の枠と表) */
 .app { display:grid; grid-template-columns:minmax(0,1fr) 200px; gap:40px; align-items:center; }
 .app img { width:100%; height:auto; border-radius:24px; box-shadow:0 0 0 1px var(--glass-line); }
-body.doc .btn { background:var(--ink); color:#fff; border-radius:12px; box-shadow:none; font-size:16px; padding:14px 22px; }
-body.doc .btn:hover { transform:none; background:#000; }
 main h1 span { display:block; }
 main h1 span + span { margin-top:6px; font-size:.72em; }
-main h1 { margin:0 0 16px; font-size:clamp(28px,4.6vw,38px); font-weight:900; line-height:1.35; letter-spacing:-.02em; font-feature-settings:"palt"; }
-main h2 { margin:64px 0 20px; font-size:clamp(22px,3vw,28px); font-weight:900; line-height:1.45; letter-spacing:-.01em; font-feature-settings:"palt"; }
-main p { margin:0 0 1.2em; font-size:17px; line-height:1.95; }
-main p a, .src a { text-underline-offset:4px; }
 .scroll { overflow-x:auto; margin:0 0 28px; }
 .scroll table { width:100%; border-collapse:collapse; font-size:15px; line-height:1.65; }
 .scroll th, .scroll td { padding:14px 16px 14px 0; border-bottom:1px solid var(--glass-line); text-align:left; vertical-align:top; }
@@ -101,26 +85,27 @@ main p a, .src a { text-underline-offset:4px; }
 .scroll tbody th { font-weight:700; white-space:nowrap; }
 .scroll .cmp { table-layout:fixed; } .scroll .cmp thead td { width:9.2em; }
 .scroll .price td { font-variant-numeric:tabular-nums; }
-.src { margin:0; padding-left:1.2em; font-size:15px; line-height:1.9; } .src li { margin-bottom:8px; }
+body.kasane.doc main .src { max-width:none; } body.kasane.doc main .src li { margin-bottom:8px; font-size:15px; line-height:1.9; }
 @media (max-width:700px) {
-  main.wrap { padding-top:20px; }
-  main h2 { margin-top:48px; }
   .app { grid-template-columns:minmax(0,1fr) 120px; gap:20px; align-items:start; } .app img { border-radius:16px; }
-  main p { font-size:16px; }
   .scroll table { font-size:14px; } .scroll th, .scroll td { padding:10px 12px 10px 0; }
   .scroll .cmp tbody th, .scroll .cmp thead td { position:sticky; left:0; background:#fff; white-space:normal; } .scroll .cmp thead td { width:6.4em; } .scroll .cmp { width:680px; }
 }
 </style>
 </head>
-<body class="light doc">
+<body class="light kasane doc">
+<!-- part:kasane-header -->
 <header class="nav">
   <div class="nav-in">
     <a class="brand" href="../"><img src="../img/icon.png" alt="">かさね日記</a>
     <nav class="pill"><a href="../../">うみうしラボ</a></nav>
   </div>
 </header>
+<!-- /part -->
 <main class="wrap">
-  <nav class="crumbs" aria-label="パンくずリスト"><ol><li><a href="../../">うみうしラボ</a></li><li><a href="../">かさね日記</a></li><li aria-current="page">写真クラウドの比較</li></ol></nav>
+  <!-- part:kasane-crumbs title=写真クラウドの比較 -->
+<nav class="crumbs" aria-label="パンくず"><ol><li><a href="../../">うみうしラボ</a></li><li><a href="../">かさね日記</a></li><li aria-current="page">写真クラウドの比較</li></ol></nav>
+<!-- /part -->
   <h1><span>Googleフォト・iCloud・Amazonフォトの比較</span> <span>写真の保存先はどれがいい?</span></h1>
   <p class="asof">値段と仕様は、<time datetime="2026-12-31">2026年12月31日</time>に各社の公式ページとApp Storeで確かめました。</p>
   <p>動画をたくさん撮る人と、Androidの人には、Googleフォトが合います。2TBで比べると月1,450円で、3社の中でいちばん安く使えます。</p>
@@ -189,7 +174,9 @@ main p a, .src a { text-underline-offset:4px; }
     <li>Amazon: <a href="https://apps.apple.com/jp/app/amazon-photos/id621574163">Amazon Photosの値段(App Store)</a>、<a href="https://www.amazon.co.jp/gp/help/customer/display.html?nodeId=GC4942XQ5M2T7HGF">使える容量</a>、<a href="https://www.amazon.co.jp/gp/help/customer/display.html?nodeId=G34EUPKVMYFW8N2U">プライム会費</a>、<a href="https://www.amazon.co.jp/gp/help/customer/display.html?nodeId=GGU2SU8Y22DZYRMQ">対応するファイルの形式</a>、<a href="https://www.amazon.co.jp/gp/help/customer/display.html?nodeId=GLSS4222BAQWWB3S">ファミリーフォルダ</a>、<a href="https://www.amazon.co.jp/b?ie=UTF8&amp;node=5262648051">動画の時間の目安</a></li>
   </ul>
 </main>
-<footer class="site"><div class="wrap"><span>© 2026 合同会社うみうしラボ</span><span><a href="../">かさね日記</a> · <a href="../../">うみうしラボのプロダクト</a></span></div></footer>
+<!-- part:kasane-footer -->
+<footer class="site"><div class="wrap"><span>© 2027 合同会社うみうしラボ</span><span><a href="../">かさね日記</a> · <a href="../privacy.html">プライバシーポリシー</a> · <a href="../delete.html">データの削除について</a> · <a href="../../">うみうしラボのプロダクト</a></span></div></footer>
+<!-- /part -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YYZQDTEPR0"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YYZQDTEPR0');</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8e368a03b62f48a98ec3d3205e06c11d"}'></script><!-- End Cloudflare Web Analytics -->
