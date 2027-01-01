@@ -43,7 +43,7 @@ TARGETS = [
 # 手書きの HTML のまま、頭・パンくず・足だけを parts/ の型から入れるページ(紹介ページなど)。読むページ(記事・規約)は content/ の Markdown から丸ごと作るので、ここには入れない
 KATA = ["index.html", "kasane-diary/index.html", "tabiehon/index.html", "ec-cube/index.html", "ec-cube/aio/index.html", "ec-cube/ai-assistant/index.html",
         "ec-cube/accounting-link/index.html", "ec-cube/guest/index.html", "ec-cube/refund-request/index.html",
-        "en/index.html", "en/kasane-diary/index.html", "en/shisa/index.html"]
+        "en/index.html", "en/kasane-diary/index.html", "en/shisa/index.html", "404.html"]
 
 
 def part(text: str, start):
