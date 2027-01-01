@@ -7,6 +7,7 @@
 - 日本語のページに、英語のページへ飛ぶリンク(site.never_href)が無いか
 - sitemap.xml に載っている日本語のページに、ほかのページからの入口(リンク)が 1 本以上あるか
 - 頭・パンくず・足が、parts/ の型から作ったものと同じか(tools/build-parts.py の作り直し忘れ)。型を使うページに、手書きの頭や足が無いか
+- 読むページ(記事・規約)が、content/ の Markdown から作ったものと同じか(tools/build-pages.py の作り直し忘れ、HTML の手直し)
 - のれまもの値段として、正本に無い金額が書かれていないか
 - noremamo/ のページが、いまの原稿と正本から作ったものと同じか(作り直し忘れ)
 直すのは正本か、そのファイル。使い方: python3 tools/check-facts.py
@@ -38,8 +39,8 @@ TARGETS = [
 # WordPress のページ(noremamo/wordpress/)と英語のページ(en/shisa/)の、のれまもの言い方と値段は、まだここに入れていない
 
 
-# 頭・パンくず・足を parts/ の型から作ると決めたページ(2027-01-01 はかさね日記の 4 枚から。型に移したら、ここに足す)
-KATA = ["kasane-diary/index.html", "kasane-diary/photo-storage/index.html", "kasane-diary/privacy.html", "kasane-diary/delete.html"]
+# 手書きの HTML のまま、頭・パンくず・足だけを parts/ の型から入れるページ(紹介ページなど)。読むページ(記事・規約)は content/ の Markdown から丸ごと作るので、ここには入れない
+KATA = ["kasane-diary/index.html"]
 
 
 def part(text: str, start):
@@ -141,6 +142,14 @@ def main() -> int:
     for name in KATA:
         if "<!-- part:" not in (ROOT / name).read_text(encoding="utf-8"):
             bad.append(f"{name}: 頭と足の印(<!-- part:… -->)が無い。このページは parts/ の型から作る")
+    # 読むページ(記事・規約)は content/ の Markdown から作る(2027-01-01)。HTML を手で直したら、ここで落ちる
+    spec = importlib.util.spec_from_file_location("build_pages", ROOT / "tools" / "build-pages.py")
+    pg = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(pg)
+    for src in pg.sources():
+        page, out = pg.render(src)
+        if not page.exists() or page.read_text(encoding="utf-8") != out:
+            bad.append(f"{page.relative_to(ROOT).as_posix()}: {src.relative_to(ROOT).as_posix()} から作ったものと違う。python3 tools/build-pages.py を回して git add する(直すのは content/ の Markdown)")
     before = {p: p.read_bytes() for p in (ROOT / "noremamo").rglob("index.html")}
     subprocess.run([sys.executable, str(ROOT / "tools" / "build-noremamo.py")], check=True, capture_output=True)
     for p, old in before.items():

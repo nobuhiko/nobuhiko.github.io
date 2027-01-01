@@ -1,0 +1,171 @@
+#!/usr/bin/env python3
+"""読むページ(記事・規約)を、content/ の Markdown から作る(2027-01-01)。
+
+ページ 1 枚を丸ごと HTML で書くと、直すたびに頭・足・字・題名がずれて、どこまで直すかも毎回あいまいになった
+(本人 2027-01-01「世界のウミウシは、ブログを markdown にしてビューワーで統一してるからズレない」)。
+書くのは本文だけ。頭・パンくず・足・題名まわり・構造化データは、ここ(ビューワー)が付ける。
+
+content/<どこか>.md の形:
+    ---
+    path: kasane-diary/photo-storage/index.html   出す場所(URL は変えない)
+    kind: article | page                          article は記事(公開日が要る)。page は規約など
+    product: kasane                               tools/build-parts.py の PRODUCTS の名前。無ければ会社のページ
+    title: …        sub: …(題名の 2 行目)      crumb: …(パンくずの短い名前)
+    head_title: …(<title>。無ければ title)      description: …
+    search: …(このページが答える検索の言葉)    image: …(OGP の絵)
+    published: 2026-12-31    modified: 2027-01-01  en: en/…(英語のページがあるとき)
+    ---
+    本文(Markdown)。サイトの中へのリンクは / から書く(ページからの相対の場所に直して出す)
+
+本文で使える形: 見出し(##)、段落、箇条書き、番号つき、表、リンク、強調、<time>。部品は下の BLOCKS。
+部品を足すときは、BLOCKS と assets/doc.css に足す(ページの側に HTML や CSS を書かない)。
+使い方: python3 tools/build-pages.py   (tools/check-facts.py が、作り直し忘れと手での直しを落とす)
+"""
+import html
+import importlib.util
+import json
+import re
+import sys
+from pathlib import Path
+
+import markdown
+
+ROOT = Path(__file__).resolve().parents[1]
+CONTENT = ROOT / "content"
+BASE = "https://umiushi-lab.com"
+V = "20270101d"  # CSS の版。assets/doc.css か chrome.css を変えたら進める
+_spec = importlib.util.spec_from_file_location("build_parts", ROOT / "tools" / "build-parts.py")
+bp = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(bp)
+
+# 製品ごとに、アプリの紹介の枠(:::app)に出す絵とボタン
+APP = {
+    "kasane": ("assets/kasane-today.webp", 600, 1304, "かさね日記のきょうの画面。きょうの気温と、同じくらいの気温だった日の写真、去年の同じ日の写真が並ぶ", "かさね日記を見る"),
+}
+ICON = {"kasane": "kasane-diary/img/icon.png"}
+
+
+def load(path: Path):
+    text = path.read_text(encoding="utf-8")
+    m = re.match(r"---\n(.*?)\n---\n(.*)", text, re.S)
+    if not m:
+        raise SystemExit(f"{path}: 頭の --- … --- が無い")
+    meta = dict((k.strip(), v.strip()) for k, v in (line.split(":", 1) for line in m.group(1).splitlines() if line.strip()))
+    for need in ("path", "kind", "title", "description"):
+        if not meta.get(need):
+            raise SystemExit(f"{path}: {need} が無い")
+    if meta["kind"] == "article" and not (meta.get("published") and meta.get("search")):
+        raise SystemExit(f"{path}: 記事には published と search(答える検索の言葉)が要る")
+    return meta, m.group(2)
+
+
+def block_app(page: Path, meta: dict, inner: str) -> str:
+    """:::app … ::: = 製品の紹介の枠。文は本文、絵とボタンは製品ごとに決まっている。"""
+    img, w, h, alt, label = APP[meta["product"]]
+    home = bp.rel(page, bp.PRODUCTS[meta["product"]][1])
+    return (f'<div class="app">\n<div>\n{md(inner)}\n<p><a class="btn" href="{home}">{label}</a></p>\n</div>\n'
+            f'<img src="{bp.rel(page, img)}" width="{w}" height="{h}" alt="{alt}" loading="lazy">\n</div>')
+
+
+BLOCKS = {"app": block_app}
+
+
+def md(text: str) -> str:
+    return markdown.markdown(text, extensions=["tables"], output_format="html")
+
+
+def body_html(page: Path, meta: dict, text: str) -> str:
+    parts = re.split(r"^:::(\w+)\n(.*?)\n:::$", text, flags=re.S | re.M)
+    out = []
+    for i in range(0, len(parts), 3):
+        if parts[i].strip():
+            out.append(md(parts[i]))
+        if i + 2 < len(parts):
+            out.append(BLOCKS[parts[i + 1]](page, meta, parts[i + 2]))
+    h = "\n".join(out)
+    # 表: 横に送れる枠に入れ、1 列目を行の見出しにする。左上が空の表は、1 列目が左に残る形(cmp)
+    label = ""
+
+    def table(m):
+        t = m.group(0)
+        t = re.sub(r"<th>", '<th scope="col">', t)
+        cmp_ = bool(re.search(r"<thead>\s*<tr>\s*<th scope=\"col\"></th>", t))
+        if cmp_:
+            t = re.sub(r'(<thead>\s*<tr>\s*)<th scope="col"></th>', r"\1<td></td>", t)
+        head, tail = t.split("<tbody>", 1)
+        tail = re.sub(r"(<tr>\s*)<td>(.*?)</td>", r'\1<th scope="row">\2</th>', tail, flags=re.S)
+        t = head + "<tbody>" + tail
+        return f'<div class="scroll" tabindex="0" role="region" aria-label="{html.escape(m.group("label"))}"><table{" class=\"cmp\"" if cmp_ else ""}>' + t[len("<table>"):] + "</div>"
+
+    h = re.sub(r"(?P<pre><h2>(?P<label>[^<]*)</h2>(?:(?!<h2>).)*?)(?P<t><table>.*?</table>)", lambda m: m.group("pre") + table(_T(m)), h, flags=re.S)
+    # 「確かめたページ」の下の箇条書きは、出典の一覧の形
+    h = re.sub(r"(<h2>確かめたページ</h2>(?:(?!<h2>).)*?)<ul>", r'\1<ul class="src">', h, flags=re.S)
+    # サイトの中へのリンクを、このページからの相対の場所に
+    h = re.sub(r'href="(/[^"]*)"', lambda m: f'href="{bp.rel(page, m.group(1).lstrip("/"))}"', h)
+    return h
+
+
+class _T:
+    """表の 1 つ分(見出しの文字を aria-label に渡すための入れ物)。"""
+    def __init__(self, m):
+        self.m = m
+    def group(self, k):
+        return self.m.group("t") if k == 0 else self.m.group(k)
+
+
+def render(src: Path) -> tuple:
+    meta, text = load(src)
+    page = ROOT / meta["path"]
+    prod = meta.get("product", "")
+    url = BASE + "/" + (meta["path"][: -len("index.html")] if meta["path"].endswith("index.html") else meta["path"])
+    opts = dict(([("product", prod)] if prod else []) + ([("en", bp.rel(page, meta["en"]))] if meta.get("en") else []))
+    crumb = meta.get("crumb", meta["title"])
+    crumbs = [("うみうしラボ", BASE + "/")] + ([(bp.PRODUCTS[prod][0], BASE + "/" + bp.PRODUCTS[prod][1])] if prod else []) + [(crumb, url)]
+    org = {"@type": "Organization", "@id": BASE + "/#organization", "name": "合同会社うみうしラボ", "url": BASE + "/"}
+    graph = []
+    full = meta["title"] + (" " + meta["sub"] if meta.get("sub") else "")
+    if meta["kind"] == "article":
+        art = {"@type": "Article", "headline": full, "description": meta["description"], "inLanguage": "ja",
+               "datePublished": meta["published"], "dateModified": meta.get("modified", meta["published"]), "mainEntityOfPage": url}
+        if meta.get("image"):
+            art["image"] = BASE + "/" + meta["image"]
+        art["author"] = org
+        art["publisher"] = org
+        graph.append(art)
+    graph.append({"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]})
+    e = html.escape
+    og_image = (f'<meta property="og:image" content="{BASE}/{meta["image"]}">\n<meta property="og:image:width" content="1200">\n'
+                f'<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n') if meta.get("image") else ""
+    alternates = (f'<link rel="alternate" hreflang="ja" href="{url}">\n<link rel="alternate" hreflang="en" href="{BASE}/{meta["en"]}">\n'
+                  f'<link rel="alternate" hreflang="x-default" href="{BASE}/{meta["en"]}">\n') if meta.get("en") else ""
+    h1 = f"<span>{e(meta['title'])}</span> <span>{e(meta['sub'])}</span>" if meta.get("sub") else e(meta["title"])
+    fill = {
+        "source": src.relative_to(ROOT).as_posix(), "head_title": e(meta.get("head_title", meta["title"])), "description": e(meta["description"]),
+        "og_title": e(full), "og_type": "article" if meta["kind"] == "article" else "website", "url": url, "og_image": og_image,
+        "alternates": alternates, "jsonld": json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1),
+        "icon": bp.rel(page, ICON.get(prod, "apple-touch-icon.png")), "root": bp.rel(page, ""), "v": V,
+        "header": bp.render_opts(page, "header", opts), "crumbs": bp.render_opts(page, "crumbs", {**opts, "title": crumb}),
+        "h1": h1, "body": body_html(page, meta, text), "footer": bp.render_opts(page, "footer", opts),
+    }
+    out = (ROOT / "parts" / "page.html").read_text(encoding="utf-8")
+    for k, v in fill.items():
+        out = out.replace("{" + k + "}", v)
+    return page, out
+
+
+def sources() -> list:
+    return sorted(CONTENT.rglob("*.md"))
+
+
+def main() -> int:
+    for src in sources():
+        page, out = render(src)
+        if not page.exists() or page.read_text(encoding="utf-8") != out:
+            page.parent.mkdir(parents=True, exist_ok=True)
+            page.write_text(out, encoding="utf-8")
+            print("pages: 作り直した " + page.relative_to(ROOT).as_posix())
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -19,8 +19,9 @@
 .ul-foot .copy { margin:18px 0 0; color:#6a727a; font-size:13px; }
 .ul-head .where a, .ul-head nav a, .ul-foot a { line-height:1.6; }
 .ul-crumbs { margin:0 0 20px; font-size:14px; line-height:1.7; color:#4b5259; }
-.ul-crumbs ol { display:flex; flex-wrap:wrap; margin:0; padding:0; list-style:none; max-width:none; }
-.ul-crumbs li { font-size:14px; line-height:1.7; letter-spacing:0; }
+/* ページの本文の箇条書きの形(字の大きさ・字下げ)が、パンくずに効かないように !important で決める */
+.ul-crumbs ol { display:flex; flex-wrap:wrap; margin:0 !important; padding:0 !important; list-style:none; max-width:none !important; }
+.ul-crumbs li { font-size:14px !important; line-height:1.7 !important; letter-spacing:0 !important; margin:0 !important; }
 .ul-crumbs li + li::before { content:"›"; margin:0 .6em; }
 .ul-crumbs a { color:#4b5259; text-underline-offset:3px; }
 /* スマホ: 頭は「うみうしラボ › 製品」と English だけ。プロダクト・読みもの・会社は、どのページでも足にある */

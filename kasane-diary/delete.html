@@ -1,56 +1,83 @@
 <!doctype html>
+<!-- content/kasane-diary/delete.md から tools/build-pages.py が作る。このファイルを手で直さない(直すのは content/kasane-diary/delete.md と parts/) -->
 <html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>かさね日記 データの削除について</title>
 <meta name="description" content="かさね日記のデータの削除方法。アプリ内の「すべて削除」か、アプリの削除で、写真と記録がすべて消えます。">
+<meta property="og:title" content="かさね日記 データの削除について">
+<meta property="og:description" content="かさね日記のデータの削除方法。アプリ内の「すべて削除」か、アプリの削除で、写真と記録がすべて消えます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://umiushi-lab.com/kasane-diary/delete.html">
+<meta property="og:site_name" content="うみうしラボ">
+<meta property="og:locale" content="ja_JP">
 <link rel="canonical" href="https://umiushi-lab.com/kasane-diary/delete.html">
 <link rel="alternate" hreflang="ja" href="https://umiushi-lab.com/kasane-diary/delete.html">
 <link rel="alternate" hreflang="en" href="https://umiushi-lab.com/en/kasane-diary/delete.html">
 <link rel="alternate" hreflang="x-default" href="https://umiushi-lab.com/en/kasane-diary/delete.html">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "うみうしラボ",
+     "item": "https://umiushi-lab.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "かさね日記",
+     "item": "https://umiushi-lab.com/kasane-diary/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "データの削除について",
+     "item": "https://umiushi-lab.com/kasane-diary/delete.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="icon" href="./img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="../assets/site.css?v=20261110">
-<link rel="stylesheet" href="../assets/chrome.css?v=20270101">
-<link rel="stylesheet" href="../assets/kasane.css?v=20270101c">
+<link rel="stylesheet" href="../assets/chrome.css?v=20270101d">
+<link rel="stylesheet" href="../assets/doc.css?v=20270101d">
 </head>
-<body class="light kasane doc">
-<!-- part:header product=kasane en=../en/kasane-diary/delete.html -->
+<body class="doc">
 <header class="ul-head"><div class="in"><div class="where"><a href="../"><img src="../apple-touch-icon.png" alt="" width="28" height="28">うみうしラボ</a><span class="sep" aria-hidden="true">›</span><a href="./">かさね日記</a></div><nav aria-label="サイト"><a href="../#products">プロダクト</a><a href="../#yomimono">読みもの</a><a href="../#company">会社</a><a href="../en/kasane-diary/delete.html" hreflang="en" lang="en">English</a></nav></div></header>
-<!-- /part -->
-<main class="wrap">
-<!-- part:crumbs product=kasane title=データの削除について -->
+<main>
 <nav class="ul-crumbs" aria-label="パンくず"><ol><li><a href="../">うみうしラボ</a></li><li><a href="./">かさね日記</a></li><li aria-current="page">データの削除について</li></ol></nav>
-<!-- /part -->
-  <h1>かさね日記 データの削除について</h1>
-  <p>かさね日記(開発者: nobuhiko)は、アカウントを作成せず、写真や記録を開発者のサーバーに保存しません。すべてのデータはお使いの端末の中にだけ保存されています。そのため、データの削除はご自身の端末で完了します。</p>
-
-  <h2>アプリ内で削除する</h2>
-  <ol>
-    <li>「設定」タブを開く</li>
-    <li>「バックアップ」を押し、いちばん下の「すべて削除(写真も消えます)」を押す</li>
-  </ol>
-  <p>写真、ひとこと、気温の記録、設定がすべて削除されます。1 日分だけ消す場合は、その頁を開いて「この頁をはがす」を押してください。</p>
-
-  <h2>アプリを削除する</h2>
-  <p>アプリをアンインストールすると、端末に保存されたすべてのデータが削除されます。</p>
-
-  <h2>削除される範囲と、残らないもの</h2>
-  <ul>
-    <li>削除されるもの: 写真(縮小版・サムネイル)、動画から切り出した数秒の映像、ひとこと、気温・天気、位置情報、設定、気温のキャッシュ</li>
-    <li>開発者側に残るもの: ありません(収集していません)</li>
-    <li>気温の取得に使った、丸めた位置情報と日付は、問い合わせ時の一時的な処理にのみ使い、保存していません</li>
-  </ul>
-
-  <h2>ご不明な点・削除のご依頼</h2>
-  <p>上記の方法で削除できない場合や、ご質問がある場合は、メールでご連絡ください。</p>
-  <p><a href="mailto:info@umiushi-lab.com">info@umiushi-lab.com</a></p>
-
+<h1>かさね日記 データの削除について</h1>
+<p>かさね日記(開発者: nobuhiko)は、アカウントを作成せず、写真や記録を開発者のサーバーに保存しません。すべてのデータはお使いの端末の中にだけ保存されています。そのため、データの削除はご自身の端末で完了します。</p>
+<h2>アプリ内で削除する</h2>
+<ol>
+<li>「設定」タブを開く</li>
+<li>「バックアップ」を押し、いちばん下の「すべて削除(写真も消えます)」を押す</li>
+</ol>
+<p>写真、ひとこと、気温の記録、設定がすべて削除されます。1 日分だけ消す場合は、その頁を開いて「この頁をはがす」を押してください。</p>
+<h2>アプリを削除する</h2>
+<p>アプリをアンインストールすると、端末に保存されたすべてのデータが削除されます。</p>
+<h2>削除される範囲と、残らないもの</h2>
+<ul>
+<li>削除されるもの: 写真(縮小版・サムネイル)、動画から切り出した数秒の映像、ひとこと、気温・天気、位置情報、設定、気温のキャッシュ</li>
+<li>開発者側に残るもの: ありません(収集していません)</li>
+<li>気温の取得に使った、丸めた位置情報と日付は、問い合わせ時の一時的な処理にのみ使い、保存していません</li>
+</ul>
+<h2>ご不明な点・削除のご依頼</h2>
+<p>上記の方法で削除できない場合や、ご質問がある場合は、メールでご連絡ください。</p>
+<p><a href="mailto:info@umiushi-lab.com">info@umiushi-lab.com</a></p>
 </main>
-<!-- part:footer product=kasane -->
 <footer class="ul-foot"><div class="in"><p class="row"><b>プロダクト</b><a href="./">かさね日記</a><a href="../tabiehon/">たびえほん</a><a href="https://kirerumae.com/">きれるまえ</a><a href="../noremamo/">のれまも</a><a href="../ec-cube/">EC-CUBE プラグイン</a><a href="https://seaslug.world/">世界のウミウシ</a></p><p class="row"><a href="../#yomimono">読みもの</a><a href="../#company">会社</a></p><p class="row"><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="./privacy.html">プライバシーポリシー</a><a href="./delete.html">データの削除について</a></p><p class="copy">© 2027 合同会社うみうしラボ</p></div></footer>
-<!-- /part -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YYZQDTEPR0"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YYZQDTEPR0');</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8e368a03b62f48a98ec3d3205e06c11d"}'></script><!-- End Cloudflare Web Analytics -->
