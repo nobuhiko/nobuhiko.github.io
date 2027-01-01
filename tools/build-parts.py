@@ -10,6 +10,7 @@
     <!-- part:footer product=kasane -->…<!-- /part -->
 - product=: どの製品のページか(tools/build-parts.py の PRODUCTS の名前)。トップや特商法には付けない
 - en=: 英語のページがあるときだけ、その場所
+- lang=en: 英語のページ。型は同じで、文字と製品の一覧だけ英語のもの(下の LANG と PRODUCTS_EN)になる。日本語のページがあれば ja= でその場所
 頭と足の見た目は assets/chrome.css。ページの CSS からは変えられないように、字も色も幅もそこで決めてある
 直すのは parts/ の中。使い方: python3 tools/build-parts.py   (tools/check-facts.py が、作り直し忘れを落とす)
 """
@@ -34,6 +35,23 @@ PRODUCTS = {
 LEGAL = [("特定商取引法に基づく表記", "tokushoho.html")]
 
 
+# 英語のページに出す製品(英語のページがあるものだけ)
+PRODUCTS_EN = {
+    "kasane": ("Kasane", "en/kasane-diary/", [("Privacy policy", "en/kasane-diary/privacy.html"), ("Deleting your data", "en/kasane-diary/delete.html")]),
+    "noremamo": ("Noremamo", "en/shisa/", [("Terms of service (Japanese)", "noremamo/terms.html")]),
+    "seaslug": ("SEASLUG.WORLD", "https://en.seaslug.world/", []),
+}
+# 言葉ごとの文字。nav と footnav は、その言葉のトップの中の場所
+LANG = {
+    "ja": dict(top="", site="うみうしラボ", navlabel="サイト", crumbslabel="パンくず", productslabel="プロダクト", copy="合同会社うみうしラボ",
+               nav=[("プロダクト", "#products"), ("読みもの", "#yomimono"), ("会社", "#company")], footnav=[("読みもの", "#yomimono"), ("会社", "#company")],
+               products=PRODUCTS, legal=LEGAL, other=("en", "English")),
+    "en": dict(top="en/", site="Umiushi Lab", navlabel="Site", crumbslabel="Breadcrumb", productslabel="Products", copy="Umiushi Lab LLC",
+               nav=[("Products", "#products"), ("Company", "#company")], footnav=[("Company", "#company")],
+               products=PRODUCTS_EN, legal=[("Legal notice (Japanese)", "tokushoho.html")], other=("ja", "日本語")),
+}
+
+
 def rel(page: Path, target: str) -> str:
     """そのページから見た場所。外のサイトはそのまま。"""
     if "://" in target:
@@ -50,19 +68,26 @@ def render(page: Path, name: str, args: str) -> str:
 
 
 def render_opts(page: Path, name: str, opts: dict) -> str:
-    prod = PRODUCTS.get(opts.get("product", ""))
+    L = LANG[opts.get("lang", "ja")]
+    prod = L["products"].get(opts.get("product", ""))
     text = (PARTS / f"{name}.html").read_text(encoding="utf-8").rstrip("\n")
+    root = rel(page, L["top"])
     link = lambda pairs: "".join(f'<a href="{rel(page, u)}">{n}</a>' for n, u in pairs)
+    here = lambda pairs: "".join(f'<a href="{root}{u}">{n}</a>' for n, u in pairs)
     if name == "header":
         product = f'<span class="sep" aria-hidden="true">›</span><a href="{rel(page, prod[1])}">{prod[0]}</a>' if prod else ""
     elif name == "crumbs":
         product = f'<li><a href="{rel(page, prod[1])}">{prod[0]}</a></li>' if prod else ""
     else:
         product = ""
-    en = f'<a href="{opts["en"]}" hreflang="en" lang="en">English</a>' if "en" in opts else ""
-    return (text.replace("{root}", rel(page, "")).replace("{product}", product).replace("{en}", en)
-            .replace("{products}", link((n, u) for n, u, _ in PRODUCTS.values()))
-            .replace("{legal}", link(LEGAL + (prod[2] if prod else [])))
+    code, word = L["other"]
+    other = f'<a href="{opts[code]}" hreflang="{code}" lang="{code}">{word}</a>' if code in opts else ""
+    return (text.replace("{root}", root).replace("{top}", rel(page, "")).replace("{product}", product).replace("{other}", other)
+            .replace("{site}", L["site"]).replace("{navlabel}", L["navlabel"]).replace("{crumbslabel}", L["crumbslabel"])
+            .replace("{productslabel}", L["productslabel"]).replace("{copy}", L["copy"])
+            .replace("{nav}", here(L["nav"])).replace("{footnav}", here(L["footnav"]))
+            .replace("{products}", link((n, u) for n, u, _ in L["products"].values()))
+            .replace("{legal}", link(L["legal"] + (prod[2] if prod else [])))
             .replace("{title}", opts.get("title", "")).replace("{year}", str(datetime.date.today().year)))
 
 

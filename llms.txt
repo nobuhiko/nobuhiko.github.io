@@ -115,6 +115,8 @@
 - [EC-CUBE で「システムエラーが発生しました。」と出たときの、原因の調べ方と直し方](https://umiushi-lab.com/noremamo/ec-cube-system-error.md): EC-CUBE で「システムエラーが発生しました。」と出たときの、原因の調べ方と直し方。原因は画面には出ず、ログに残ります。管理画面には入れるときと、管理画面にも入れないときに分けて、ログの場所と読み方、キャッシュやプラグインの直し方をまとめました。 (2026-12-31 公開)
 - [Googleフォト・iCloud・Amazonフォトの比較 写真の保存先はどれがいい?](https://umiushi-lab.com/kasane-diary/photo-storage.md): 2TBならGoogleフォトが月1,450円でいちばん安く、iCloudは月1,800円、Amazonフォトは月2,600円です。プライム会員は写真を無制限で置けます。動画、RAW、スマホからの自動バックアップ、家族での共有も比べました(2026年12月31日に確認)。 (2026-12-31 公開、2027-01-01 更新)
 - [EC-CUBE と PHP のバージョン対応表](https://umiushi-lab.com/noremamo/ec-cube-php.md): EC-CUBE 3.0・4.0〜4.3 が動く PHP のバージョンの対応表。4.3 系は PHP 8.1〜8.3、4.2 系は 7.4〜8.1、3.0 系は 5.3.9〜7.1。PHP の脆弱性 PHP2Shell(CVE-2026-109618 / CVE-2026-109619)の修正が入ったバージョンと、自分のお店に入ったかの確かめ方もまとめました。 (2026-11-15 公開、2026-12-30 更新)
+- [Kasane: Deleting Your Data](https://umiushi-lab.com/en/kasane-diary/delete.md): How to delete your data in Kasane: One Photo a Day Diary. Use "Delete everything" in the app or uninstall the app; nothing is kept by the developer.
+- [Kasane Privacy Policy](https://umiushi-lab.com/en/kasane-diary/privacy.md): Privacy policy for Kasane: One Photo a Day Diary. Photos and records stay on your device; only a rounded location and a date are sent to get the temperature.
 - [かさね日記 データの削除について](https://umiushi-lab.com/kasane-diary/delete.md): かさね日記のデータの削除方法。アプリ内の「すべて削除」か、アプリの削除で、写真と記録がすべて消えます。
 - [かさね日記 プライバシーポリシー](https://umiushi-lab.com/kasane-diary/privacy.md): かさね日記のプライバシーポリシー。写真と記録は端末の中だけに保存し、気温の取得には丸めた位置と日付だけを送ります。
 - [のれまも 利用規約](https://umiushi-lab.com/noremamo/terms.md): うみうしラボの「のれまも」(脆弱性を AI で診断・修正するプラグイン。EC-CUBE 版・WordPress 版)の利用規約。サービスの内容、料金と解約、データの扱い、保証しないこと、責任の範囲。

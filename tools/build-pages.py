@@ -16,6 +16,7 @@ content/<どこか>.md の形:
     head_title: …(<title>。無ければ title)      description: …
     search: …(このページが答える検索の言葉)    image: …(OGP の絵)
     published: 2026-12-31    modified: 2027-01-01  en: en/…(英語のページがあるとき)
+    lang: en(英語のページ。原稿は content/en/ に置く。頭・足・パンくず・構造化データの文字が英語になる)  ja: …(日本語のページがあるとき)
     ---
     本文(Markdown)。サイトの中へのリンクは / から書く(ページからの相対の場所に直して出す)
 
@@ -163,14 +164,17 @@ def render(src: Path) -> tuple:
     page = ROOT / meta["path"]
     prod = meta.get("product", "")
     url = page_url(meta)
-    opts = dict(([("product", prod)] if prod else []) + ([("en", bp.rel(page, meta["en"]))] if meta.get("en") else []))
+    lang = meta.get("lang", "ja")
+    L = bp.LANG[lang]
+    other = L["other"][0]  # もう片方の言葉(ja のページなら en)
+    opts = dict(([("lang", lang)] if lang != "ja" else []) + ([("product", prod)] if prod else []) + ([(other, bp.rel(page, meta[other]))] if meta.get(other) else []))
     crumb = meta.get("crumb", meta["title"])
-    crumbs = [("うみうしラボ", BASE + "/")] + ([(bp.PRODUCTS[prod][0], BASE + "/" + bp.PRODUCTS[prod][1])] if prod else []) + [(crumb, url)]
-    org = {"@type": "Organization", "@id": BASE + "/#organization", "name": "合同会社うみうしラボ", "url": BASE + "/"}
+    crumbs = [(L["site"], BASE + "/" + L["top"])] + ([(L["products"][prod][0], BASE + "/" + L["products"][prod][1])] if prod else []) + [(crumb, url)]
+    org = {"@type": "Organization", "@id": BASE + "/#organization", "name": L["copy"], "url": BASE + "/" + L["top"]}
     graph = []
     full = full_title(meta)
     if meta["kind"] == "article":
-        art = {"@type": meta.get("schema", "Article"), "headline": meta.get("headline", full), "description": meta["description"], "inLanguage": "ja",
+        art = {"@type": meta.get("schema", "Article"), "headline": meta.get("headline", full), "description": meta["description"], "inLanguage": lang,
                "datePublished": meta["published"], "dateModified": meta.get("modified", meta["published"]), "mainEntityOfPage": url}
         if meta.get("image"):
             art["image"] = BASE + "/" + meta["image"]
@@ -184,8 +188,9 @@ def render(src: Path) -> tuple:
     e = html.escape
     og_image = (f'<meta property="og:image" content="{BASE}/{meta["image"]}">\n<meta property="og:image:width" content="1200">\n'
                 f'<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n') if meta.get("image") else ""
-    alternates = (f'<link rel="alternate" hreflang="ja" href="{url}">\n<link rel="alternate" hreflang="en" href="{BASE}/{meta["en"]}">\n'
-                  f'<link rel="alternate" hreflang="x-default" href="{BASE}/{meta["en"]}">\n') if meta.get("en") else ""
+    pair = {lang: url, other: f"{BASE}/{meta[other]}"} if meta.get(other) else {}
+    alternates = (f'<link rel="alternate" hreflang="ja" href="{pair["ja"]}">\n<link rel="alternate" hreflang="en" href="{pair["en"]}">\n'
+                  f'<link rel="alternate" hreflang="x-default" href="{pair["en"]}">\n') if pair else ""
     alternates = f'<link rel="alternate" type="text/markdown" href="{BASE}/{md_path(meta)}">\n' + alternates
     h1 = f"<span>{e(meta['title'])}</span> <span>{e(meta['sub'])}</span>" if meta.get("sub") else e(meta["title"])
     fill = {
@@ -194,6 +199,7 @@ def render(src: Path) -> tuple:
         "alternates": alternates, "jsonld": json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1),
         "icon": bp.rel(page, ICON.get(prod, "favicon-32.png")), "root": bp.rel(page, ""), "v": V,
         "header": bp.render_opts(page, "header", opts), "crumbs": bp.render_opts(page, "crumbs", {**opts, "title": crumb}),
+        "lang": lang, "site": L["site"], "locale": {"ja": "ja_JP", "en": "en_US"}[lang],
         "h1": h1, "body": body, "footer": bp.render_opts(page, "footer", opts),
     }
     out = (ROOT / "parts" / "page.html").read_text(encoding="utf-8")
@@ -222,7 +228,7 @@ def full_title(meta: dict) -> str:
 
 def named_title(meta: dict) -> str:
     """一覧や Markdown 版で、題名だけで何のページか分かる形。規約の題名に製品の名前が無ければ、頭に付ける(「利用規約」→「のれまも 利用規約」)。"""
-    name = bp.PRODUCTS[meta["product"]][0] if meta.get("product") else ""
+    name = bp.LANG[meta.get("lang", "ja")]["products"][meta["product"]][0] if meta.get("product") else ""
     return (name + " " if meta["kind"] == "page" and name and name not in meta["title"] else "") + full_title(meta)
 
 
@@ -234,7 +240,7 @@ def markdown_page(src: Path) -> str:
     def block(m):
         kind, inner = m.group(1), m.group(2)
         if kind == "app":
-            return f"{inner.strip()}\n\n[{APP[prod][4]}](/{bp.PRODUCTS[prod][1]})"
+            return f"{inner.strip()}\n\n[{APP[prod][4]}](/{bp.PRODUCTS[prod][1]})"  # 英語の記事で使うときは、APP に英語の分を足す
         if kind == "kv":
             rows = [line.split("|", 1) for line in inner.splitlines() if line.strip()]
             return "| 項目 | 内容 |\n|---|---|\n" + "\n".join(f"| {k.strip()} | {v.strip()} |" for k, v in rows)
@@ -251,12 +257,15 @@ def markdown_page(src: Path) -> str:
     body = re.sub(r"</?time[^>]*>", "", body)
     body = re.sub(r"\]\(/([^)]*)\)", lambda m: f"]({BASE}/{m.group(1)})", body)  # サイトの中へのリンクは、URL を全部書く
     body = "\n".join(line.rstrip() for line in body.strip().splitlines())
-    head = [f"# {named_title(meta)}", "", f"> {meta['description']}", "", f"- ページ: {page_url(meta)}"]
+    L = bp.LANG[meta.get("lang", "ja")]
+    w = {"ja": ("ページ", "公開日", "更新日", "製品", "発行"), "en": ("Page", "Published", "Updated", "Product", "Publisher")}[meta.get("lang", "ja")]
+    head = [f"# {named_title(meta)}", "", f"> {meta['description']}", "", f"- {w[0]}: {page_url(meta)}"]
     if meta.get("published"):
-        head.append(f"- 公開日: {meta['published']}" + (f" / 更新日: {meta['modified']}" if meta.get("modified") else ""))
+        head.append(f"- {w[1]}: {meta['published']}" + (f" / {w[2]}: {meta['modified']}" if meta.get("modified") else ""))
     if prod:
-        head.append(f"- 製品: {bp.PRODUCTS[prod][0]} ({BASE}/{bp.PRODUCTS[prod][1]})")
-    head.append(f"- 発行: 合同会社うみうしラボ ({BASE}/)")
+        home = L["products"][prod][1]
+        head.append(f"- {w[3]}: {L['products'][prod][0]} ({home if '://' in home else BASE + '/' + home})")
+    head.append(f"- {w[4]}: {L['copy']} ({BASE}/{L['top']})")
     return "\n".join(head) + "\n\n" + body + "\n"
 
 
@@ -292,7 +301,7 @@ def top_page() -> str:
     s = (ROOT / "index.html").read_text(encoding="utf-8")
     rows = {}
     for m in listed():
-        if m["kind"] == "article":
+        if m["kind"] == "article" and m.get("lang", "ja") == "ja":
             row = m.get("yomimono") or bp.PRODUCTS[m["product"]][0]
             href = "./" + (m["path"][: -len("index.html")] if m["path"].endswith("index.html") else m["path"])
             rows.setdefault(row, []).append(f'<li><a href="{href}">{html.escape(m["title"])}</a></li>')

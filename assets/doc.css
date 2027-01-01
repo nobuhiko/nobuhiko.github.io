@@ -60,3 +60,5 @@ body.doc main ul.src li { margin-bottom:8px; font-size:15px; line-height:1.9; }
   body.doc .scroll .cmp tbody th, body.doc .scroll .cmp thead td { position:sticky; left:0; background:#fff; white-space:normal; }
   body.doc .scroll .cmp thead td { width:6.4em; }
 }
+/* 英語のページ。行の間と字の間を、英語の文に合わせる(日本語の 1.95 と 2% は、英語では空きすぎる) */
+:lang(en) body.doc main :is(p, li) { line-height:1.7; letter-spacing:0; }
