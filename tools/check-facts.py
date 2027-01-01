@@ -7,7 +7,7 @@
 - 日本語のページに、英語のページへ飛ぶリンク(site.never_href)が無いか
 - sitemap.xml に載っている日本語のページに、ほかのページからの入口(リンク)が 1 本以上あるか
 - 頭・パンくず・足が、parts/ の型から作ったものと同じか(tools/build-parts.py の作り直し忘れ)。型を使うページに、手書きの頭や足が無いか
-- 読むページ(記事・規約)が、content/ の Markdown から作ったものと同じか(tools/build-pages.py の作り直し忘れ、HTML の手直し)
+- 読むページ(記事・規約)の HTML と Markdown 版、llms.txt の「記事と規約」の節、トップの「読みもの」の自分の記事が、content/ の Markdown から作ったものと同じか(tools/build-pages.py の作り直し忘れ、手での直し)
 - 見えるパンくずと、構造化データのパンくずが同じか
 - のれまもの値段として、正本に無い金額が書かれていないか
 - noremamo/ のページが、いまの原稿と正本から作ったものと同じか(作り直し忘れ)
@@ -173,10 +173,9 @@ def main() -> int:
     spec = importlib.util.spec_from_file_location("build_pages", ROOT / "tools" / "build-pages.py")
     pg = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(pg)
-    for src in pg.sources():
-        page, out = pg.render(src)
+    for page, out in pg.outputs().items():
         if not page.exists() or page.read_text(encoding="utf-8") != out:
-            bad.append(f"{page.relative_to(ROOT).as_posix()}: {src.relative_to(ROOT).as_posix()} から作ったものと違う。python3 tools/build-pages.py を回して git add する(直すのは content/ の Markdown)")
+            bad.append(f"{page.relative_to(ROOT).as_posix()}: content/ の Markdown から作ったものと違う。python3 tools/build-pages.py を回して git add する(直すのは content/ の Markdown。llms.txt の「記事と規約」の節と、トップの「読みもの」の印の中も、ここから作る)")
     before = {p: p.read_bytes() for p in (ROOT / "noremamo").rglob("index.html")}
     subprocess.run([sys.executable, str(ROOT / "tools" / "build-noremamo.py")], check=True, capture_output=True)
     for p, old in before.items():

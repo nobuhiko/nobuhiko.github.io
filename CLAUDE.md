@@ -14,7 +14,9 @@
 
 - 書くのは `content/<製品>/<名前>.md` の本文と、頭の `--- … ---`(題名・説明文・出す場所など。項目は `tools/build-pages.py` の頭に書いてある)。`python3 tools/build-pages.py` が HTML を作る
 - 頭・パンくず・足・題名まわり・OGP・構造化データは、ビューワーが付ける。見た目は `assets/doc.css`(本文)と `assets/chrome.css`(頭と足)の 2 つだけで決まる。ページごとの `<style>` は無い
-- 作られた HTML は手で直さない(検査で落ちる)。本文で使えない形が要るときは、ビューワーに部品を足す(`tools/build-pages.py` の `BLOCKS` と `assets/doc.css`)。いまある部品は `:::app`(製品の紹介の枠)、`:::kv`(項目と中身の表)、`:::faq`(よくある質問。見える形と構造化データを同じ文から作る)
+- 1 枚の Markdown から、4 つが出る(2027-01-01。本人「人が読むのかはもはやわからんので、構造化と AI が読みやすい、が一番大事」): 人が見る HTML、AI が読む Markdown 版(同じ場所の `.md`。`…/photo-storage/` なら `…/photo-storage.md`)、`llms.txt` の「記事と規約」の節、トップの「読みもの」の自分の記事(`index.html` の `<!-- yomi:行の名前 -->` の中。note・Zenn の記事は印の外に手で書く)。記事を足すときに手で直すのは `content/` と `sitemap.xml` だけ
+- `content/` の原稿そのものは出さない(`.assetsignore`)。Markdown 版は、Worker が `text/markdown` と、HTML のページを指す `Link: rel="canonical"` を付けて返す
+- 作られた HTML・Markdown 版は手で直さない(検査で落ちる)。本文で使えない形が要るときは、ビューワーに部品を足す(`tools/build-pages.py` の `BLOCKS` と `assets/doc.css`)。いまある部品は `:::app`(製品の紹介の枠)、`:::kv`(項目と中身の表)、`:::faq`(よくある質問。見える形と構造化データを同じ文から作る)
 - **読むページは、9 枚とも Markdown**: かさね日記の記事と規約 2 枚、たびえほんの規約 2 枚、のれまもの記事 2 枚と利用規約、特商法。`noremamo/_src/*.tpl` に残っているのは、のれまもの紹介ページ 2 枚(EC-CUBE 版・WordPress 版)だけ
 - 頭・パンくず・足の型は `parts/header.html`・`crumbs.html`・`footer.html` の 1 組で、日本語の全ページが使う(`404.html` だけ別。どの深さの URL でも出るので、リンクを / から書いている)。製品の名前・置き場・規約類は `tools/build-parts.py` の `PRODUCTS`。手書きの HTML で型を使うページは `tools/check-facts.py` の `KATA`、のれまもの紹介ページは `tools/build-noremamo.py` が同じ型を呼ぶ。見た目は `assets/chrome.css` だけで決まる
 - 英語のページ(`en/`)は、まだ手書きの頭と足(型の文字が日本語なので、英語の型を作ってから移す)

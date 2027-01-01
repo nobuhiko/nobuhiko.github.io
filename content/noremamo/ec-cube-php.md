@@ -3,6 +3,7 @@ path: noremamo/ec-cube-php/index.html
 kind: article
 schema: TechArticle
 product: noremamo
+yomimono: EC-CUBE
 title: EC-CUBE と PHP のバージョン対応表
 crumb: EC-CUBE と PHP のバージョン対応表
 head_title: EC-CUBE と PHP のバージョン対応表(3.0・4.0〜4.3) | PHP の脆弱性 PHP2Shell への対応 | うみうしラボ

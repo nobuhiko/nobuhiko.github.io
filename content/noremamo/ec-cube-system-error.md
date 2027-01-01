@@ -3,6 +3,7 @@ path: noremamo/ec-cube-system-error/index.html
 kind: article
 schema: TechArticle
 product: noremamo
+yomimono: EC-CUBE
 title: EC-CUBE で「システムエラーが発生しました。」と出たときの、原因の調べ方と直し方
 crumb: EC-CUBE のシステムエラーの調べ方
 head_title: EC-CUBE「システムエラーが発生しました。」の原因の調べ方と直し方(2 系・3 系・4 系) | うみうしラボ

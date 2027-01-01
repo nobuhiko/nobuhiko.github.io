@@ -21,6 +21,15 @@ content/<どこか>.md の形:
 
 本文で使える形: 見出し(##・###。`## 見出し {#id}` で場所の名前)、段落、箇条書き、番号つき、表、リンク、強調、`コード`、``` で囲んだ枠、ボタン(`[文字](場所){.btn}`)、<br>、<time>。部品は下の BLOCKS。
 部品を足すときは、BLOCKS と assets/doc.css に足す(ページの側に HTML や CSS を書かない)。
+    yomimono: EC-CUBE(記事だけ。トップの「読みもの」で並ぶ行の名前。無ければ製品の名前)
+
+1 枚の Markdown から出るもの(2027-01-01。本人「構造化と AI が読みやすい、が一番大事」):
+- 人が見るページ(HTML)。path の場所
+- AI が読むページ(Markdown)。同じ場所の .md(…/photo-storage/index.html → …/photo-storage.md、…/privacy.html → …/privacy.md)。
+  頭に題名・説明・元のページの URL・日付を付け、部品(:::app など)はふつうの Markdown に直す。HTML の頭から <link rel="alternate" type="text/markdown"> で指す
+- llms.txt の「記事と規約」の節(見出しから次の ## まで)
+- トップの「読みもの」の、自分のサイトの記事(index.html の <!-- yomi:行の名前 --> … <!-- /yomi --> の中。note・Zenn の記事は、印の外に手で書く)
+
 使い方: python3 tools/build-pages.py   (tools/check-facts.py が、作り直し忘れと手での直しを落とす)
 """
 import html
@@ -153,13 +162,13 @@ def render(src: Path) -> tuple:
     meta, text = load(src)
     page = ROOT / meta["path"]
     prod = meta.get("product", "")
-    url = BASE + "/" + (meta["path"][: -len("index.html")] if meta["path"].endswith("index.html") else meta["path"])
+    url = page_url(meta)
     opts = dict(([("product", prod)] if prod else []) + ([("en", bp.rel(page, meta["en"]))] if meta.get("en") else []))
     crumb = meta.get("crumb", meta["title"])
     crumbs = [("うみうしラボ", BASE + "/")] + ([(bp.PRODUCTS[prod][0], BASE + "/" + bp.PRODUCTS[prod][1])] if prod else []) + [(crumb, url)]
     org = {"@type": "Organization", "@id": BASE + "/#organization", "name": "合同会社うみうしラボ", "url": BASE + "/"}
     graph = []
-    full = meta["title"] + (" " + meta["sub"] if meta.get("sub") else "")
+    full = full_title(meta)
     if meta["kind"] == "article":
         art = {"@type": meta.get("schema", "Article"), "headline": meta.get("headline", full), "description": meta["description"], "inLanguage": "ja",
                "datePublished": meta["published"], "dateModified": meta.get("modified", meta["published"]), "mainEntityOfPage": url}
@@ -177,6 +186,7 @@ def render(src: Path) -> tuple:
                 f'<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n') if meta.get("image") else ""
     alternates = (f'<link rel="alternate" hreflang="ja" href="{url}">\n<link rel="alternate" hreflang="en" href="{BASE}/{meta["en"]}">\n'
                   f'<link rel="alternate" hreflang="x-default" href="{BASE}/{meta["en"]}">\n') if meta.get("en") else ""
+    alternates = f'<link rel="alternate" type="text/markdown" href="{BASE}/{md_path(meta)}">\n' + alternates
     h1 = f"<span>{e(meta['title'])}</span> <span>{e(meta['sub'])}</span>" if meta.get("sub") else e(meta["title"])
     fill = {
         "source": src.relative_to(ROOT).as_posix(), "head_title": e(meta.get("head_title", meta["title"])), "description": e(meta["description"]),
@@ -196,9 +206,117 @@ def sources() -> list:
     return sorted(CONTENT.rglob("*.md"))
 
 
-def main() -> int:
+def page_url(meta: dict) -> str:
+    return BASE + "/" + (meta["path"][: -len("index.html")] if meta["path"].endswith("index.html") else meta["path"])
+
+
+def md_path(meta: dict) -> str:
+    """AI が読むページ(Markdown)の場所。"""
+    p = meta["path"]
+    return (p[: -len("/index.html")] if p.endswith("/index.html") else p[: -len(".html")]) + ".md"
+
+
+def full_title(meta: dict) -> str:
+    return meta["title"] + (" " + meta["sub"] if meta.get("sub") else "")
+
+
+def named_title(meta: dict) -> str:
+    """一覧や Markdown 版で、題名だけで何のページか分かる形。規約の題名に製品の名前が無ければ、頭に付ける(「利用規約」→「のれまも 利用規約」)。"""
+    name = bp.PRODUCTS[meta["product"]][0] if meta.get("product") else ""
+    return (name + " " if meta["kind"] == "page" and name and name not in meta["title"] else "") + full_title(meta)
+
+
+def markdown_page(src: Path) -> str:
+    """AI が読むページ。本文は原稿のまま。部品と、HTML のための印だけを、ふつうの Markdown に直す。"""
+    meta, text = load(src)
+    prod = meta.get("product", "")
+
+    def block(m):
+        kind, inner = m.group(1), m.group(2)
+        if kind == "app":
+            return f"{inner.strip()}\n\n[{APP[prod][4]}](/{bp.PRODUCTS[prod][1]})"
+        if kind == "kv":
+            rows = [line.split("|", 1) for line in inner.splitlines() if line.strip()]
+            return "| 項目 | 内容 |\n|---|---|\n" + "\n".join(f"| {k.strip()} | {v.strip()} |" for k, v in rows)
+        if kind == "faq":
+            out = []
+            for qa in re.split(r"\n\s*\n", inner.strip()):
+                q, a = re.match(r"Q: (.*)\nA: (.*)", qa.strip(), re.S).groups()
+                out.append(f"### {q.strip()}\n\n{a.strip()}")
+            return "\n\n".join(out)
+        raise SystemExit(f"{meta['path']}: :::{kind} を Markdown 版にする形が、tools/build-pages.py の markdown_page に無い")
+
+    body = re.sub(r"^:::(\w+)\n(.*?)\n:::$", block, text, flags=re.S | re.M)
+    body = re.sub(r"\{[.#][^}\n]*\}", "", body)                       # {.btn} {#id}
+    body = re.sub(r"</?time[^>]*>", "", body)
+    body = re.sub(r"\]\(/([^)]*)\)", lambda m: f"]({BASE}/{m.group(1)})", body)  # サイトの中へのリンクは、URL を全部書く
+    body = "\n".join(line.rstrip() for line in body.strip().splitlines())
+    head = [f"# {named_title(meta)}", "", f"> {meta['description']}", "", f"- ページ: {page_url(meta)}"]
+    if meta.get("published"):
+        head.append(f"- 公開日: {meta['published']}" + (f" / 更新日: {meta['modified']}" if meta.get("modified") else ""))
+    if prod:
+        head.append(f"- 製品: {bp.PRODUCTS[prod][0]} ({BASE}/{bp.PRODUCTS[prod][1]})")
+    head.append(f"- 発行: 合同会社うみうしラボ ({BASE}/)")
+    return "\n".join(head) + "\n\n" + body + "\n"
+
+
+LLMS_HEAD = "## 記事と規約 (本文の Markdown 版)"
+YOMI = re.compile(r"(<!-- yomi:(\S+) -->).*?(<!-- /yomi -->)", re.S)
+
+
+def listed() -> list:
+    """(meta, 原稿) を、記事(新しい順)、規約などの順で。"""
+    metas = [load(src)[0] for src in sources()]
+    arts = sorted((m for m in metas if m["kind"] == "article"), key=lambda m: (m["published"], m["path"]), reverse=True)
+    return arts + [m for m in metas if m["kind"] != "article"]
+
+
+def llms_txt() -> str:
+    """llms.txt の「記事と規約」の節を、content/ から作り直す。ほかの節(製品の説明)は手書きのまま。"""
+    f = ROOT / "llms.txt"
+    s = f.read_text(encoding="utf-8")
+    lines = [LLMS_HEAD, "", "このサイトの記事と規約は、同じ本文の Markdown 版があります。ページの URL は、各ファイルの頭に書いてあります。", ""]
+    for m in listed():
+        day = f" ({m['published']} 公開" + (f"、{m['modified']} 更新" if m.get("modified") and m["modified"] != m["published"] else "") + ")" if m.get("published") else ""
+        lines.append(f"- [{named_title(m)}]({BASE}/{md_path(m)}): {m['description']}{day}")
+    sec = "\n".join(lines) + "\n"
+    i = s.find(LLMS_HEAD)
+    if i < 0:
+        return s.rstrip("\n") + "\n\n" + sec
+    j = s.find("\n## ", i + 1)
+    return s[:i] + sec + ("\n" + s[j + 1:] if j > 0 else "")
+
+
+def top_page() -> str:
+    """トップの「読みもの」の、自分のサイトの記事を、content/ から入れ直す。"""
+    s = (ROOT / "index.html").read_text(encoding="utf-8")
+    rows = {}
+    for m in listed():
+        if m["kind"] == "article":
+            row = m.get("yomimono") or bp.PRODUCTS[m["product"]][0]
+            href = "./" + (m["path"][: -len("index.html")] if m["path"].endswith("index.html") else m["path"])
+            rows.setdefault(row, []).append(f'<li><a href="{href}">{html.escape(m["title"])}</a></li>')
+    have = {m.group(2) for m in YOMI.finditer(s)}
+    for row in rows:
+        if row not in have:
+            raise SystemExit(f"index.html: 「読みもの」に「{row}」の行(<!-- yomi:{row} --><!-- /yomi -->)が無い。行を足すか、記事の頭の yomimono を直す")
+    return YOMI.sub(lambda m: m.group(1) + "".join(rows.get(m.group(2), [])) + m.group(3), s)
+
+
+def outputs() -> dict:
+    """この道具が作るファイルと、その中身。"""
+    out = {}
     for src in sources():
-        page, out = render(src)
+        page, text = render(src)
+        out[page] = text
+        out[ROOT / md_path(load(src)[0])] = markdown_page(src)
+    out[ROOT / "llms.txt"] = llms_txt()
+    out[ROOT / "index.html"] = top_page()
+    return out
+
+
+def main() -> int:
+    for page, out in outputs().items():
         if not page.exists() or page.read_text(encoding="utf-8") != out:
             page.parent.mkdir(parents=True, exist_ok=True)
             page.write_text(out, encoding="utf-8")
