@@ -206,6 +206,9 @@
 .home .pan .body .links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; font-size: 15px; }
 .home .pan .links a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--glass-line); text-underline-offset: 4px; }
 .home .pan .links a:hover { text-decoration-color: var(--accent); }
+.home .pan .body p.read { margin-top: 12px; font-size: 15px; }
+.home .pan .read a { position: relative; z-index: 1; color: var(--ink); text-decoration: underline; text-decoration-color: var(--glass-line); text-underline-offset: 4px; }
+.home .pan .read a:hover { text-decoration-color: var(--accent); }
 .home .pan .shot img { display: block; }
 .home .pan .shot.tall { align-self: end; justify-self: center; margin: 36px 0 52px; width: 210px; overflow: hidden; border-radius: 22px; box-shadow: 0 0 0 1px var(--glass-line); }
 .home .pan .shot.tall img { width: 100%; height: auto; }
