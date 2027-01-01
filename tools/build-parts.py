@@ -47,7 +47,7 @@ LANG = {
                nav=[("プロダクト", "#products"), ("読みもの", "#yomimono"), ("会社", "#company")], footnav=[("読みもの", "#yomimono"), ("会社", "#company")],
                products=PRODUCTS, legal=LEGAL, other=("en", "English")),
     "en": dict(top="en/", site="Umiushi Lab", navlabel="Site", crumbslabel="Breadcrumb", productslabel="Products", copy="Umiushi Lab LLC",
-               nav=[("Products", "#products"), ("Company", "#company")], footnav=[("Company", "#company")],
+               nav=[("Products", "#products"), ("Guides", "#guides"), ("Company", "#company")], footnav=[("Guides", "#guides"), ("Company", "#company")],
                products=PRODUCTS_EN, legal=[("Legal notice (Japanese)", "tokushoho.html")], other=("ja", "日本語")),
 }
 

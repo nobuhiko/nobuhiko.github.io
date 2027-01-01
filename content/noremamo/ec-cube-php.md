@@ -14,6 +14,7 @@ search: EC-CUBE PHP バージョン 対応表
 image: noremamo/og.png
 published: 2026-11-15
 modified: 2026-12-30
+en: en/noremamo/ec-cube-php/
 ---
 
 EC-CUBE は、バージョンごとに動く PHP が決まっています。下の表で、自分のお店の行を見てください。PHP の脆弱性「PHP2Shell」の修正が入ったかの確かめ方も、同じ表にあります。

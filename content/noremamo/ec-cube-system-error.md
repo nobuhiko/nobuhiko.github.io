@@ -14,6 +14,7 @@ search: EC-CUBE システムエラーが発生しました
 image: noremamo/og.png
 published: 2026-12-31
 modified: 2026-12-31
+en: en/noremamo/ec-cube-system-error/
 ---
 
 「システムエラーが発生しました。大変お手数ですが、サイト管理者までご連絡ください。」の画面には、原因が出ません。原因は、サーバーの中のログに残っています。管理画面を開いてみて、当てはまるほうへ進んでください。

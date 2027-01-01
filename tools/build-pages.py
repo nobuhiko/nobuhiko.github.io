@@ -29,7 +29,7 @@ content/<どこか>.md の形:
 - AI が読むページ(Markdown)。同じ場所の .md(…/photo-storage/index.html → …/photo-storage.md、…/privacy.html → …/privacy.md)。
   頭に題名・説明・元のページの URL・日付を付け、部品(:::app など)はふつうの Markdown に直す。HTML の頭から <link rel="alternate" type="text/markdown"> で指す
 - llms.txt の「記事と規約」の節(見出しから次の ## まで)
-- トップの「読みもの」の、自分のサイトの記事(index.html の <!-- yomi:行の名前 --> … <!-- /yomi --> の中。note・Zenn の記事は、印の外に手で書く)
+- トップの「読みもの」の、自分のサイトの記事(index.html の <!-- yomi:行の名前 --> … <!-- /yomi --> の中。note・Zenn の記事は、印の外に手で書く)。英語の記事は en/index.html の Guides
 
 使い方: python3 tools/build-pages.py   (tools/check-facts.py が、作り直し忘れと手での直しを落とす)
 """
@@ -54,6 +54,9 @@ _spec.loader.exec_module(bp)
 APP = {
     "kasane": ("assets/kasane-today.webp", 600, 1304, "かさね日記のきょうの画面。きょうの気温と、同じくらいの気温だった日の写真、去年の同じ日の写真が並ぶ", "かさね日記を見る"),
 }
+APP_EN = {
+    "kasane": ("en/kasane-diary/img/app-01.webp", 640, 1390, "Kasane after importing, with photos from the same day last year and 2 years ago", "See Kasane"),
+}
 ICON = {"kasane": "kasane-diary/img/icon.png", "tabiehon": "tabiehon/img/icon.png"}  # 無い製品と会社のページは favicon-32.png
 
 
@@ -73,8 +76,9 @@ def load(path: Path):
 
 def block_app(page: Path, meta: dict, inner: str) -> str:
     """:::app … ::: = 製品の紹介の枠。文は本文、絵とボタンは製品ごとに決まっている。"""
-    img, w, h, alt, label = APP[meta["product"]]
-    home = bp.rel(page, bp.PRODUCTS[meta["product"]][1])
+    lang = meta.get("lang", "ja")
+    img, w, h, alt, label = (APP_EN if lang == "en" else APP)[meta["product"]]
+    home = bp.rel(page, bp.LANG[lang]["products"][meta["product"]][1])
     return (f'<div class="app">\n<div>\n{md(inner)}\n<p><a class="btn" href="{home}">{label}</a></p>\n</div>\n'
             f'<img src="{bp.rel(page, img)}" width="{w}" height="{h}" alt="{alt}" loading="lazy">\n</div>')
 
@@ -240,7 +244,8 @@ def markdown_page(src: Path) -> str:
     def block(m):
         kind, inner = m.group(1), m.group(2)
         if kind == "app":
-            return f"{inner.strip()}\n\n[{APP[prod][4]}](/{bp.PRODUCTS[prod][1]})"  # 英語の記事で使うときは、APP に英語の分を足す
+            en = meta.get("lang") == "en"
+            return f"{inner.strip()}\n\n[{(APP_EN if en else APP)[prod][4]}](/{bp.LANG['en' if en else 'ja']['products'][prod][1]})"
         if kind == "kv":
             rows = [line.split("|", 1) for line in inner.splitlines() if line.strip()]
             return "| 項目 | 内容 |\n|---|---|\n" + "\n".join(f"| {k.strip()} | {v.strip()} |" for k, v in rows)
@@ -296,19 +301,21 @@ def llms_txt() -> str:
     return s[:i] + sec + ("\n" + s[j + 1:] if j > 0 else "")
 
 
-def top_page() -> str:
-    """トップの「読みもの」の、自分のサイトの記事を、content/ から入れ直す。"""
-    s = (ROOT / "index.html").read_text(encoding="utf-8")
+def top_page(lang: str = "ja") -> str:
+    """トップの「読みもの」(英語は Guides)の、自分のサイトの記事を、content/ から入れ直す。"""
+    L = bp.LANG[lang]
+    name = L["top"] + "index.html"
+    s = (ROOT / name).read_text(encoding="utf-8")
     rows = {}
     for m in listed():
-        if m["kind"] == "article" and m.get("lang", "ja") == "ja":
-            row = m.get("yomimono") or bp.PRODUCTS[m["product"]][0]
-            href = "./" + (m["path"][: -len("index.html")] if m["path"].endswith("index.html") else m["path"])
+        if m["kind"] == "article" and m.get("lang", "ja") == lang:
+            row = m.get("yomimono") or L["products"][m["product"]][0]
+            href = "./" + (m["path"][: -len("index.html")] if m["path"].endswith("index.html") else m["path"])[len(L["top"]):]
             rows.setdefault(row, []).append(f'<li><a href="{href}">{html.escape(m["title"])}</a></li>')
     have = {m.group(2) for m in YOMI.finditer(s)}
     for row in rows:
         if row not in have:
-            raise SystemExit(f"index.html: 「読みもの」に「{row}」の行(<!-- yomi:{row} --><!-- /yomi -->)が無い。行を足すか、記事の頭の yomimono を直す")
+            raise SystemExit(f"{name}: 記事の一覧に「{row}」の行(<!-- yomi:{row} --><!-- /yomi -->)が無い。行を足すか、記事の頭の yomimono を直す")
     return YOMI.sub(lambda m: m.group(1) + "".join(rows.get(m.group(2), [])) + m.group(3), s)
 
 
@@ -321,6 +328,7 @@ def outputs() -> dict:
         out[ROOT / md_path(load(src)[0])] = markdown_page(src)
     out[ROOT / "llms.txt"] = llms_txt()
     out[ROOT / "index.html"] = top_page()
+    out[ROOT / "en" / "index.html"] = top_page("en")
     return out
 
 

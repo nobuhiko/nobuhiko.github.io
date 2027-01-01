@@ -11,6 +11,7 @@ search: 写真 クラウド 比較
 image: kasane-diary/img/photo-storage-ogp.png
 published: 2026-12-31
 modified: 2027-01-01
+en: en/kasane-diary/photo-storage/
 ---
 
 動画をたくさん撮る人と、Androidの人には、Googleフォトが合います。2TBで比べると月1,450円で、3社の中でいちばん安く使えます。
