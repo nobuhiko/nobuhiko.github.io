@@ -42,7 +42,8 @@ TARGETS = [
 
 # 手書きの HTML のまま、頭・パンくず・足だけを parts/ の型から入れるページ(紹介ページなど)。読むページ(記事・規約)は content/ の Markdown から丸ごと作るので、ここには入れない
 KATA = ["index.html", "kasane-diary/index.html", "tabiehon/index.html", "ec-cube/index.html", "ec-cube/aio/index.html", "ec-cube/ai-assistant/index.html",
-        "ec-cube/accounting-link/index.html", "ec-cube/guest/index.html", "ec-cube/refund-request/index.html"]
+        "ec-cube/accounting-link/index.html", "ec-cube/guest/index.html", "ec-cube/refund-request/index.html",
+        "en/index.html", "en/kasane-diary/index.html", "en/shisa/index.html"]
 
 
 def part(text: str, start):
@@ -100,7 +101,7 @@ def crumbs() -> list:
     out = []
     for f in sorted(ROOT.rglob("*.html")):
         name = f.relative_to(ROOT).as_posix()
-        if name.startswith(NOT_PAGES) or name.startswith(("en/", "parts/")) or "/_src/" in name:
+        if name.startswith(NOT_PAGES) or name.startswith("parts/") or "/_src/" in name:
             continue
         s = f.read_text(encoding="utf-8")
         m = re.search(r'<nav class="ul-crumbs".*?</nav>', s, re.S)
