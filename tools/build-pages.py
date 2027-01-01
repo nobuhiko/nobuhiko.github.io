@@ -35,7 +35,7 @@ import markdown
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content"
 BASE = "https://umiushi-lab.com"
-V = "20270101f"  # CSS の版。assets/doc.css か chrome.css を変えたら進める
+V = "20270101g"  # CSS の版。assets/doc.css か chrome.css を変えたら進める
 _spec = importlib.util.spec_from_file_location("build_parts", ROOT / "tools" / "build-parts.py")
 bp = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(bp)

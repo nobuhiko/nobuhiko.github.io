@@ -2,7 +2,8 @@
    ページの CSS に左右されないよう、字・色・幅・高さをここで決める。ページの側から .ul-* を上書きしない */
 .ul-head, .ul-foot, .ul-crumbs { font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif; font-weight:500; letter-spacing:0; color:#15181c; -webkit-font-smoothing:antialiased; }
 .ul-head *, .ul-foot *, .ul-crumbs * { box-sizing:border-box; }
-.ul-head { position:static; background:#fff; border-bottom:1px solid #dfe3e6; }
+/* トップは、ページ全体に水面の絵が重なる。頭と足は、その上に出す */
+.ul-head { position:relative; z-index:10; background:#fff; border-bottom:1px solid #dfe3e6; }
 .ul-head .in, .ul-foot .in { max-width:1120px; margin:0 auto; padding:0 24px; }
 .ul-head .in { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:56px; }
 .ul-head .where { display:flex; align-items:center; gap:10px; min-width:0; font-size:15px; font-weight:700; white-space:nowrap; }
@@ -12,7 +13,7 @@
 .ul-head nav { display:flex; gap:20px; font-size:14px; }
 .ul-head nav a { color:#15181c; text-decoration:none; white-space:nowrap; padding:6px 0; }
 .ul-head nav a:hover, .ul-foot a:hover { text-decoration:underline; text-underline-offset:4px; }
-.ul-foot { margin-top:80px; background:#fff; border-top:1px solid #dfe3e6; padding:36px 0 48px; font-size:14px; line-height:1.9; color:#4b5259; }
+.ul-foot { position:relative; z-index:10; margin-top:80px; background:#fff; border-top:1px solid #dfe3e6; padding:36px 0 48px; font-size:14px; line-height:1.9; color:#4b5259; }
 .ul-foot .row { display:flex; flex-wrap:wrap; gap:4px 20px; margin:0 0 10px; }
 .ul-foot .row b { color:#15181c; font-weight:700; margin-right:4px; }
 .ul-foot a { color:#4b5259; text-decoration:none; }
