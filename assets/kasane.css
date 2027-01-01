@@ -18,8 +18,8 @@ body.kasane.doc .crumbs a { text-underline-offset:3px; }
 body.kasane.doc main .asof { margin:0 0 32px; font-size:15px; color:var(--mute); }
 body.kasane.doc main h1 { margin:0 0 16px; font-size:clamp(28px,4.6vw,38px); line-height:1.35; }
 body.kasane.doc main h2 { margin:64px 0 20px; font-size:clamp(22px,3vw,28px); line-height:1.45; letter-spacing:-.01em; }
-/* 1 行は 40 字まで(表は幅いっぱい)。本文の字間は字の大きさの 2%(デジタル庁デザインシステムと同じ) */
-body.kasane.doc main :is(h1, h2, p, ul, ol) { max-width:42.5rem; }
+/* 本文の 1 行は 40 字まで(見出しと表は幅いっぱい。見出しを 40 字の幅で切ると、入る題名が 2 行に割れた 2027-01-01)。本文の字間は字の大きさの 2%(デジタル庁デザインシステムと同じ) */
+body.kasane.doc main :is(p, ul, ol) { max-width:42.5rem; }
 body.kasane.doc main :is(p, li) { letter-spacing:.02em; line-break:strict; }
 body.kasane.doc main :is(h1, h2) { word-break:auto-phrase; text-wrap:balance; }
 body.kasane.doc main p { margin:0 0 1.2em; font-size:17px; line-height:1.95; }
