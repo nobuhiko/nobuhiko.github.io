@@ -10,6 +10,7 @@
     <!-- part:footer product=kasane -->…<!-- /part -->
 - product=: どの製品のページか(tools/build-parts.py の PRODUCTS の名前)。トップや特商法には付けない
 - en=: 英語のページがあるときだけ、その場所
+- abs: リンクを / から書く(404.html。どの深さの URL でも出るので、相対では書けない)
 - lang=en: 英語のページ。型は同じで、文字と製品の一覧だけ英語のもの(下の LANG と PRODUCTS_EN)になる。日本語のページがあれば ja= でその場所
 頭と足の見た目は assets/chrome.css。ページの CSS からは変えられないように、字も色も幅もそこで決めてある
 直すのは parts/ の中。使い方: python3 tools/build-parts.py   (tools/check-facts.py が、作り直し忘れを落とす)
@@ -69,6 +70,8 @@ def render(page: Path, name: str, args: str) -> str:
 
 def render_opts(page: Path, name: str, opts: dict) -> str:
     L = LANG[opts.get("lang", "ja")]
+    # abs: どの深さの URL でも出るページ(404.html)用。リンクを / から書く
+    rel = (lambda _page, t: t if "://" in t else "/" + t) if "abs" in opts else globals()["rel"]
     prod = L["products"].get(opts.get("product", ""))
     text = (PARTS / f"{name}.html").read_text(encoding="utf-8").rstrip("\n")
     root = rel(page, L["top"])

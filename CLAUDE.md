@@ -18,7 +18,7 @@
 - `content/` の原稿そのものは出さない(`.assetsignore`)。Markdown 版は、Worker が `text/markdown` と、HTML のページを指す `Link: rel="canonical"` を付けて返す
 - 作られた HTML・Markdown 版は手で直さない(検査で落ちる)。本文で使えない形が要るときは、ビューワーに部品を足す(`tools/build-pages.py` の `BLOCKS` と `assets/doc.css`)。いまある部品は `:::app`(製品の紹介の枠)、`:::kv`(項目と中身の表)、`:::faq`(よくある質問。見える形と構造化データを同じ文から作る)
 - **読むページは、14 枚とも Markdown**: 記事 3 本(写真クラウドの比較、EC-CUBE と PHP、システムエラー)は日本語と英語。かさね日記の規約 2 枚(英語版も)、たびえほんの規約 2 枚、のれまもの記事 2 枚と利用規約、特商法。`noremamo/_src/*.tpl` に残っているのは、のれまもの紹介ページ 2 枚(EC-CUBE 版・WordPress 版)だけ
-- 頭・パンくず・足の型は `parts/header.html`・`crumbs.html`・`footer.html` の 1 組で、日本語の全ページが使う(`404.html` だけ別。どの深さの URL でも出るので、リンクを / から書いている)。製品の名前・置き場・規約類は `tools/build-parts.py` の `PRODUCTS`。手書きの HTML で型を使うページは `tools/check-facts.py` の `KATA`、のれまもの紹介ページは `tools/build-noremamo.py` が同じ型を呼ぶ。見た目は `assets/chrome.css` だけで決まる
+- 頭・パンくず・足の型は `parts/header.html`・`crumbs.html`・`footer.html` の 1 組で、全ページが使う(`404.html` も同じ型。どの深さの URL でも出るので、印に `abs` を付けて、リンクを / から書かせている)。製品の名前・置き場・規約類は `tools/build-parts.py` の `PRODUCTS`。手書きの HTML で型を使うページは `tools/check-facts.py` の `KATA`、のれまもの紹介ページは `tools/build-noremamo.py` が同じ型を呼ぶ。見た目は `assets/chrome.css` だけで決まる
 - 英語のページ(`en/`)も、同じ型と同じビューワーを使う(2027-01-01)。型は 1 組のままで、文字と製品の一覧だけを `tools/build-parts.py` の `LANG` と `PRODUCTS_EN` が入れ替える。手書きの HTML は印に `lang=en`(日本語のページがあれば `ja=…`)、読むページは `content/en/` に置いて頭に `lang: en`(日本語のページがあれば `ja: …`)。英語の記事を足すときも、`content/en/` に Markdown を 1 枚置く(英語のトップの「Guides」に自動で並ぶ。日本語の記事と組にするときは、両方の頭に `en:` と `ja:`)
 
 
