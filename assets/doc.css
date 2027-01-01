@@ -13,6 +13,7 @@ body.doc main h1 { margin:0 0 16px; font-size:clamp(28px,4.6vw,38px); line-heigh
 body.doc main h1 span { display:block; }
 body.doc main h1 span + span { margin-top:6px; font-size:.72em; }
 body.doc main h2 { margin:64px 0 20px; font-size:clamp(22px,3vw,28px); line-height:1.45; letter-spacing:-.01em; }
+body.doc main h3 { margin:40px 0 14px; font-size:clamp(18px,2.2vw,21px); font-weight:700; line-height:1.55; }
 /* 本文の 1 行は 40 字まで(見出しと表は幅いっぱい)。字間は字の大きさの 2% */
 body.doc main :is(p, ul, ol) { max-width:42.5rem; }
 body.doc main :is(p, li) { font-size:17px; line-height:1.95; letter-spacing:.02em; line-break:strict; }
@@ -20,6 +21,13 @@ body.doc main p { margin:0 0 1.2em; }
 body.doc main :is(ul, ol) { margin:0 0 1.2em; padding-left:1.4em; }
 body.doc main :is(p, li) a { text-underline-offset:4px; }
 body.doc main code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.9em; padding:.1em .35em; border-radius:4px; background:#f1f3f5; letter-spacing:0; overflow-wrap:anywhere; }
+/* ``` で囲んだ枠(コマンド、ログ、そのまま送れる文) */
+body.doc main pre { margin:0 0 1.4em; padding:16px 18px; border:1px solid var(--line); border-radius:8px; background:#f6f7f8; overflow-x:auto; font-size:14px; line-height:1.8; white-space:pre-wrap; overflow-wrap:anywhere; }
+body.doc main pre code { padding:0; background:none; font-size:inherit; }
+/* 「出典: 」の段落は小さく。よくある質問(:::faq)は、問いを太く */
+body.doc main p.src { font-size:15px; line-height:1.9; color:var(--mute); max-width:none; }
+body.doc main p.qa { margin-bottom:1.6em; }
+body.doc main p.cta { margin-top:1.6em; }
 /* 表: 1 列目は行の見出し。スマホでは横に送れて、1 列目は左に残る */
 body.doc .scroll { overflow-x:auto; margin:0 0 28px; }
 body.doc .scroll table { width:100%; border-collapse:collapse; font-size:15px; line-height:1.65; font-variant-numeric:tabular-nums; }
@@ -47,6 +55,7 @@ body.doc main ul.src li { margin-bottom:8px; font-size:15px; line-height:1.9; }
   body.doc .scroll table { font-size:14px; }
   body.doc .scroll :is(th, td) { padding:10px 12px 10px 0; }
   body.doc .scroll .kv th { width:7em; }
+  body.doc main pre { font-size:13px; padding:12px 14px; }
   body.doc .scroll .cmp { width:680px; }
   body.doc .scroll .cmp tbody th, body.doc .scroll .cmp thead td { position:sticky; left:0; background:#fff; white-space:normal; }
   body.doc .scroll .cmp thead td { width:6.4em; }
