@@ -9,6 +9,8 @@ content/<どこか>.md の形:
     ---
     path: kasane-diary/photo-storage/index.html   出す場所(URL は変えない)
     kind: article | page                          article は記事(公開日が要る)。page は規約など
+    schema: TechArticle(記事の構造化データの種類。無ければ Article)   headline: …(構造化データの題名。無ければ title と sub)
+    og_title: …(無ければ title と sub)
     product: kasane                               tools/build-parts.py の PRODUCTS の名前。無ければ会社のページ
     title: …        sub: …(題名の 2 行目)      crumb: …(パンくずの短い名前)
     head_title: …(<title>。無ければ title)      description: …
@@ -17,7 +19,7 @@ content/<どこか>.md の形:
     ---
     本文(Markdown)。サイトの中へのリンクは / から書く(ページからの相対の場所に直して出す)
 
-本文で使える形: 見出し(##。`## 見出し {#id}` で場所の名前)、段落、箇条書き、番号つき、表、リンク、強調、`コード`、<br>、<time>。部品は下の BLOCKS。
+本文で使える形: 見出し(##・###。`## 見出し {#id}` で場所の名前)、段落、箇条書き、番号つき、表、リンク、強調、`コード`、``` で囲んだ枠、ボタン(`[文字](場所){.btn}`)、<br>、<time>。部品は下の BLOCKS。
 部品を足すときは、BLOCKS と assets/doc.css に足す(ページの側に HTML や CSS を書かない)。
 使い方: python3 tools/build-pages.py   (tools/check-facts.py が、作り直し忘れと手での直しを落とす)
 """
@@ -33,7 +35,7 @@ import markdown
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content"
 BASE = "https://umiushi-lab.com"
-V = "20270101e"  # CSS の版。assets/doc.css か chrome.css を変えたら進める
+V = "20270101f"  # CSS の版。assets/doc.css か chrome.css を変えたら進める
 _spec = importlib.util.spec_from_file_location("build_parts", ROOT / "tools" / "build-parts.py")
 bp = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(bp)
@@ -77,11 +79,29 @@ def block_kv(page: Path, meta: dict, inner: str) -> str:
     return '<div class="scroll"><table class="kv"><tbody>\n' + "\n".join(rows) + "\n</tbody></table></div>"
 
 
-BLOCKS = {"app": block_app, "kv": block_kv}
+def plain(text: str) -> str:
+    """Markdown の文から、記号を外した字だけ(構造化データ用)。"""
+    return html.unescape(re.sub(r"<[^>]+>", "", md(text))).strip()
+
+
+def block_faq(page: Path, meta: dict, inner: str) -> str:
+    """:::faq … ::: = よくある質問。「Q: 」「A: 」を 1 組ずつ。見える形と、構造化データ(FAQPage)の両方を、同じ文から作る。"""
+    out = []
+    for qa in re.split(r"\n\s*\n", inner.strip()):
+        m = re.match(r"Q: (.*)\nA: (.*)", qa.strip(), re.S)
+        if not m:
+            raise SystemExit(f"{meta['path']}: :::faq の中は「Q: …」の次の行に「A: …」")
+        q, a = m.group(1).strip(), m.group(2).strip()
+        meta.setdefault("_faq", []).append((plain(q), plain(a)))
+        out.append(f'<p class="qa"><strong>{md(q)[len("<p>"):-len("</p>")]}</strong><br>{md(a)[len("<p>"):-len("</p>")]}</p>')
+    return "\n".join(out)
+
+
+BLOCKS = {"app": block_app, "kv": block_kv, "faq": block_faq}
 
 
 def md(text: str) -> str:
-    return markdown.markdown(text, extensions=["tables", "attr_list"], output_format="html")
+    return markdown.markdown(text, extensions=["tables", "attr_list", "fenced_code"], output_format="html")
 
 
 def body_html(page: Path, meta: dict, text: str) -> str:
@@ -103,11 +123,17 @@ def body_html(page: Path, meta: dict, text: str) -> str:
         if cmp_:
             t = re.sub(r'(<thead>\s*<tr>\s*)<th scope="col"></th>', r"\1<td></td>", t)
         head, tail = t.split("<tbody>", 1)
-        tail = re.sub(r"(<tr>\s*)<td>(.*?)</td>", r'\1<th scope="row">\2</th>', tail, flags=re.S)
+        # 1 列目が短い字だけ(コードやリンクが無い)の表は、1 列目を行の見出しにする
+        first = re.findall(r"<tr>\s*<td>(.*?)</td>", tail, flags=re.S)
+        if first and all("<" not in c and len(c) <= 16 for c in first):
+            tail = re.sub(r"(<tr>\s*)<td>(.*?)</td>", r'\1<th scope="row">\2</th>', tail, flags=re.S)
         t = head + "<tbody>" + tail
         return f'<div class="scroll" tabindex="0" role="region" aria-label="{html.escape(m.group("label"))}"><table{" class=\"cmp\"" if cmp_ else ""}>' + t[len("<table>"):] + "</div>"
 
     h = re.sub(r"(?P<pre><h2[^>]*>(?P<label>[^<]*)</h2>(?:(?!<h2>).)*?)(?P<t><table>.*?</table>)", lambda m: m.group("pre") + table(_T(m)), h, flags=re.S)
+    # 「出典: 」で始まる段落と、ボタンだけの段落
+    h = h.replace("<p>出典:", '<p class="src">出典:')
+    h = re.sub(r'<p>(<a class="btn"[^>]*>[^<]*</a>)</p>', r'<p class="cta">\1</p>', h)
     # 「確かめたページ」の下の箇条書きは、出典の一覧の形
     h = re.sub(r"(<h2>確かめたページ</h2>(?:(?!<h2>).)*?)<ul>", r'\1<ul class="src">', h, flags=re.S)
     # サイトの中へのリンクを、このページからの相対の場所に
@@ -135,13 +161,16 @@ def render(src: Path) -> tuple:
     graph = []
     full = meta["title"] + (" " + meta["sub"] if meta.get("sub") else "")
     if meta["kind"] == "article":
-        art = {"@type": "Article", "headline": full, "description": meta["description"], "inLanguage": "ja",
+        art = {"@type": meta.get("schema", "Article"), "headline": meta.get("headline", full), "description": meta["description"], "inLanguage": "ja",
                "datePublished": meta["published"], "dateModified": meta.get("modified", meta["published"]), "mainEntityOfPage": url}
         if meta.get("image"):
             art["image"] = BASE + "/" + meta["image"]
         art["author"] = org
         art["publisher"] = org
         graph.append(art)
+    body = body_html(page, meta, text)
+    if meta.get("_faq"):
+        graph.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in meta["_faq"]]})
     graph.append({"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]})
     e = html.escape
     og_image = (f'<meta property="og:image" content="{BASE}/{meta["image"]}">\n<meta property="og:image:width" content="1200">\n'
@@ -151,11 +180,11 @@ def render(src: Path) -> tuple:
     h1 = f"<span>{e(meta['title'])}</span> <span>{e(meta['sub'])}</span>" if meta.get("sub") else e(meta["title"])
     fill = {
         "source": src.relative_to(ROOT).as_posix(), "head_title": e(meta.get("head_title", meta["title"])), "description": e(meta["description"]),
-        "og_title": e(full), "og_type": "article" if meta["kind"] == "article" else "website", "url": url, "og_image": og_image,
+        "og_title": e(meta.get("og_title", full)), "og_type": "article" if meta["kind"] == "article" else "website", "url": url, "og_image": og_image,
         "alternates": alternates, "jsonld": json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1),
         "icon": bp.rel(page, ICON.get(prod, "favicon-32.png")), "root": bp.rel(page, ""), "v": V,
         "header": bp.render_opts(page, "header", opts), "crumbs": bp.render_opts(page, "crumbs", {**opts, "title": crumb}),
-        "h1": h1, "body": body_html(page, meta, text), "footer": bp.render_opts(page, "footer", opts),
+        "h1": h1, "body": body, "footer": bp.render_opts(page, "footer", opts),
     }
     out = (ROOT / "parts" / "page.html").read_text(encoding="utf-8")
     for k, v in fill.items():
