@@ -17,7 +17,7 @@ content/<どこか>.md の形:
     ---
     本文(Markdown)。サイトの中へのリンクは / から書く(ページからの相対の場所に直して出す)
 
-本文で使える形: 見出し(##)、段落、箇条書き、番号つき、表、リンク、強調、<time>。部品は下の BLOCKS。
+本文で使える形: 見出し(##。`## 見出し {#id}` で場所の名前)、段落、箇条書き、番号つき、表、リンク、強調、`コード`、<br>、<time>。部品は下の BLOCKS。
 部品を足すときは、BLOCKS と assets/doc.css に足す(ページの側に HTML や CSS を書かない)。
 使い方: python3 tools/build-pages.py   (tools/check-facts.py が、作り直し忘れと手での直しを落とす)
 """
@@ -33,7 +33,7 @@ import markdown
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content"
 BASE = "https://umiushi-lab.com"
-V = "20270101d"  # CSS の版。assets/doc.css か chrome.css を変えたら進める
+V = "20270101e"  # CSS の版。assets/doc.css か chrome.css を変えたら進める
 _spec = importlib.util.spec_from_file_location("build_parts", ROOT / "tools" / "build-parts.py")
 bp = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(bp)
@@ -42,7 +42,7 @@ _spec.loader.exec_module(bp)
 APP = {
     "kasane": ("assets/kasane-today.webp", 600, 1304, "かさね日記のきょうの画面。きょうの気温と、同じくらいの気温だった日の写真、去年の同じ日の写真が並ぶ", "かさね日記を見る"),
 }
-ICON = {"kasane": "kasane-diary/img/icon.png"}
+ICON = {"kasane": "kasane-diary/img/icon.png", "tabiehon": "tabiehon/img/icon.png"}  # 無い製品と会社のページは favicon-32.png
 
 
 def load(path: Path):
@@ -67,11 +67,21 @@ def block_app(page: Path, meta: dict, inner: str) -> str:
             f'<img src="{bp.rel(page, img)}" width="{w}" height="{h}" alt="{alt}" loading="lazy">\n</div>')
 
 
-BLOCKS = {"app": block_app}
+def block_kv(page: Path, meta: dict, inner: str) -> str:
+    """:::kv … ::: = 「項目 | 中身」を 1 行ずつ。見出しの行が無い表(特商法の事業者の表など)。"""
+    rows = []
+    for line in inner.splitlines():
+        if line.strip():
+            k, v = line.split("|", 1)
+            rows.append(f'<tr><th scope="row">{html.escape(k.strip())}</th><td>{md(v.strip())[len("<p>"):-len("</p>")]}</td></tr>')
+    return '<div class="scroll"><table class="kv"><tbody>\n' + "\n".join(rows) + "\n</tbody></table></div>"
+
+
+BLOCKS = {"app": block_app, "kv": block_kv}
 
 
 def md(text: str) -> str:
-    return markdown.markdown(text, extensions=["tables"], output_format="html")
+    return markdown.markdown(text, extensions=["tables", "attr_list"], output_format="html")
 
 
 def body_html(page: Path, meta: dict, text: str) -> str:
@@ -97,7 +107,7 @@ def body_html(page: Path, meta: dict, text: str) -> str:
         t = head + "<tbody>" + tail
         return f'<div class="scroll" tabindex="0" role="region" aria-label="{html.escape(m.group("label"))}"><table{" class=\"cmp\"" if cmp_ else ""}>' + t[len("<table>"):] + "</div>"
 
-    h = re.sub(r"(?P<pre><h2>(?P<label>[^<]*)</h2>(?:(?!<h2>).)*?)(?P<t><table>.*?</table>)", lambda m: m.group("pre") + table(_T(m)), h, flags=re.S)
+    h = re.sub(r"(?P<pre><h2[^>]*>(?P<label>[^<]*)</h2>(?:(?!<h2>).)*?)(?P<t><table>.*?</table>)", lambda m: m.group("pre") + table(_T(m)), h, flags=re.S)
     # 「確かめたページ」の下の箇条書きは、出典の一覧の形
     h = re.sub(r"(<h2>確かめたページ</h2>(?:(?!<h2>).)*?)<ul>", r'\1<ul class="src">', h, flags=re.S)
     # サイトの中へのリンクを、このページからの相対の場所に
@@ -143,7 +153,7 @@ def render(src: Path) -> tuple:
         "source": src.relative_to(ROOT).as_posix(), "head_title": e(meta.get("head_title", meta["title"])), "description": e(meta["description"]),
         "og_title": e(full), "og_type": "article" if meta["kind"] == "article" else "website", "url": url, "og_image": og_image,
         "alternates": alternates, "jsonld": json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1),
-        "icon": bp.rel(page, ICON.get(prod, "apple-touch-icon.png")), "root": bp.rel(page, ""), "v": V,
+        "icon": bp.rel(page, ICON.get(prod, "favicon-32.png")), "root": bp.rel(page, ""), "v": V,
         "header": bp.render_opts(page, "header", opts), "crumbs": bp.render_opts(page, "crumbs", {**opts, "title": crumb}),
         "h1": h1, "body": body_html(page, meta, text), "footer": bp.render_opts(page, "footer", opts),
     }
