@@ -35,7 +35,7 @@ TARGETS = [
     ("llms.txt", "## のれまも", True, ()),
     ("index.html", 'id="security"', False, ()),
 ]
-# WordPress のページ(noremamo/wordpress/)と英語のページ(en/shisa/)は、まだ見ていない(本人 2026-12-14: WordPress は当面そのまま)
+# WordPress のページ(noremamo/wordpress/)と英語のページ(en/shisa/)の、のれまもの言い方と値段は、まだここに入れていない
 
 
 # 頭・パンくず・足を parts/ の型から作ると決めたページ(2027-01-01 はかさね日記の 4 枚から。型に移したら、ここに足す)
@@ -135,7 +135,7 @@ def main() -> int:
         if bp.build(p) != now:
             bad.append(f"{name}: 頭・パンくず・足が parts/ の型と違う。python3 tools/build-parts.py を回して git add する(直すのは parts/ の中)")
         outside = bp.MARK.sub("", now)
-        for tag in ("<header", "<footer", 'class="crumbs"'):
+        for tag in ("<header", "<footer", 'class="crumbs"', 'class="ul-crumbs"'):
             if tag in outside:
                 bad.append(f"{name}: 型の外に手書きの「{tag}」がある。頭・パンくず・足は parts/ から入れる")
     for name in KATA:

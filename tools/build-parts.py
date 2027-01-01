@@ -5,11 +5,12 @@
 「見た目バラバラがもうダメ」「1 本正しい形があって、そこからズレない」)。ページの側には頭と足を書かない。
 
 ページには印だけを置く。印と印のあいだは、この道具が毎回書き直す(手で直しても消える):
-    <!-- part:kasane-header opt en=../en/kasane-diary/ -->…<!-- /part -->
-    <!-- part:kasane-crumbs title=プライバシーポリシー -->…<!-- /part -->
-    <!-- part:kasane-footer -->…<!-- /part -->
-- opt: そのページの中を移動するリンク(できること・よくある質問)を出す。紹介ページだけ
+    <!-- part:header product=kasane en=../en/kasane-diary/ -->…<!-- /part -->
+    <!-- part:crumbs product=kasane title=プライバシーポリシー -->…<!-- /part -->
+    <!-- part:footer product=kasane -->…<!-- /part -->
+- product=: どの製品のページか(tools/build-parts.py の PRODUCTS の名前)。トップや特商法には付けない
 - en=: 英語のページがあるときだけ、その場所
+頭と足の見た目は assets/chrome.css。ページの CSS からは変えられないように、字も色も幅もそこで決めてある
 直すのは parts/ の中。使い方: python3 tools/build-parts.py   (tools/check-facts.py が、作り直し忘れを落とす)
 """
 import datetime
@@ -21,23 +22,43 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PARTS = ROOT / "parts"
 MARK = re.compile(r"<!-- part:([a-z-]+)((?: [^>]*?)?) -->.*?<!-- /part -->", re.S)
-# 製品ごとの置き場。頭と足の {k} は、ここへの相対の場所になる
-HOME = {"kasane": "kasane-diary"}
-OPT = {"kasane": '<a class="opt" href="#features">できること</a><a class="opt" href="#faq">よくある質問</a>'}
+# 製品: 名前、置き場、その製品の規約類(足の 3 行目に出る)。足の 1 行目は、この順で全製品
+PRODUCTS = {
+    "kasane": ("かさね日記", "kasane-diary/", [("プライバシーポリシー", "kasane-diary/privacy.html"), ("データの削除について", "kasane-diary/delete.html")]),
+    "tabiehon": ("たびえほん", "tabiehon/", [("プライバシーポリシー", "tabiehon/privacy.html"), ("データの削除について", "tabiehon/delete.html")]),
+    "kirerumae": ("きれるまえ", "https://kirerumae.com/", []),
+    "noremamo": ("のれまも", "noremamo/", [("利用規約", "noremamo/terms.html")]),
+    "eccube": ("EC-CUBE プラグイン", "ec-cube/", []),
+    "seaslug": ("世界のウミウシ", "https://seaslug.world/", []),
+}
+LEGAL = [("特定商取引法に基づく表記", "tokushoho.html")]
 
 
 def rel(page: Path, target: str) -> str:
+    """そのページから見た場所。外のサイトはそのまま。"""
+    if "://" in target:
+        return target
     r = os.path.relpath(ROOT / target, page.parent).replace(os.sep, "/")
-    return "./" if r == "." else r + "/"
+    if target == "" or target.endswith("/"):
+        return "./" if r == "." else r + "/"
+    return r if r.startswith(".") else "./" + r
 
 
 def render(page: Path, name: str, args: str) -> str:
-    product = name.split("-")[0]
     opts = dict(a.split("=", 1) if "=" in a else (a, "") for a in args.split())
+    prod = PRODUCTS.get(opts.get("product", ""))
     text = (PARTS / f"{name}.html").read_text(encoding="utf-8").rstrip("\n")
+    link = lambda pairs: "".join(f'<a href="{rel(page, u)}">{n}</a>' for n, u in pairs)
+    if name == "header":
+        product = f'<span class="sep" aria-hidden="true">›</span><a href="{rel(page, prod[1])}">{prod[0]}</a>' if prod else ""
+    elif name == "crumbs":
+        product = f'<li><a href="{rel(page, prod[1])}">{prod[0]}</a></li>' if prod else ""
+    else:
+        product = ""
     en = f'<a href="{opts["en"]}" hreflang="en" lang="en">English</a>' if "en" in opts else ""
-    return (text.replace("{k}", rel(page, HOME[product])).replace("{root}", rel(page, "."))
-            .replace("{opt}", OPT[product] if "opt" in opts else "").replace("{en}", en)
+    return (text.replace("{root}", rel(page, "")).replace("{product}", product).replace("{en}", en)
+            .replace("{products}", link((n, u) for n, u, _ in PRODUCTS.values()))
+            .replace("{legal}", link(LEGAL + (prod[2] if prod else [])))
             .replace("{title}", opts.get("title", "")).replace("{year}", str(datetime.date.today().year)))
 
 
