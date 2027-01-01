@@ -1,0 +1,19 @@
+# PR と main への push で、サイトの決まりを機械で見る(2027-01-01)。
+# .githooks/pre-commit は、手元で hooksPath を設定した人のコミットでしか走らない。クラウドの Claude のコミットでは走っていなかった
+name: check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  facts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 決めた言い方・英語へ飛ぶリンク・入口の無いページ・作り直し忘れ
+        run: python3 tools/check-facts.py

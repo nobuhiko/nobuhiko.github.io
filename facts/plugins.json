@@ -5,6 +5,32 @@
   "never": [
    {"text": "お客さん", "why": "のれまもは「お客さま」(利用規約と同じ)、EC-CUBE プラグインのページは「お客様」(2026-12-30)"}
   ],
+  "never_href": [
+    {
+      "text": "/en-us/",
+      "why": "日本語のページから英語のページへ飛ばさない(本人 2027-01-01「英語に飛んじゃうのは全部ダメ」)。Apple は /ja-jp/ に同じ番号のページがある"
+    },
+    {
+      "text": "aboutamazon.com",
+      "why": "英語の記事。Amazon.co.jp のページを使う(本人 2027-01-01)"
+    },
+    {
+      "text": "substack.com",
+      "why": "英語の記事。日本語のページからは note の記事へ(本人 2027-01-01)"
+    },
+    {
+      "text": "hl=en",
+      "why": "Google のヘルプは hl=ja で(本人 2027-01-01)"
+    }
+  ],
+  "yomimono_skip": {
+    "_about": "トップの「読みもの」に並べないと決めた note・Zenn の記事。tools/check-yomimono.py が、ここにも「読みもの」にも無い記事を出す",
+    "https://note.com/umiushi_lab/n/n0b93e1076989": "Nano Banana 3 の話。製品に結びつかない(2027-01-01)",
+    "https://zenn.dev/nobuhiko/articles/dependabot-cleanup-prompt": "製品に結びつかない(2027-01-01)",
+    "https://zenn.dev/nobuhiko/articles/sakura-ai-engine-agent-loop": "製品に結びつかない(2027-01-01)",
+    "https://zenn.dev/nobuhiko/articles/df658ed78d6733": "Built with Claude の日記。製品に結びつかない(2027-01-01)",
+    "https://zenn.dev/nobuhiko/articles/38b307fb922b26": "Product Hunt の話。製品に結びつかない(2027-01-01)"
+  },
   "skip": {
    "noremamo/wordpress/index.html": "本人 2026-12-14: WordPress は当面そのまま",
    "noremamo/_src/wordpress.tpl": "同上(WordPress のページの原稿)",
