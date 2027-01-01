@@ -19,6 +19,7 @@ body.doc main :is(p, li) { font-size:17px; line-height:1.95; letter-spacing:.02e
 body.doc main p { margin:0 0 1.2em; }
 body.doc main :is(ul, ol) { margin:0 0 1.2em; padding-left:1.4em; }
 body.doc main :is(p, li) a { text-underline-offset:4px; }
+body.doc main code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.9em; padding:.1em .35em; border-radius:4px; background:#f1f3f5; letter-spacing:0; overflow-wrap:anywhere; }
 /* 表: 1 列目は行の見出し。スマホでは横に送れて、1 列目は左に残る */
 body.doc .scroll { overflow-x:auto; margin:0 0 28px; }
 body.doc .scroll table { width:100%; border-collapse:collapse; font-size:15px; line-height:1.65; font-variant-numeric:tabular-nums; }
@@ -27,6 +28,8 @@ body.doc .scroll thead :is(th, td) { border-bottom:2px solid var(--ink); font-we
 body.doc .scroll tbody th { font-weight:700; white-space:nowrap; }
 body.doc .scroll .cmp { table-layout:fixed; }
 body.doc .scroll .cmp thead td { width:9.2em; }
+/* 項目と中身の表(:::kv)。見出しの行が無い */
+body.doc .scroll .kv th { width:11em; white-space:normal; }
 /* アプリの紹介の枠(:::app) */
 body.doc .app { display:grid; grid-template-columns:minmax(0,1fr) 200px; gap:40px; align-items:center; }
 body.doc .app img { width:100%; height:auto; border-radius:24px; box-shadow:0 0 0 1px var(--line); }
@@ -43,6 +46,7 @@ body.doc main ul.src li { margin-bottom:8px; font-size:15px; line-height:1.9; }
   body.doc .app img { border-radius:16px; }
   body.doc .scroll table { font-size:14px; }
   body.doc .scroll :is(th, td) { padding:10px 12px 10px 0; }
+  body.doc .scroll .kv th { width:7em; }
   body.doc .scroll .cmp { width:680px; }
   body.doc .scroll .cmp tbody th, body.doc .scroll .cmp thead td { position:sticky; left:0; background:#fff; white-space:normal; }
   body.doc .scroll .cmp thead td { width:6.4em; }
