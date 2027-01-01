@@ -4,6 +4,8 @@
 見るもの:
 - 書かないと決めた言い方(never)が残っていないか
 - サイトの全ページに、全ページで書かないと決めた言い方(site.never)が残っていないか(外すページは site.skip)
+- 日本語のページに、英語のページへ飛ぶリンク(site.never_href)が無いか
+- sitemap.xml に載っている日本語のページに、ほかのページからの入口(リンク)が 1 本以上あるか
 - のれまもの値段として、正本に無い金額が書かれていないか
 - noremamo/ のページが、いまの原稿と正本から作ったものと同じか(作り直し忘れ)
 直すのは正本か、そのファイル。使い方: python3 tools/check-facts.py
@@ -48,6 +50,42 @@ def part(text: str, start):
     return text[i:j if j > 0 else len(text)]
 
 
+def orphans() -> list:
+    """sitemap.xml の日本語のページのうち、ほかのページからリンクされていないもの(2027-01-01。記事を出したのに入口がトップの 1 か所だけだった)。"""
+    base = "https://umiushi-lab.com"
+    locs = re.findall(r"<loc>" + re.escape(base) + r"(/[^<]*)</loc>", (ROOT / "sitemap.xml").read_text(encoding="utf-8"))
+    want = {p for p in locs if p != "/" and not p.startswith("/en/")}
+    linked = {}
+    for f in ROOT.rglob("*.html"):
+        name = f.relative_to(ROOT).as_posix()
+        if name.startswith(NOT_PAGES) or name.startswith("en/") or "/_src/" in name:
+            continue
+        here = "/" + name
+        folder = here.rsplit("/", 1)[0] + "/"
+        for h in re.findall(r'<a\b[^>]*\bhref="([^"#?]+)', f.read_text(encoding="utf-8")):
+            if h.startswith(base):
+                t = h[len(base):] or "/"
+            elif "://" in h or h.startswith(("mailto:", "tel:")):
+                continue
+            else:
+                parts = []
+                for seg in ((h if h.startswith("/") else folder + h).split("/")):
+                    if seg == "..":
+                        if parts:
+                            parts.pop()
+                    elif seg not in ("", "."):
+                        parts.append(seg)
+                t = "/" + "/".join(parts) + ("/" if h.endswith("/") and parts else "")
+            for w in (t, t.rstrip("/") + "/", t + "index.html"):
+                linked.setdefault(w, set()).add(here)
+    out = []
+    for p in sorted(want):
+        me = {p, p + "index.html", p.rstrip("/") + "/index.html"}
+        if not (linked.get(p, set()) - me):
+            out.append(f"{p.lstrip('/')}: ほかのページからの入口(リンク)が無い。トップの「読みもの」か、関係する製品のページから指す")
+    return out
+
+
 def main() -> int:
     bad = []
     ok_yen = {f"{v:,}" for v in F["price"].values()}
@@ -76,6 +114,11 @@ def main() -> int:
         for n in SITE["never"]:
             if n["text"] in body:
                 bad.append(f"{name}: 「{n['text']}」が残っている。{n['why']}")
+        for h in re.findall(r'<a\b[^>]*\bhref="([^"]+)"', body):
+            for n in SITE.get("never_href", []):
+                if n["text"] in h:
+                    bad.append(f"{name}: リンク先「{h}」。{n['why']}")
+    bad += orphans()
     before = {p: p.read_bytes() for p in (ROOT / "noremamo").rglob("index.html")}
     subprocess.run([sys.executable, str(ROOT / "tools" / "build-noremamo.py")], check=True, capture_output=True)
     for p, old in before.items():
