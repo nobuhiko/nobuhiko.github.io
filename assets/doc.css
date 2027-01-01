@@ -1,0 +1,49 @@
+/* 読むページ(記事・規約)の見た目(2027-01-01)。本文は content/ の Markdown、HTML は tools/build-pages.py が作る。
+   このファイルだけで見た目が決まる(ほかの CSS は読まない)。頭・パンくず・足は assets/chrome.css。
+   ページごとの <style> は無い。形を足したいときは、ここと tools/build-pages.py に部品を足す */
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body.doc { --ink:#15181c; --mute:#4b5259; --line:#dfe3e6; margin:0; background:#fff; color:var(--ink); font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif; font-weight:500; line-height:1.75; -webkit-font-smoothing:antialiased; }
+body.doc a { color:inherit; }
+body.doc img { max-width:100%; display:block; }
+body.doc :focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
+body.doc main { max-width:808px; margin:0 auto; padding:40px 24px 0; }
+body.doc main h1, body.doc main h2 { font-weight:900; font-feature-settings:"palt"; word-break:auto-phrase; text-wrap:balance; }
+body.doc main h1 { margin:0 0 16px; font-size:clamp(28px,4.6vw,38px); line-height:1.35; letter-spacing:-.02em; }
+body.doc main h1 span { display:block; }
+body.doc main h1 span + span { margin-top:6px; font-size:.72em; }
+body.doc main h2 { margin:64px 0 20px; font-size:clamp(22px,3vw,28px); line-height:1.45; letter-spacing:-.01em; }
+/* 本文の 1 行は 40 字まで(見出しと表は幅いっぱい)。字間は字の大きさの 2% */
+body.doc main :is(p, ul, ol) { max-width:42.5rem; }
+body.doc main :is(p, li) { font-size:17px; line-height:1.95; letter-spacing:.02em; line-break:strict; }
+body.doc main p { margin:0 0 1.2em; }
+body.doc main :is(ul, ol) { margin:0 0 1.2em; padding-left:1.4em; }
+body.doc main :is(p, li) a { text-underline-offset:4px; }
+/* 表: 1 列目は行の見出し。スマホでは横に送れて、1 列目は左に残る */
+body.doc .scroll { overflow-x:auto; margin:0 0 28px; }
+body.doc .scroll table { width:100%; border-collapse:collapse; font-size:15px; line-height:1.65; font-variant-numeric:tabular-nums; }
+body.doc .scroll :is(th, td) { padding:14px 16px 14px 0; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; font-weight:500; }
+body.doc .scroll thead :is(th, td) { border-bottom:2px solid var(--ink); font-weight:700; }
+body.doc .scroll tbody th { font-weight:700; white-space:nowrap; }
+body.doc .scroll .cmp { table-layout:fixed; }
+body.doc .scroll .cmp thead td { width:9.2em; }
+/* アプリの紹介の枠(:::app) */
+body.doc .app { display:grid; grid-template-columns:minmax(0,1fr) 200px; gap:40px; align-items:center; }
+body.doc .app img { width:100%; height:auto; border-radius:24px; box-shadow:0 0 0 1px var(--line); }
+body.doc .btn { display:inline-flex; align-items:center; text-decoration:none; font-weight:700; font-size:16px; padding:14px 22px; border-radius:12px; background:var(--ink); color:#fff; white-space:nowrap; }
+body.doc .btn:hover { background:#000; }
+/* 出典の一覧(「確かめたページ」の下の箇条書き)は、小さく、幅いっぱい */
+body.doc main ul.src { max-width:none; padding-left:1.2em; }
+body.doc main ul.src li { margin-bottom:8px; font-size:15px; line-height:1.9; }
+@media (max-width:700px) {
+  body.doc main { padding:20px 16px 0; }
+  body.doc main h2 { margin-top:48px; }
+  body.doc main :is(p, li) { font-size:16px; }
+  body.doc .app { grid-template-columns:minmax(0,1fr) 120px; gap:20px; align-items:start; }
+  body.doc .app img { border-radius:16px; }
+  body.doc .scroll table { font-size:14px; }
+  body.doc .scroll :is(th, td) { padding:10px 12px 10px 0; }
+  body.doc .scroll .cmp { width:680px; }
+  body.doc .scroll .cmp tbody th, body.doc .scroll .cmp thead td { position:sticky; left:0; background:#fff; white-space:normal; }
+  body.doc .scroll .cmp thead td { width:6.4em; }
+}

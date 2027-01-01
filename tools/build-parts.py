@@ -45,7 +45,11 @@ def rel(page: Path, target: str) -> str:
 
 
 def render(page: Path, name: str, args: str) -> str:
-    opts = dict(a.split("=", 1) if "=" in a else (a, "") for a in args.split())
+    """印に書いた文字(product=… en=… title=…)から作る。"""
+    return render_opts(page, name, dict(a.split("=", 1) if "=" in a else (a, "") for a in args.split()))
+
+
+def render_opts(page: Path, name: str, opts: dict) -> str:
     prod = PRODUCTS.get(opts.get("product", ""))
     text = (PARTS / f"{name}.html").read_text(encoding="utf-8").rstrip("\n")
     link = lambda pairs: "".join(f'<a href="{rel(page, u)}">{n}</a>' for n, u in pairs)

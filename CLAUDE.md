@@ -1,16 +1,22 @@
 # umiushi-lab.com(会社のサイト)
 
-静的なファイルをそのまま出す。組み立ては無い(`noremamo/` だけ `tools/build-noremamo.py` で作る)。
+静的なファイルをそのまま出す。HTML は 3 通りの作り方がある。
 
-## 頭・パンくず・足は、型から入れる(2027-01-01 から)
+| ページ | 書く場所 | 作る道具 |
+|---|---|---|
+| 読むページ(記事・規約) | `content/` の Markdown | `tools/build-pages.py`(ビューワー) |
+| 紹介ページなど、手書きの HTML | その HTML。頭・パンくず・足だけは印(`<!-- part:header … -->`)を置く | `tools/build-parts.py` |
+| のれまも(`noremamo/`) | `noremamo/_src/*.tpl` と `facts/plugins.json` | `tools/build-noremamo.py` |
 
-かさね日記の紹介ページ・記事・プライバシーポリシー・データの削除で、頭も足も色も字もばらばらだった(本人 2027-01-01「見た目バラバラがもうダメ」「1 本正しい形があって、そこからズレないならいい。毎回全部見直させなきゃいけない今の状態はすごく良くない」)。サイト全体では、頭が 9 種類、足が 10 種類あった。
+## 読むページは Markdown から作る(2027-01-01 から)
 
-- 頭・パンくず・足は、全ページ共通の型が 1 つずつ(`parts/header.html`・`crumbs.html`・`footer.html`)。ページには印(`<!-- part:header product=kasane -->…<!-- /part -->`)だけを置き、`python3 tools/build-parts.py` が中身を入れる。印のあいだを手で直しても、次に回したとき消える。直すのは `parts/` と、`tools/build-parts.py` の `PRODUCTS`(製品の名前・置き場・規約類)
-- 頭と足の見た目は `assets/chrome.css` だけで決まる(字・色・幅・高さ)。ページの CSS から `.ul-*` を上書きしない。1 回目は、同じ HTML を入れたのにページごとの CSS で幅と高さが変わり、そろわなかった
-- かさね日記のページの地と字は `assets/kasane.css`。読むページ(記事・規約)は `<body class="light kasane doc">`。本文は 1 行 40 字まで、17px(スマホ 16px)、行間 1.95、字間 2%。見出しには幅をかけない
-- 型に移したページは `tools/check-facts.py` の `KATA` に足す。手書きの頭や足が残っていると、PR の検査で落ちる
-- **いま型に入っているのは、かさね日記の 4 枚**。トップ・たびえほん・のれまも・EC-CUBE・特商法は、まだ手書き。移すときは、ページに印を置いて `KATA` に足すだけ(型は同じものを使う)
+本人 2027-01-01「世界のウミウシは、ブログを markdown にしてビューワーで統一してるからズレない」「html で自由にリッチに作るほうがそりゃいいんだけど、どんどんズレる現状、都度の修正の範囲がこまる」「ビューワーが持つ決まった部品を拡張すればなんぼでもいける」。
+
+- 書くのは `content/<製品>/<名前>.md` の本文と、頭の `--- … ---`(題名・説明文・出す場所など。項目は `tools/build-pages.py` の頭に書いてある)。`python3 tools/build-pages.py` が HTML を作る
+- 頭・パンくず・足・題名まわり・OGP・構造化データは、ビューワーが付ける。見た目は `assets/doc.css`(本文)と `assets/chrome.css`(頭と足)の 2 つだけで決まる。ページごとの `<style>` は無い
+- 作られた HTML は手で直さない(検査で落ちる)。本文で使えない形が要るときは、ビューワーに部品を足す(`tools/build-pages.py` の `BLOCKS` と `assets/doc.css`)。いまある部品は `:::app`(製品の紹介の枠)だけ
+- **いま Markdown になっているのは、かさね日記の 3 枚**(写真クラウドの比較・プライバシーポリシー・データの削除)。残りの読むページ(のれまもの記事 2 枚と利用規約、たびえほんの規約 2 枚、特商法)は、まだ HTML
+- 頭と足の型は `parts/header.html`・`crumbs.html`・`footer.html`。製品の名前・置き場・規約類は `tools/build-parts.py` の `PRODUCTS`。手書きの HTML で型を使うページは `tools/check-facts.py` の `KATA`(いまは、かさね日記の紹介ページ)
 
 
 ## 出し方(2026-11-24〜、Cloudflare Workers)
