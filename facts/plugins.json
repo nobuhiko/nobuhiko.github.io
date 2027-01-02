@@ -32,9 +32,7 @@
     "https://zenn.dev/nobuhiko/articles/38b307fb922b26": "Product Hunt の話。製品に結びつかない(2027-01-01)"
   },
   "skip": {
-   "noremamo/wordpress/index.html": "本人 2026-12-14: WordPress は当面そのまま",
-   "noremamo/_src/wordpress.tpl": "同上(WordPress のページの原稿)",
-   "en/": "英語のページ"
+   "en/": "英語のページ。日本語の言い方と「英語へ飛ぶリンク」の検査は当てはまらない"
   }
  },
  "noremamo": {

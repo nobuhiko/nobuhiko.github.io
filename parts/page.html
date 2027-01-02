@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- {source} から tools/build-pages.py が作る。このファイルを手で直さない(直すのは {source} と parts/) -->
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{head_title}</title>
+<meta name="description" content="{description}">
+<meta property="og:title" content="{og_title}">
+<meta property="og:description" content="{description}">
+<meta property="og:type" content="{og_type}">
+<meta property="og:url" content="{url}">
+<meta property="og:site_name" content="{site}">
+<meta property="og:locale" content="{locale}">
+{og_image}<link rel="canonical" href="{url}">
+{alternates}<script type="application/ld+json">
+{jsonld}
+</script>
+<link rel="icon" href="{icon}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="{root}assets/chrome.css?v={v}">
+<link rel="stylesheet" href="{root}assets/doc.css?v={v}">
+</head>
+<body class="doc">
+{header}
+<main>
+{crumbs}
+<h1>{h1}</h1>
+{body}
+</main>
+{footer}
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YYZQDTEPR0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YYZQDTEPR0');</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8e368a03b62f48a98ec3d3205e06c11d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

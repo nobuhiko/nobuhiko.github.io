@@ -1,9 +1,9 @@
 # noremamo/ の日本語のページの直し方
 
-`noremamo/index.html`・`noremamo/wordpress/index.html`・`noremamo/ec-cube-php/index.html`・`noremamo/ec-cube-system-error/index.html` は、ここにある原稿から道具が作る。**作られた index.html は手で直さない。**
+`noremamo/index.html`・`noremamo/wordpress/index.html` は、ここにある原稿から道具が作る。記事(`ec-cube-php/`・`ec-cube-system-error/`)と利用規約は、2027-01-01 から `content/noremamo/*.md` と `tools/build-pages.py`(サイトの CLAUDE.md)。**作られた index.html は手で直さない。**
 
 0. 値段・ストアの ID・決まった文(請求・解約・返金など)は、原稿ではなく `facts/plugins.json` を直す(原稿には `{{price.first|yen}}` のような穴が入っている。`facts/README.md`)
-1. 原稿を直す: `noremamo/_src/index.tpl`(EC-CUBE の LP)、`wordpress.tpl`(WordPress の LP)、`ec-cube-php.tpl`(対応表)、`ec-cube-system-error.tpl`(システムエラーの調べ方)。中身は HTML の断片。先頭の `<!--meta ... -->` に、題・説明・構造化データが入っている
+1. 原稿を直す: `noremamo/_src/index.tpl`(EC-CUBE の LP)、`wordpress.tpl`(WordPress の LP)。中身は HTML の断片。先頭の `<!--meta ... -->` に、題・説明・構造化データが入っている
 2. ページを作り直す: `python3 tools/build-noremamo.py`
 3. `git add noremamo tools && git commit`(sitemap.xml の日付は、コミットのときに自動で変わる)。main に push すると公開される
 

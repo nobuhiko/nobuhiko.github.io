@@ -3,11 +3,12 @@
 
 使い方: python3 tools/build-noremamo.py
 - 元は noremamo/_src/*.tpl(中身は HTML の断片。.html にすると、断片がそのままページとして公開されて検索に重なる)。先頭の <!--meta {...} --> に、置き場所(path)・種類(type)・題・説明・構造化データを書く
-- 種類: lp(商品のページ。パンくずなし)/ hub(商品を並べるページ)/ doc(調べもののページ。パンくずあり)
+- 種類: lp(商品のページ。パンくずなし)/ hub(商品を並べるページ)。調べもののページ(記事)は content/ の Markdown に移した
 - 出すのは noremamo/<path>index.html。作られたファイルは手で直さない(直すのは _src と、このファイルと shisa.css)
 - 値段・ストアの ID・決まった文は facts/plugins.json から入れる(原稿には {{price.first|yen}} のように穴を書く。facts/README.md)
 - 見た目は noremamo/noremamo.css(WordPress のページだけ shisa.css)。決まり: 不要なラベルや説明を避け、レイアウトに説明させる
 """
+import importlib.util
 import json
 import re
 from pathlib import Path
@@ -27,6 +28,11 @@ NOTICE = None  # 例: ("PHP2Shell に当たるかを見分けて、対策を入�
 GA = """<script async src="https://www.googletagmanager.com/gtag/js?id=G-YYZQDTEPR0"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YYZQDTEPR0');</script>"""
 
+
+# 頭と足は、全ページ共通の型(parts/ と tools/build-parts.py)から入れる(2027-01-01)
+_spec = importlib.util.spec_from_file_location("build_parts", ROOT / "tools" / "build-parts.py")
+bp = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(bp)
 
 FACTS = json.loads((ROOT / "facts" / "plugins.json").read_text(encoding="utf-8"))["noremamo"]
 
@@ -79,10 +85,9 @@ def build(src: Path) -> Path:
     main_close = "</div></main>" if meta["type"] == "doc" else "</main>"
     old = meta.get("theme") == "theme-wp"
     css, fonts = ("shisa.css", FONTS_OLD) if old else ("noremamo.css", FONTS_NEW)
-    icon = "" if old else f'<img src="{up}icon-50x50.png" width="26" height="26" alt="">'
-    brand = (f'<span class="name">{icon}{HUB_NAME}</span>' if not path
-             else f'<a class="name" href="{up}">{icon}{HUB_NAME}</a>')
-    top = f'<header class="top"><div class="wrap">{brand}<a class="lab" href="{root}">うみうしラボ</a></div></header>\n'
+    dest = ROOT / "noremamo" / path / "index.html"
+    top = bp.render_opts(dest, "header", {"product": "noremamo"}) + "\n"
+    foot = bp.render_opts(dest, "footer", {"product": "noremamo"})
     out = f"""<!doctype html>
 <html lang="ja">
 <head>
@@ -110,17 +115,17 @@ def build(src: Path) -> Path:
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{fonts}">
 <link rel="stylesheet" href="{up}{css}?v={CSS_VER}">
+<link rel="stylesheet" href="{root}assets/chrome.css?v=20270101g">
 </head>
 <body class="page-{meta["type"]}{(" " + meta["theme"]) if meta.get("theme") else ""}">
 {top}{notice}{crumb}{main_open}
 {body.strip()}
 {main_close}
-<footer class="foot"><div class="wrap"><span>© 2026 <a href="{root}">合同会社うみうしラボ</a></span><span><a href="{up}terms.html">利用規約</a><a href="{root}tokushoho.html">特定商取引法に基づく表記</a></span></div></footer>
+{foot}
 {GA}
 </body>
 </html>
 """
-    dest = ROOT / "noremamo" / path / "index.html"
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(out, encoding="utf-8")
     return dest

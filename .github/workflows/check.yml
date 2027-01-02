@@ -15,5 +15,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: pip install markdown
       - name: 決めた言い方・英語へ飛ぶリンク・入口の無いページ・作り直し忘れ
         run: python3 tools/check-facts.py

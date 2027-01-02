@@ -137,24 +137,15 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap"></noscript>
 <link rel="stylesheet" href="../assets/site.css?v=20261110">
+<link rel="stylesheet" href="../assets/chrome.css?v=20270101g">
+<link rel="stylesheet" href="../assets/kasane.css?v=20270101c">
 <style>
-/* 2026-12-26: 飾りの色は置かない。色が出るのは写真と、気温の帯(色 = 気温)だけ。このページだけ共通の site.css を上書き */
-body.kasane { --bg:#fff; --ink:#15181c; --mute:#4b5259; --faint:#6a727a; --glass:#fff; --glass-line:#dfe3e6; --nav:#fff; --radius:0px; background:#fff; font-family:"Zen Kaku Gothic New", "Hiragino Sans", sans-serif; font-weight:500; }
-body.kasane h1, body.kasane h2 { font-weight:900; letter-spacing:-.02em; font-feature-settings:"palt"; }
-body.kasane :focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
+/* 2026-12-26: 飾りの色は置かない。色が出るのは写真と、気温の帯(色 = 気温)だけ。地・字・頭・足は assets/kasane.css(かさね日記の全ページで共通)。ここは、このページだけの形 */
 
 /* 上の帯 */
-body.kasane .nav { position:static; border:0; backdrop-filter:none; -webkit-backdrop-filter:none; }
-body.kasane .nav-in { max-width:none; padding:14px 40px; }
-body.kasane .pill { border:0; padding:0; background:none; gap:20px; }
-body.kasane .pill a { padding:6px 0; }
-body.kasane .btn { background:var(--ink); color:#fff; border-radius:12px; box-shadow:none; font-size:16px; padding:14px 22px; white-space:nowrap; }
-body.kasane .btn:hover { transform:none; background:#000; }
 
 /* 最初の画面: 色は置かない。きょうの写真の上に言葉、となりに去年と 2 年前の同じ日 */
 .first { display:grid; grid-template-columns:minmax(0,1.62fr) minmax(400px,1fr); grid-template-rows:minmax(0,1fr) auto; gap:0 4px; height:calc(100svh - 58px); min-height:600px; max-height:1000px; }
-body.kasane .nav-in { padding-block:10px; }
-body.kasane .nav .pill a { color:var(--ink); }
 .now { position:relative; grid-row:1 / 3; overflow:hidden; color:#fff; }
 .now img, .before img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 .now img { object-position:56% 50%; }
@@ -250,7 +241,6 @@ body.kasane .last { padding:56px 0 88px; }
 body.kasane .last p { color:var(--ink); }
 body.kasane .last .btn { background:var(--ink); color:#fff; }
 body.kasane .last .btn:hover { background:#000; }
-body.kasane footer.site { margin-top:0; border:0; }
 body.kasane .grid { gap:36px 48px; }
 body.kasane .glass { border:0; padding:0; border-radius:0; backdrop-filter:none; -webkit-backdrop-filter:none; }
 .cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:40px 28px; }
@@ -282,7 +272,6 @@ body.kasane .plan-table tbody th { font-weight:700; width:11em; }
   .koyomi { width:100vw; margin-left:calc(50% - 50vw); gap:2px; }
 }
 @media (max-width:700px) {
-  body.kasane .nav-in { padding:8px 16px; }
   .koyomi .w { font-size:11px; line-height:20px; } .day { font-size:12px; } .day b, .day i { left:5px; } .day b { top:5px; } .day i { bottom:5px; }
   .day.next i { font-size:9px; letter-spacing:-.04em; }
   .day.today { outline-width:3px; outline-offset:-3px; } .day.today b { font-size:17px; left:7px; top:7px; } .day.today em { bottom:9px; font-size:10px; letter-spacing:-.04em; } .day.today svg { width:36%; }
@@ -301,16 +290,14 @@ body.kasane .plan-table tbody th { font-weight:700; width:11em; }
   body.kasane .plan-table { font-size:14px; } body.kasane .plan-table th, body.kasane .plan-table td { padding:10px 10px 10px 0; } body.kasane .plan-table tbody th { width:7.5em; }
 }
 @media (prefers-reduced-motion:reduce) { .slice, .slice .cap, .day { transition:none !important; animation:none !important; } }
+.vh { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
 </style>
 
 </head>
 <body class="light kasane">
-<header class="nav">
-  <div class="nav-in">
-    <a class="brand" href="./"><img src="./img/icon.png" alt="">かさね日記</a>
-    <nav class="pill"><a class="opt" href="#features">できること</a><a class="opt" href="#faq">よくある質問</a><a href="../en/kasane-diary/" hreflang="en" lang="en">English</a><a href="../">ほかのプロダクト</a></nav>
-  </div>
-</header>
+<!-- part:header product=kasane en=../en/kasane-diary/ -->
+<header class="ul-head"><div class="in"><div class="where"><a href="../"><img src="../apple-touch-icon.png" alt="" width="28" height="28">うみうしラボ</a><span class="sep" aria-hidden="true">›</span><a href="./">かさね日記</a></div><nav aria-label="サイト"><a href="../#products">プロダクト</a><a href="../#yomimono">読みもの</a><a href="../#company">会社</a><a href="../en/kasane-diary/" hreflang="en" lang="en">English</a></nav></div></header>
+<!-- /part -->
 
 <section class="first">
   <div class="now">
@@ -341,15 +328,15 @@ body.kasane .plan-table tbody th { font-weight:700; width:11em; }
     <div class="kion-top"><h2 id="kion-h"><span id="deg">16</span>℃の日、<br>この子なに着てた?</h2><p>けさは半袖? 長袖? 迷ったら、同じくらいの気温の日に着ていた服を見られます。朝のホームに、きょうの気温とその写真が並びます。夕方からはあしたの気温も出るので、前の晩に服を出しておけます。アプリの「気温でさがす」では、暑い日から寒い日まで写真が順に並び、見たい気温まで指で送れます。</p></div>
     <p class="line-note">写真を押すか、左右になぞると、気温が変わります。</p>
   <div class="line" id="line" role="group" aria-label="気温ごとの、その日に着ていた服">
-    <button type="button" class="slice" data-t="25" data-c="#f6a36a" aria-pressed="false" aria-label="25℃の日。黄色い半袖に、白い七分のズボンでボールをける"><img src="./img/kion-25.webp" width="1000" height="1200" alt="" loading="lazy" draggable="false"><span class="t">25</span><span class="cap"><span class="d">06.07<b>2025</b></span><span class="w"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>25<i>℃</i></span></span></button>
-    <button type="button" class="slice" data-t="23" data-c="#f8b771" aria-pressed="false" aria-label="23℃の日。白い半袖のパーカーに、茶色の半ズボン"><img src="./img/kion-23.webp" width="1000" height="1200" alt="" loading="lazy" draggable="false"><span class="t">23</span><span class="cap"><span class="d">05.03<b>2025</b></span><span class="w"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>23<i>℃</i></span></span></button>
-    <button type="button" class="slice" data-t="20" data-c="#f9d07f" aria-pressed="false" aria-label="20℃の日。白い半袖に、ひらひらのズボン"><img src="./img/kion-20.webp" width="1000" height="1200" alt="" loading="lazy" draggable="false"><span class="t">20</span><span class="cap"><span class="d">04.18<b>2025</b></span><span class="w"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>20<i>℃</i></span></span></button>
-    <button type="button" class="slice" data-t="19" data-c="#f3dc93" aria-pressed="false" aria-label="19℃の日。赤いハートの柄の、白い半袖"><img src="./img/kion-19.webp" width="1000" height="1200" alt="" loading="lazy" draggable="false"><span class="t">19</span><span class="cap"><span class="d">04.09<b>2026</b></span><span class="w"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>19<i>℃</i></span></span></button>
-    <button type="button" class="slice" data-t="16" data-c="#dbe3a6" aria-pressed="true" aria-label="16℃の日。白い上着に花がらのズボン、つばのある帽子"><img src="./img/kion-16.webp" width="1000" height="1200" alt="" loading="lazy" draggable="false"><span class="t">16</span><span class="cap"><span class="d">04.12<b>2026</b></span><span class="w"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>16<i>℃</i></span></span></button>
-    <button type="button" class="slice" data-t="13" data-c="#bfdcc4" aria-pressed="false" aria-label="13℃の日。黒い上着に、水玉のえり"><img src="./img/kion-13.webp" width="1000" height="1200" alt="" loading="lazy" draggable="false"><span class="t">13</span><span class="cap"><span class="d">04.08<b>2026</b></span><span class="w"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 11.1 3.5 3.5 0 0 0 7 18z"/></svg>13<i>℃</i></span></span></button>
-    <button type="button" class="slice" data-t="12" data-c="#b4d8d0" aria-pressed="false" aria-label="12℃の日。赤い上着"><img src="./img/kion-12.webp" width="1000" height="1200" alt="" loading="lazy" draggable="false"><span class="t">12</span><span class="cap"><span class="d">04.11<b>2026</b></span><span class="w"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 11.1 3.5 3.5 0 0 0 7 18z"/></svg>12<i>℃</i></span></span></button>
-    <button type="button" class="slice" data-t="6" data-c="#9fc6e2" aria-pressed="false" aria-label="6℃の日。赤い厚い上着に、白いニット帽"><img src="./img/kion-06.webp" width="1000" height="1200" alt="" loading="lazy" draggable="false"><span class="t">6</span><span class="cap"><span class="d">03.01<b>2026</b></span><span class="w"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>6<i>℃</i></span></span></button>
-    <button type="button" class="slice" data-t="1" data-c="#86aede" aria-pressed="false" aria-label="1℃の日。水色の厚い上着に、手袋とネックウォーマー"><img src="./img/kion-01.webp" width="1000" height="1200" alt="" loading="lazy" draggable="false"><span class="t">1</span><span class="cap"><span class="d">01.18<b>2026</b></span><span class="w"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M9 4l3 3 3-3M9 20l3-3 3 3"/></svg>1<i>℃</i></span></span></button>
+    <button type="button" class="slice" data-t="25" data-c="#f6a36a" aria-pressed="false"><img src="./img/kion-25.webp" width="1000" height="1200" alt="黄色い半袖に、白い七分のズボンでボールをける" loading="lazy" draggable="false"><span class="t">25</span><span class="cap"><span class="d">06.07<b>2025</b></span><span class="w"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>25<i>℃</i></span></span></button>
+    <button type="button" class="slice" data-t="23" data-c="#f8b771" aria-pressed="false"><img src="./img/kion-23.webp" width="1000" height="1200" alt="白い半袖のパーカーに、茶色の半ズボン" loading="lazy" draggable="false"><span class="t">23</span><span class="cap"><span class="d">05.03<b>2025</b></span><span class="w"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>23<i>℃</i></span></span></button>
+    <button type="button" class="slice" data-t="20" data-c="#f9d07f" aria-pressed="false"><img src="./img/kion-20.webp" width="1000" height="1200" alt="白い半袖に、ひらひらのズボン" loading="lazy" draggable="false"><span class="t">20</span><span class="cap"><span class="d">04.18<b>2025</b></span><span class="w"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>20<i>℃</i></span></span></button>
+    <button type="button" class="slice" data-t="19" data-c="#f3dc93" aria-pressed="false"><img src="./img/kion-19.webp" width="1000" height="1200" alt="赤いハートの柄の、白い半袖" loading="lazy" draggable="false"><span class="t">19</span><span class="cap"><span class="d">04.09<b>2026</b></span><span class="w"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>19<i>℃</i></span></span></button>
+    <button type="button" class="slice" data-t="16" data-c="#dbe3a6" aria-pressed="true"><img src="./img/kion-16.webp" width="1000" height="1200" alt="白い上着に花がらのズボン、つばのある帽子" loading="lazy" draggable="false"><span class="t">16</span><span class="cap"><span class="d">04.12<b>2026</b></span><span class="w"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>16<i>℃</i></span></span></button>
+    <button type="button" class="slice" data-t="13" data-c="#bfdcc4" aria-pressed="false"><img src="./img/kion-13.webp" width="1000" height="1200" alt="黒い上着に、水玉のえり" loading="lazy" draggable="false"><span class="t">13</span><span class="cap"><span class="d">04.08<b>2026</b></span><span class="w"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 11.1 3.5 3.5 0 0 0 7 18z"/></svg>13<i>℃</i></span></span></button>
+    <button type="button" class="slice" data-t="12" data-c="#b4d8d0" aria-pressed="false"><img src="./img/kion-12.webp" width="1000" height="1200" alt="赤い上着" loading="lazy" draggable="false"><span class="t">12</span><span class="cap"><span class="d">04.11<b>2026</b></span><span class="w"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 11.1 3.5 3.5 0 0 0 7 18z"/></svg>12<i>℃</i></span></span></button>
+    <button type="button" class="slice" data-t="6" data-c="#9fc6e2" aria-pressed="false"><img src="./img/kion-06.webp" width="1000" height="1200" alt="赤い厚い上着に、白いニット帽" loading="lazy" draggable="false"><span class="t">6</span><span class="cap"><span class="d">03.01<b>2026</b></span><span class="w"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>6<i>℃</i></span></span></button>
+    <button type="button" class="slice" data-t="1" data-c="#86aede" aria-pressed="false"><img src="./img/kion-01.webp" width="1000" height="1200" alt="水色の厚い上着に、手袋とネックウォーマー" loading="lazy" draggable="false"><span class="t">1</span><span class="cap"><span class="d">01.18<b>2026</b></span><span class="w"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M9 4l3 3 3-3M9 20l3-3 3 3"/></svg>1<i>℃</i></span></span></button>
   </div>
   </section>
 
@@ -431,7 +418,9 @@ body.kasane .plan-table tbody th { font-weight:700; width:11em; }
   </section>
 </main>
 
-<footer class="site"><div class="wrap"><span>© 2026 合同会社うみうしラボ</span><span><a href="./privacy.html">プライバシーポリシー</a> · <a href="./delete.html">データの削除について</a> · <a href="../">うみうしラボのプロダクト</a></span></div></footer>
+<!-- part:footer product=kasane -->
+<footer class="ul-foot"><div class="in"><p class="row"><b>プロダクト</b><a href="./">かさね日記</a><a href="../tabiehon/">たびえほん</a><a href="https://kirerumae.com/">きれるまえ</a><a href="../noremamo/">のれまも</a><a href="../ec-cube/">EC-CUBE プラグイン</a><a href="https://seaslug.world/">世界のウミウシ</a></p><p class="row"><a href="../#yomimono">読みもの</a><a href="../#company">会社</a></p><p class="row"><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="./privacy.html">プライバシーポリシー</a><a href="./delete.html">データの削除について</a></p><p class="copy">© 2027 合同会社うみうしラボ</p></div></footer>
+<!-- /part -->
 <script>
 // 「空いた日を、埋めたくなる」のこよみ: 2026 年 4 月(日曜始まりで 15 日が真ん中に来る月)。きょうの 15 日だけ空き、先の日は去年の土日の写真を半透明で出す。写真の無い日は日付だけ
 (() => {
@@ -446,7 +435,7 @@ body.kasane .plan-table tbody th { font-weight:700; width:11em; }
   box.style.setProperty('--last', PAST.length - first);
   box.innerHTML = [...'日月火水木金土'].map((w) => `<span class="w${w === '日' ? ' sun' : w === '土' ? ' sat' : ''}" aria-hidden="true">${w}</span>`).join('')
     + PAST.map(([d, name, t], n) => name ? `<div class="day past" style="--n:${n - first}">${img(name)}<b>${d}</b>${temp(t)}</div>` : blank(d)).join('')
-    + '<button type="button" class="day today" aria-label="きょうの 1 枚を貼る"><b>15</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.7"/></svg><em>きょうの1枚</em></button>'
+    + '<button type="button" class="day today"><b>15</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.7"/></svg><em>きょうの1枚</em><span class="vh">を貼る</span></button>'
     + NEXT.map(([d, name, t]) => name ? `<div class="day next">${img(name)}<b>${d}</b><i>去年 ${t}℃</i></div>` : blank(d)).join('');
 
   // きょうのマスに写真が入る。こよみが見えたら自動で「空き → 写真」を 2 回見せて、写真で止める。押したらそこで止めて、押すたびに切り替える
@@ -455,8 +444,8 @@ body.kasane .plan-table tbody th { font-weight:700; width:11em; }
   const photo = './img/koyomi/today.webp';
   const flip = () => {
     const done = today.classList.toggle('done');
-    today.innerHTML = done ? `<img src="${photo}" width="520" height="598" alt=""><b>15</b>${temp(16)}` : empty;
-    today.setAttribute('aria-label', done ? 'きょうの 1 枚を外す' : 'きょうの 1 枚を貼る');
+    // 読み上げの名前は、見えている字と同じ中身にする(aria-label で別の文を付けない)
+    today.innerHTML = done ? `<img src="${photo}" width="520" height="598" alt="きょうの 1 枚"><b>15</b>${temp(16)}<span class="vh">。押すと外す</span>` : empty;
   };
   let timer = 0;
   let left = 3;

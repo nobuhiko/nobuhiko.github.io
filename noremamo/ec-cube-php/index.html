@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- content/noremamo/ec-cube-php.md から tools/build-pages.py が作る。このファイルを手で直さない(直すのは content/noremamo/ec-cube-php.md と parts/) -->
 <html lang="ja">
 <head>
 <meta charset="utf-8">
@@ -7,7 +8,7 @@
 <meta name="description" content="EC-CUBE 3.0・4.0〜4.3 が動く PHP のバージョンの対応表。4.3 系は PHP 8.1〜8.3、4.2 系は 7.4〜8.1、3.0 系は 5.3.9〜7.1。PHP の脆弱性 PHP2Shell(CVE-2026-109618 / CVE-2026-109619)の修正が入ったバージョンと、自分のお店に入ったかの確かめ方もまとめました。">
 <meta property="og:title" content="EC-CUBE と PHP のバージョン対応表(3.0・4.0〜4.3)">
 <meta property="og:description" content="EC-CUBE 3.0・4.0〜4.3 が動く PHP のバージョンの対応表。4.3 系は PHP 8.1〜8.3、4.2 系は 7.4〜8.1、3.0 系は 5.3.9〜7.1。PHP の脆弱性 PHP2Shell(CVE-2026-109618 / CVE-2026-109619)の修正が入ったバージョンと、自分のお店に入ったかの確かめ方もまとめました。">
-<meta property="og:type" content="website">
+<meta property="og:type" content="article">
 <meta property="og:url" content="https://umiushi-lab.com/noremamo/ec-cube-php/">
 <meta property="og:site_name" content="うみうしラボ">
 <meta property="og:locale" content="ja_JP">
@@ -16,111 +17,243 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://umiushi-lab.com/noremamo/ec-cube-php/">
+<link rel="alternate" type="text/markdown" href="https://umiushi-lab.com/noremamo/ec-cube-php.md">
+<link rel="alternate" hreflang="ja" href="https://umiushi-lab.com/noremamo/ec-cube-php/">
+<link rel="alternate" hreflang="en" href="https://umiushi-lab.com/en/noremamo/ec-cube-php/">
+<link rel="alternate" hreflang="x-default" href="https://umiushi-lab.com/en/noremamo/ec-cube-php/">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "EC-CUBE と PHP のバージョン対応表(3.0・4.0〜4.3)、PHP の脆弱性 PHP2Shell への対応", "description": "EC-CUBE 3.0・4.0〜4.3 が動く PHP のバージョンの対応表。4.3 系は PHP 8.1〜8.3、4.2 系は 7.4〜8.1、3.0 系は 5.3.9〜7.1。PHP の脆弱性 PHP2Shell(CVE-2026-109618 / CVE-2026-109619)の修正が入ったバージョンと、自分のお店に入ったかの確かめ方もまとめました。", "inLanguage": "ja", "datePublished": "2026-11-15", "dateModified": "2026-12-30", "mainEntityOfPage": "https://umiushi-lab.com/noremamo/ec-cube-php/", "author": {"@type": "Organization", "@id": "https://umiushi-lab.com/#organization", "name": "合同会社うみうしラボ", "url": "https://umiushi-lab.com/"}, "publisher": {"@type": "Organization", "@id": "https://umiushi-lab.com/#organization", "name": "合同会社うみうしラボ", "url": "https://umiushi-lab.com/"}, "image": "https://umiushi-lab.com/noremamo/og.png"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "EC-CUBE 4.3 が対応する PHP のバージョンは?", "acceptedAnswer": {"@type": "Answer", "text": "EC-CUBE 4.3 系が対応する PHP は 8.1 〜 8.3 です。"}}, {"@type": "Question", "name": "EC-CUBE 3.0 が対応する PHP のバージョンは?", "acceptedAnswer": {"@type": "Answer", "text": "EC-CUBE 3.0 系が対応する PHP は 5.3.9 〜 7.1 です。どれも PHP のサポートは終わっています。"}}, {"@type": "Question", "name": "EC-CUBE 4.2 が対応する PHP のバージョンは?", "acceptedAnswer": {"@type": "Answer", "text": "EC-CUBE 4.2 系が対応する PHP は 7.4 〜 8.1 です。PHP 8.2・8.3 には、EC-CUBE 4.3 系が対応しています。"}}, {"@type": "Question", "name": "PHP 8.1 以前には、PHP2Shell の修正は入りますか?", "acceptedAnswer": {"@type": "Answer", "text": "サーバーによります。PHP 7.4・8.0・8.1 には、PHP の開発チームが修正のソースを GitHub で提供していて、それを入れるかどうかは、レンタルサーバーや OS の配布元が決めます。PHP 7.3 から 5 系に、自社で修正を入れた会社もあります。バージョンの番号は変わらないので、お使いのサーバーのお知らせを読んで確かめます。これは PHP2Shell にかぎった特別な対応です。"}}, {"@type": "Question", "name": "PHP のバージョンの番号を見れば、修正が入っているか分かりますか?", "acceptedAnswer": {"@type": "Answer", "text": "番号が 8.2.35、8.3.36、8.4.27、8.5.12 以上なら、入っています。それより前の番号では、番号だけではどちらとも言えません。番号を変えずに修正を入れるサーバー会社が多いためです(サポート中の 8.2 以上でも同じです)。サーバー会社のお知らせを読むか、問い合わせて確かめます。"}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "うみうしラボ", "item": "https://umiushi-lab.com/"}, {"@type": "ListItem", "position": 2, "name": "のれまも", "item": "https://umiushi-lab.com/noremamo/"}, {"@type": "ListItem", "position": 3, "name": "EC-CUBE と PHP のバージョン対応表", "item": "https://umiushi-lab.com/noremamo/ec-cube-php/"}]}]}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "EC-CUBE と PHP のバージョン対応表(3.0・4.0〜4.3)、PHP の脆弱性 PHP2Shell への対応",
+   "description": "EC-CUBE 3.0・4.0〜4.3 が動く PHP のバージョンの対応表。4.3 系は PHP 8.1〜8.3、4.2 系は 7.4〜8.1、3.0 系は 5.3.9〜7.1。PHP の脆弱性 PHP2Shell(CVE-2026-109618 / CVE-2026-109619)の修正が入ったバージョンと、自分のお店に入ったかの確かめ方もまとめました。",
+   "inLanguage": "ja",
+   "datePublished": "2026-11-15",
+   "dateModified": "2026-12-30",
+   "mainEntityOfPage": "https://umiushi-lab.com/noremamo/ec-cube-php/",
+   "image": "https://umiushi-lab.com/noremamo/og.png",
+   "author": {
+    "@type": "Organization",
+    "@id": "https://umiushi-lab.com/#organization",
+    "name": "合同会社うみうしラボ",
+    "url": "https://umiushi-lab.com/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://umiushi-lab.com/#organization",
+    "name": "合同会社うみうしラボ",
+    "url": "https://umiushi-lab.com/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "EC-CUBE 4.3 が対応する PHP のバージョンは?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "EC-CUBE 4.3 系が対応する PHP は 8.1 〜 8.3 です。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "EC-CUBE 3.0 が対応する PHP のバージョンは?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "EC-CUBE 3.0 系が対応する PHP は 5.3.9 〜 7.1 です。どれも PHP のサポートは終わっています。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "EC-CUBE 4.2 が対応する PHP のバージョンは?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "EC-CUBE 4.2 系が対応する PHP は 7.4 〜 8.1 です。PHP 8.2・8.3 には、EC-CUBE 4.3 系が対応しています。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "PHP 8.1 以前には、PHP2Shell の修正は入りますか?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "サーバーによります。PHP 7.4・8.0・8.1 には、PHP の開発チームが修正のソースを GitHub で提供していて、それを入れるかどうかは、レンタルサーバーや OS の配布元が決めます。PHP 7.3 から 5 系に、自社で修正を入れた会社もあります。バージョンの番号は変わらないので、お使いのサーバーのお知らせを読んで確かめます。これは PHP2Shell にかぎった特別な対応です。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "PHP のバージョンの番号を見れば、修正が入っているか分かりますか?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "番号が 8.2.35、8.3.36、8.4.27、8.5.12 以上なら、入っています。それより前の番号では、番号だけではどちらとも言えません。番号を変えずに修正を入れるサーバー会社が多いためです(サポート中の 8.2 以上でも同じです)。サーバー会社のお知らせを読むか、問い合わせて確かめます。"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "うみうしラボ",
+     "item": "https://umiushi-lab.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "のれまも",
+     "item": "https://umiushi-lab.com/noremamo/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "EC-CUBE と PHP のバージョン対応表",
+     "item": "https://umiushi-lab.com/noremamo/ec-cube-php/"
+    }
+   ]
+  }
+ ]
+}
 </script>
-<link rel="icon" href="../../favicon.ico" sizes="any">
-<link rel="icon" href="../../favicon-32.png" type="image/png">
+<link rel="icon" href="../../favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="../noremamo.css?v=20261231a">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../../assets/chrome.css?v=20270101g">
+<link rel="stylesheet" href="../../assets/doc.css?v=20270101g">
 </head>
-<body class="page-doc">
-<header class="top"><div class="wrap"><a class="name" href="../"><img src="../icon-50x50.png" width="26" height="26" alt="">のれまも</a><a class="lab" href="../../">うみうしラボ</a></div></header>
-<main class="doc"><div class="wrap">
+<body class="doc">
+<header class="ul-head"><div class="in"><div class="where"><a href="../../"><img src="../../apple-touch-icon.png" alt="" width="28" height="28">うみうしラボ</a><span class="sep" aria-hidden="true">›</span><a href="../">のれまも</a></div><nav aria-label="サイト"><a href="../../#products">プロダクト</a><a href="../../#yomimono">読みもの</a><a href="../../#company">会社</a><a href="../../en/noremamo/ec-cube-php/" hreflang="en" lang="en">English</a></nav></div></header>
+<main>
+<nav class="ul-crumbs" aria-label="パンくず"><ol><li><a href="../../">うみうしラボ</a></li><li><a href="../">のれまも</a></li><li aria-current="page">EC-CUBE と PHP のバージョン対応表</li></ol></nav>
 <h1>EC-CUBE と PHP のバージョン対応表</h1>
-  <p class="lead">EC-CUBE は、バージョンごとに動く PHP が決まっています。下の表で、自分のお店の行を見てください。PHP の脆弱性「PHP2Shell」の修正が入ったかの確かめ方も、同じ表にあります。</p>
-  <p class="asof">2026 年 11 月 15 日に、下の出典で確かめた内容です。3.0 系の行は 2026 年 12 月 30 日に足しました。</p>
-
-  <h2>EC-CUBE のバージョンごとの、動く PHP</h2>
-  <div class="glass">
-    <div class="scroll"><table class="ver">
-      <thead><tr><th>EC-CUBE</th><th>動く PHP</th><th>PHP2Shell の確かめ方</th></tr></thead>
-      <tbody>
-        <tr><th>4.3 系</th><td>8.1 〜 8.3</td><td>番号が 8.2.35 か 8.3.36 以上なら、入っています。それより前の番号のお店は下の行と同じ</td></tr>
-        <tr><th>4.2 系</th><td>7.4 〜 8.1</td><td>サーバー会社が修正を入れたかで確かめる</td></tr>
-        <tr><th>4.1 系・4.0 系</th><td>7.3 〜 7.4<br>(4.0.0 〜 4.0.1 は 7.1 〜 7.2、4.0.2 〜 4.0.3 は 7.1 〜 7.3、4.0.4 からは 7.1 〜 7.4)</td><td>サーバー会社が修正を入れたかで確かめる</td></tr>
-        <tr><th>3.0 系</th><td>5.3.9 〜 7.1</td><td>サーバー会社が修正を入れたかで確かめる</td></tr>
-      </tbody>
-    </table></div>
-    <p class="src">出典: <a href="https://doc4.ec-cube.net/quickstart/requirement">EC-CUBE 4 開発者向けドキュメント「システム要件」</a>、<a href="https://doc.ec-cube.net/quickstart_requirement">EC-CUBE 3.0 開発ドキュメント「システム要件」</a></p>
-  </div>
-
-  <h2>PHP のバージョンごとの、PHP2Shell の修正版</h2>
-  <p>PHP の脆弱性「PHP2Shell」は、特別な扱いになりました。サポートの終わった PHP 5 系からの古いバージョンにも修正が出て、国内のレンタルサーバーの多くが入れ終えています。EC-CUBE 4.2 系・4.1 系・4.0 系・3.0 系のお店が使う PHP に入ったかどうかは、サーバーによります。お使いのサーバーのお知らせを読んで確かめましょう。</p>
-  <p>これは PHP2Shell にかぎった対応です。サポートの終わった PHP には、ふつうは新しい修正が出ません。このページでは、PHP2Shell の修正が自分のお店に入ったかを確かめる方法と、そのあとの PHP の上げ方をまとめます。</p>
-  <div class="glass">
-    <p>PHP2Shell(CVE-2026-109618 / CVE-2026-109619)は、2026 年 10 月 21 日に公表された PHP 本体の脆弱性です。ログインなしで、外からサーバーの上でプログラムを動かされるおそれがあります。</p>
-    <div class="scroll"><table class="ver">
-      <thead><tr><th>PHP</th><th>修正が入ったバージョン</th><th>補足</th></tr></thead>
-      <tbody>
-        <tr><th>8.5</th><td>8.5.12 以上</td><td></td></tr>
-        <tr><th>8.4</th><td>8.4.27 以上</td><td></td></tr>
-        <tr><th>8.3</th><td>8.3.36 以上</td><td>EC-CUBE 4.3 系が動きます</td></tr>
-        <tr><th>8.2</th><td>8.2.35 以上</td><td>EC-CUBE 4.3 系が動きます。PHP 8.2 のサポートの期限は 2026 年 12 月 31 日</td></tr>
-        <tr><th>8.1・8.0・7.4</th><td>修正あり(番号は変わりません)</td><td>サポートは終わっています。今回は特別に、PHP の開発チームが修正のソースを GitHub で提供しています。サーバー会社や OS の配布元がそれを入れます。EC-CUBE 4.2 系・4.1 系・4.0 系が動きます</td></tr>
-        <tr><th>7.3 〜 5 系</th><td>修正あり(番号は変わりません)</td><td>サポートは終わっています。今回は、レンタルサーバー各社が自社で修正を入れています。たとえばエックスサーバーは PHP 5.1 〜 8.1 に修正を入れたと発表しています。EC-CUBE 3.0 系(5.3.9 〜 7.1)と、4.1 系・4.0 系の一部が動きます</td></tr>
-      </tbody>
-    </table></div>
-    <p>表の番号は、PHP の開発チームが出した修正版です。番号がこれより前でも、サーバー会社や OS の配布元が番号を変えずに修正を入れていることがあります。</p>
-    <p>IPA によると、この脆弱性は 2026 年 10 月 26 日に、米国 CISA の「悪用が確認された脆弱性」の一覧に載りました。IPA は、国内での被害の事例は把握していないとしています(2026 年 11 月 2 日の更新の時点)。</p>
-    <p class="src">出典: <a href="https://www.php.net/archive/2026.php">PHP 公式のお知らせ(2026 年)</a>、<a href="https://www.ipa.go.jp/security/security-alert/2026/alert20261022.html">IPA の注意喚起</a></p>
-  </div>
-
-  <h2>2 つの表を重ねると</h2>
-  <div class="glass">
-    <ul>
-      <li><b>EC-CUBE 4.3 系で、PHP 8.2 か 8.3 のお店</b>: PHP が 8.2.35 か 8.3.36 以上になっていれば、修正は入っています。番号がそれより前でも、サーバー会社が番号を変えずに修正を入れていることがあります。そのときは、下の 1 〜 5 の順で確かめます。</li>
-      <li><b>EC-CUBE 4.3 系で、PHP 8.1 のお店</b>: PHP を 8.2 か 8.3 に切り替えられます。切り替える前に、入れているプラグインがその PHP で動くかを確かめます。</li>
-      <li><b>EC-CUBE 4.2 系・4.1 系・4.0 系・3.0 系のお店</b>: PHP 5.3 〜 8.1 に修正が入ったかどうかは、サーバーによります。お使いのサーバーのお知らせを読んで確かめます。下の 1 〜 5 の順です。</li>
-    </ul>
-  </div>
-
-  <h2>番号が修正版より前のお店が、確かめること</h2>
-  <div class="glass">
-    <p><b>1. PHP の番号では決めない。</b>サーバー会社が入れた修正は、番号に出ないことがあります。サポート中の 8.2 以上でも同じです。たとえば ConoHa WING の PHP は、7.4.33・8.0.30・8.1.34・8.2.34・8.3.35 のままでした。どれも 2026 年 10 月 21 日の夜に作り直されていました(2026 年 11 月 15 日に、契約しているサーバーで確かめました)。エックスサーバーは PHP 5.1 〜 8.1 にも修正を入れ、バージョンの表示は変えていないと発表しています。</p>
-    <p>PHP が作られた日は、phpinfo の「Build Date」で見られます。公表の日(2026 年 10 月 21 日)より前の日付なら、まだ作り直されていません。後の日付なら作り直されていますが、それだけでは修正が入ったとは言い切れないので、次の 2 か 3 で確かめます。</p>
-    <p><b>2. レンタルサーバーなら、サーバー会社のお知らせを読む。</b>「PHP の脆弱性への対応」のようなお知らせに、どのバージョンに修正を入れたかが書かれています。国内の多くの会社が 2026 年 10 月 22 日から 26 日のあいだに、PHP 5 系までさかのぼって修正を入れ終えたと発表しています。自分のお店が使っている PHP が、そこに入っているかを見ます。</p>
-    <p><b>3. VPS やクラウドなら、自分で更新する。</b>PHP の更新は借りている側の作業です。OS の配布元(Ubuntu、AlmaLinux など)が出している更新を、自分か、管理を頼んでいる会社が入れます。</p>
-    <p><b>4. お知らせが見つからなければ、尋ねる。</b>そのまま送れる文です。</p>
-    <pre>PHP の脆弱性(CVE-2026-109618 / CVE-2026-109619、通称 PHP2Shell)について教えてください。
+<p>EC-CUBE は、バージョンごとに動く PHP が決まっています。下の表で、自分のお店の行を見てください。PHP の脆弱性「PHP2Shell」の修正が入ったかの確かめ方も、同じ表にあります。</p>
+<p>2026 年 11 月 15 日に、下の出典で確かめた内容です。3.0 系の行は 2026 年 12 月 30 日に足しました。</p>
+<h2>EC-CUBE のバージョンごとの、動く PHP</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="EC-CUBE のバージョンごとの、動く PHP"><table>
+<thead>
+<tr>
+<th scope="col">EC-CUBE</th>
+<th scope="col">動く PHP</th>
+<th scope="col">PHP2Shell の確かめ方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">4.3 系</th>
+<td>8.1 〜 8.3</td>
+<td>番号が 8.2.35 か 8.3.36 以上なら、入っています。それより前の番号のお店は下の行と同じ</td>
+</tr>
+<tr>
+<th scope="row">4.2 系</th>
+<td>7.4 〜 8.1</td>
+<td>サーバー会社が修正を入れたかで確かめる</td>
+</tr>
+<tr>
+<th scope="row">4.1 系・4.0 系</th>
+<td>7.3 〜 7.4<br>(4.0.0 〜 4.0.1 は 7.1 〜 7.2、4.0.2 〜 4.0.3 は 7.1 〜 7.3、4.0.4 からは 7.1 〜 7.4)</td>
+<td>サーバー会社が修正を入れたかで確かめる</td>
+</tr>
+<tr>
+<th scope="row">3.0 系</th>
+<td>5.3.9 〜 7.1</td>
+<td>サーバー会社が修正を入れたかで確かめる</td>
+</tr>
+</tbody>
+</table></div>
+<p class="src">出典: <a href="https://doc4.ec-cube.net/quickstart/requirement">EC-CUBE 4 開発者向けドキュメント「システム要件」</a>、<a href="https://doc.ec-cube.net/quickstart_requirement">EC-CUBE 3.0 開発ドキュメント「システム要件」</a></p>
+<h2>PHP のバージョンごとの、PHP2Shell の修正版</h2>
+<p>PHP の脆弱性「PHP2Shell」は、特別な扱いになりました。サポートの終わった PHP 5 系からの古いバージョンにも修正が出て、国内のレンタルサーバーの多くが入れ終えています。EC-CUBE 4.2 系・4.1 系・4.0 系・3.0 系のお店が使う PHP に入ったかどうかは、サーバーによります。お使いのサーバーのお知らせを読んで確かめましょう。</p>
+<p>これは PHP2Shell にかぎった対応です。サポートの終わった PHP には、ふつうは新しい修正が出ません。このページでは、PHP2Shell の修正が自分のお店に入ったかを確かめる方法と、そのあとの PHP の上げ方をまとめます。</p>
+<p>PHP2Shell(CVE-2026-109618 / CVE-2026-109619)は、2026 年 10 月 21 日に公表された PHP 本体の脆弱性です。ログインなしで、外からサーバーの上でプログラムを動かされるおそれがあります。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="PHP のバージョンごとの、PHP2Shell の修正版"><table>
+<thead>
+<tr>
+<th scope="col">PHP</th>
+<th scope="col">修正が入ったバージョン</th>
+<th scope="col">補足</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">8.5</th>
+<td>8.5.12 以上</td>
+<td></td>
+</tr>
+<tr>
+<th scope="row">8.4</th>
+<td>8.4.27 以上</td>
+<td></td>
+</tr>
+<tr>
+<th scope="row">8.3</th>
+<td>8.3.36 以上</td>
+<td>EC-CUBE 4.3 系が動きます</td>
+</tr>
+<tr>
+<th scope="row">8.2</th>
+<td>8.2.35 以上</td>
+<td>EC-CUBE 4.3 系が動きます。PHP 8.2 のサポートの期限は 2026 年 12 月 31 日</td>
+</tr>
+<tr>
+<th scope="row">8.1・8.0・7.4</th>
+<td>修正あり(番号は変わりません)</td>
+<td>サポートは終わっています。今回は特別に、PHP の開発チームが修正のソースを GitHub で提供しています。サーバー会社や OS の配布元がそれを入れます。EC-CUBE 4.2 系・4.1 系・4.0 系が動きます</td>
+</tr>
+<tr>
+<th scope="row">7.3 〜 5 系</th>
+<td>修正あり(番号は変わりません)</td>
+<td>サポートは終わっています。今回は、レンタルサーバー各社が自社で修正を入れています。たとえばエックスサーバーは PHP 5.1 〜 8.1 に修正を入れたと発表しています。EC-CUBE 3.0 系(5.3.9 〜 7.1)と、4.1 系・4.0 系の一部が動きます</td>
+</tr>
+</tbody>
+</table></div>
+<p>表の番号は、PHP の開発チームが出した修正版です。番号がこれより前でも、サーバー会社や OS の配布元が番号を変えずに修正を入れていることがあります。</p>
+<p>IPA によると、この脆弱性は 2026 年 10 月 26 日に、米国 CISA の「悪用が確認された脆弱性」の一覧に載りました。IPA は、国内での被害の事例は把握していないとしています(2026 年 11 月 2 日の更新の時点)。</p>
+<p class="src">出典: <a href="https://www.php.net/archive/2026.php">PHP 公式のお知らせ(2026 年)</a>、<a href="https://www.ipa.go.jp/security/security-alert/2026/alert20261022.html">IPA の注意喚起</a></p>
+<h2>2 つの表を重ねると</h2>
+<ul>
+<li><strong>EC-CUBE 4.3 系で、PHP 8.2 か 8.3 のお店</strong>: PHP が 8.2.35 か 8.3.36 以上になっていれば、修正は入っています。番号がそれより前でも、サーバー会社が番号を変えずに修正を入れていることがあります。そのときは、下の 1 〜 5 の順で確かめます。</li>
+<li><strong>EC-CUBE 4.3 系で、PHP 8.1 のお店</strong>: PHP を 8.2 か 8.3 に切り替えられます。切り替える前に、入れているプラグインがその PHP で動くかを確かめます。</li>
+<li><strong>EC-CUBE 4.2 系・4.1 系・4.0 系・3.0 系のお店</strong>: PHP 5.3 〜 8.1 に修正が入ったかどうかは、サーバーによります。お使いのサーバーのお知らせを読んで確かめます。下の 1 〜 5 の順です。</li>
+</ul>
+<h2>番号が修正版より前のお店が、確かめること</h2>
+<p><strong>1. PHP の番号では決めない。</strong>サーバー会社が入れた修正は、番号に出ないことがあります。サポート中の 8.2 以上でも同じです。たとえば ConoHa WING の PHP は、7.4.33・8.0.30・8.1.34・8.2.34・8.3.35 のままでした。どれも 2026 年 10 月 21 日の夜に作り直されていました(2026 年 11 月 15 日に、契約しているサーバーで確かめました)。エックスサーバーは PHP 5.1 〜 8.1 にも修正を入れ、バージョンの表示は変えていないと発表しています。</p>
+<p>PHP が作られた日は、phpinfo の「Build Date」で見られます。公表の日(2026 年 10 月 21 日)より前の日付なら、まだ作り直されていません。後の日付なら作り直されていますが、それだけでは修正が入ったとは言い切れないので、次の 2 か 3 で確かめます。</p>
+<p><strong>2. レンタルサーバーなら、サーバー会社のお知らせを読む。</strong>「PHP の脆弱性への対応」のようなお知らせに、どのバージョンに修正を入れたかが書かれています。国内の多くの会社が 2026 年 10 月 22 日から 26 日のあいだに、PHP 5 系までさかのぼって修正を入れ終えたと発表しています。自分のお店が使っている PHP が、そこに入っているかを見ます。</p>
+<p><strong>3. VPS やクラウドなら、自分で更新する。</strong>PHP の更新は借りている側の作業です。OS の配布元(Ubuntu、AlmaLinux など)が出している更新を、自分か、管理を頼んでいる会社が入れます。</p>
+<p><strong>4. お知らせが見つからなければ、尋ねる。</strong>そのまま送れる文です。</p>
+<pre><code>PHP の脆弱性(CVE-2026-109618 / CVE-2026-109619、通称 PHP2Shell)について教えてください。
 契約しているサーバーで使っている PHP は(バージョン)です。
 この PHP に、上の 2 件の修正は入っていますか。
 入っている場合は、いつ入ったかを教えてください。
-入っていない場合は、入る予定の日を教えてください。</pre>
-    <p><b>5. 修正が入るまでの、当面の対策。</b>PHP の公式のお知らせは <code>session.upload_progress.enabled=0</code> にして PHP を再起動する、などの設定を挙げています。php.ini かサーバーの設定に入れるもので、<code>ini_set()</code> や <code>.user.ini</code> では効かないと書かれています。危なさを減らす設定で、修正の代わりにはならないとも書かれています。</p>
-    <p class="src">出典: <a href="https://www.xserver.ne.jp/php_vulnerability.php">エックスサーバー「PHP の脆弱性について」</a>、<a href="https://www.php.net/archive/2026.php">PHP 公式のお知らせ(2026 年)</a></p>
-  </div>
-
-  <h2>PHP2Shell のあと: サポートの終わった PHP を、どうするか</h2>
-  <div class="glass">
-    <p>PHP 8.1 以前は、PHP 本体のサポートが終わっています。PHP2Shell では特別に修正が出ましたが、次に見つかる脆弱性でも同じ対応になるとは限りません。サポート中の PHP(8.2 以上)に移るには、EC-CUBE を 4.3 系に上げます。</p>
-    <p>4.2 系から 4.3 系のように系列をまたぐバージョンアップは、カスタマイズした部分と、入れているプラグインが新しい系列で動くかを、1 つずつ確かめながら進めます。</p>
-    <p>先に、上の 1 〜 5 で「いまの PHP が安全か」を確かめます。次に、同じ系列のいちばん新しい修正版(4.2.1 → 4.2.3 など)まで上げます。4.3 系へはそのあと、計画を立てて進めます。</p>
-  </div>
-
-  <h2>よくある質問</h2>
-  <div class="glass">
-    <p><b>EC-CUBE 4.3 が対応する PHP のバージョンは?</b><br>EC-CUBE 4.3 系が対応する PHP は 8.1 〜 8.3 です。</p>
-    <p><b>EC-CUBE 3.0 が対応する PHP のバージョンは?</b><br>EC-CUBE 3.0 系が対応する PHP は 5.3.9 〜 7.1 です。どれも PHP のサポートは終わっています。</p>
-    <p><b>EC-CUBE 4.2 が対応する PHP のバージョンは?</b><br>EC-CUBE 4.2 系が対応する PHP は 7.4 〜 8.1 です。PHP 8.2・8.3 には、EC-CUBE 4.3 系が対応しています。</p>
-    <p><b>PHP 8.1 以前には、PHP2Shell の修正は入りますか?</b><br>サーバーによります。PHP 7.4・8.0・8.1 には、PHP の開発チームが修正のソースを GitHub で提供していて、それを入れるかどうかは、レンタルサーバーや OS の配布元が決めます。PHP 7.3 から 5 系に、自社で修正を入れた会社もあります。バージョンの番号は変わらないので、お使いのサーバーのお知らせを読んで確かめます。これは PHP2Shell にかぎった特別な対応です。</p>
-    <p><b>PHP のバージョンの番号を見れば、修正が入っているか分かりますか?</b><br>番号が 8.2.35、8.3.36、8.4.27、8.5.12 以上なら、入っています。それより前の番号では、番号だけではどちらとも言えません。番号を変えずに修正を入れるサーバー会社が多いためです(サポート中の 8.2 以上でも同じです)。サーバー会社のお知らせを読むか、問い合わせて確かめます。</p>
-  </div>
-
-  <h2>自分のお店がどれに当たるかを、プラグインで確かめる</h2>
-  <div class="glass">
-    <p>うみうしラボの「脆弱性を AI で診断・修正するプラグイン」(EC-CUBE 4.0 系〜4.3 系)は、ここまでの内容を、お店の中で代わりに確かめます。</p>
-    <ul>
-      <li>無料のかんたん点検: EC-CUBE 本体とプラグインが、公式の修正が入ったバージョンかどうかを確かめます。PHP のサポートの期限と、PHP を上げたときに止まるプラグインも、先に洗い出します。</li>
-      <li>有料の点検と直し: PHP の番号だけで決めずに、配布元の記録と、PHP が作られた日を読んで、修正が入っているかを見分けます。サーバー会社に送る文も報告に付けます。</li>
-    </ul>
-    <p class="cta"><a class="btn" href="../#php2shell">くわしく見る</a></p>
-  </div>
-</div></main>
-<footer class="foot"><div class="wrap"><span>© 2026 <a href="../../">合同会社うみうしラボ</a></span><span><a href="../terms.html">利用規約</a><a href="../../tokushoho.html">特定商取引法に基づく表記</a></span></div></footer>
+入っていない場合は、入る予定の日を教えてください。
+</code></pre>
+<p><strong>5. 修正が入るまでの、当面の対策。</strong>PHP の公式のお知らせは <code>session.upload_progress.enabled=0</code> にして PHP を再起動する、などの設定を挙げています。php.ini かサーバーの設定に入れるもので、<code>ini_set()</code> や <code>.user.ini</code> では効かないと書かれています。危なさを減らす設定で、修正の代わりにはならないとも書かれています。</p>
+<p class="src">出典: <a href="https://www.xserver.ne.jp/php_vulnerability.php">エックスサーバー「PHP の脆弱性について」</a>、<a href="https://www.php.net/archive/2026.php">PHP 公式のお知らせ(2026 年)</a></p>
+<h2>PHP2Shell のあと: サポートの終わった PHP を、どうするか</h2>
+<p>PHP 8.1 以前は、PHP 本体のサポートが終わっています。PHP2Shell では特別に修正が出ましたが、次に見つかる脆弱性でも同じ対応になるとは限りません。サポート中の PHP(8.2 以上)に移るには、EC-CUBE を 4.3 系に上げます。</p>
+<p>4.2 系から 4.3 系のように系列をまたぐバージョンアップは、カスタマイズした部分と、入れているプラグインが新しい系列で動くかを、1 つずつ確かめながら進めます。</p>
+<p>先に、上の 1 〜 5 で「いまの PHP が安全か」を確かめます。次に、同じ系列のいちばん新しい修正版(4.2.1 → 4.2.3 など)まで上げます。4.3 系へはそのあと、計画を立てて進めます。</p>
+<h2>よくある質問</h2>
+<p class="qa"><strong>EC-CUBE 4.3 が対応する PHP のバージョンは?</strong><br>EC-CUBE 4.3 系が対応する PHP は 8.1 〜 8.3 です。</p>
+<p class="qa"><strong>EC-CUBE 3.0 が対応する PHP のバージョンは?</strong><br>EC-CUBE 3.0 系が対応する PHP は 5.3.9 〜 7.1 です。どれも PHP のサポートは終わっています。</p>
+<p class="qa"><strong>EC-CUBE 4.2 が対応する PHP のバージョンは?</strong><br>EC-CUBE 4.2 系が対応する PHP は 7.4 〜 8.1 です。PHP 8.2・8.3 には、EC-CUBE 4.3 系が対応しています。</p>
+<p class="qa"><strong>PHP 8.1 以前には、PHP2Shell の修正は入りますか?</strong><br>サーバーによります。PHP 7.4・8.0・8.1 には、PHP の開発チームが修正のソースを GitHub で提供していて、それを入れるかどうかは、レンタルサーバーや OS の配布元が決めます。PHP 7.3 から 5 系に、自社で修正を入れた会社もあります。バージョンの番号は変わらないので、お使いのサーバーのお知らせを読んで確かめます。これは PHP2Shell にかぎった特別な対応です。</p>
+<p class="qa"><strong>PHP のバージョンの番号を見れば、修正が入っているか分かりますか?</strong><br>番号が 8.2.35、8.3.36、8.4.27、8.5.12 以上なら、入っています。それより前の番号では、番号だけではどちらとも言えません。番号を変えずに修正を入れるサーバー会社が多いためです(サポート中の 8.2 以上でも同じです)。サーバー会社のお知らせを読むか、問い合わせて確かめます。</p>
+<h2>自分のお店がどれに当たるかを、プラグインで確かめる</h2>
+<p>うみうしラボの「脆弱性を AI で診断・修正するプラグイン」(EC-CUBE 4.0 系〜4.3 系)は、ここまでの内容を、お店の中で代わりに確かめます。</p>
+<ul>
+<li>無料のかんたん点検: EC-CUBE 本体とプラグインが、公式の修正が入ったバージョンかどうかを確かめます。PHP のサポートの期限と、PHP を上げたときに止まるプラグインも、先に洗い出します。</li>
+<li>有料の点検と直し: PHP の番号だけで決めずに、配布元の記録と、PHP が作られた日を読んで、修正が入っているかを見分けます。サーバー会社に送る文も報告に付けます。</li>
+</ul>
+<p class="cta"><a class="btn" href="../#php2shell">くわしく見る</a></p>
+</main>
+<footer class="ul-foot"><div class="in"><p class="row"><b>プロダクト</b><a href="../../kasane-diary/">かさね日記</a><a href="../../tabiehon/">たびえほん</a><a href="https://kirerumae.com/">きれるまえ</a><a href="../">のれまも</a><a href="../../ec-cube/">EC-CUBE プラグイン</a><a href="https://seaslug.world/">世界のウミウシ</a></p><p class="row"><a href="../../#yomimono">読みもの</a><a href="../../#company">会社</a></p><p class="row"><a href="../../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a></p><p class="copy">© 2027 合同会社うみうしラボ</p></div></footer>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YYZQDTEPR0"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YYZQDTEPR0');</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8e368a03b62f48a98ec3d3205e06c11d"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -1,6 +1,26 @@
 # umiushi-lab.com(会社のサイト)
 
-静的なファイルをそのまま出す。組み立ては無い(`noremamo/` だけ `tools/build-noremamo.py` で作る)。
+静的なファイルをそのまま出す。HTML は 3 通りの作り方がある。
+
+| ページ | 書く場所 | 作る道具 |
+|---|---|---|
+| 読むページ(記事・規約) | `content/` の Markdown | `tools/build-pages.py`(ビューワー) |
+| 紹介ページなど、手書きの HTML | その HTML。頭・パンくず・足だけは印(`<!-- part:header … -->`)を置く | `tools/build-parts.py` |
+| のれまもの紹介ページ(`noremamo/`・`noremamo/wordpress/`) | `noremamo/_src/*.tpl` と `facts/plugins.json` | `tools/build-noremamo.py` |
+
+## 読むページは Markdown から作る(2027-01-01 から)
+
+本人 2027-01-01「世界のウミウシは、ブログを markdown にしてビューワーで統一してるからズレない」「html で自由にリッチに作るほうがそりゃいいんだけど、どんどんズレる現状、都度の修正の範囲がこまる」「ビューワーが持つ決まった部品を拡張すればなんぼでもいける」。
+
+- 書くのは `content/<製品>/<名前>.md` の本文と、頭の `--- … ---`(題名・説明文・出す場所など。項目は `tools/build-pages.py` の頭に書いてある)。`python3 tools/build-pages.py` が HTML を作る
+- 頭・パンくず・足・題名まわり・OGP・構造化データは、ビューワーが付ける。見た目は `assets/doc.css`(本文)と `assets/chrome.css`(頭と足)の 2 つだけで決まる。ページごとの `<style>` は無い
+- 1 枚の Markdown から、4 つが出る(2027-01-01。本人「人が読むのかはもはやわからんので、構造化と AI が読みやすい、が一番大事」): 人が見る HTML、AI が読む Markdown 版(同じ場所の `.md`。`…/photo-storage/` なら `…/photo-storage.md`)、`llms.txt` の「記事と規約」の節、トップの「読みもの」の自分の記事(`index.html` の `<!-- yomi:行の名前 -->` の中。note・Zenn の記事は印の外に手で書く)。記事を足すときに手で直すのは `content/` と `sitemap.xml` だけ
+- `content/` の原稿そのものは出さない(`.assetsignore`)。Markdown 版は、Worker が `text/markdown` と、HTML のページを指す `Link: rel="canonical"` を付けて返す
+- 作られた HTML・Markdown 版は手で直さない(検査で落ちる)。本文で使えない形が要るときは、ビューワーに部品を足す(`tools/build-pages.py` の `BLOCKS` と `assets/doc.css`)。いまある部品は `:::app`(製品の紹介の枠)、`:::kv`(項目と中身の表)、`:::faq`(よくある質問。見える形と構造化データを同じ文から作る)
+- **読むページは、14 枚とも Markdown**: 記事 3 本(写真クラウドの比較、EC-CUBE と PHP、システムエラー)は日本語と英語。かさね日記の規約 2 枚(英語版も)、たびえほんの規約 2 枚、のれまもの記事 2 枚と利用規約、特商法。`noremamo/_src/*.tpl` に残っているのは、のれまもの紹介ページ 2 枚(EC-CUBE 版・WordPress 版)だけ
+- 頭・パンくず・足の型は `parts/header.html`・`crumbs.html`・`footer.html` の 1 組で、全ページが使う(`404.html` も同じ型。どの深さの URL でも出るので、印に `abs` を付けて、リンクを / から書かせている)。製品の名前・置き場・規約類は `tools/build-parts.py` の `PRODUCTS`。手書きの HTML で型を使うページは `tools/check-facts.py` の `KATA`、のれまもの紹介ページは `tools/build-noremamo.py` が同じ型を呼ぶ。見た目は `assets/chrome.css` だけで決まる
+- 英語のページ(`en/`)も、同じ型と同じビューワーを使う(2027-01-01)。型は 1 組のままで、文字と製品の一覧だけを `tools/build-parts.py` の `LANG` と `PRODUCTS_EN` が入れ替える。手書きの HTML は印に `lang=en`(日本語のページがあれば `ja=…`)、読むページは `content/en/` に置いて頭に `lang: en`(日本語のページがあれば `ja: …`)。英語の記事を足すときも、`content/en/` に Markdown を 1 枚置く(英語のトップの「Guides」に自動で並ぶ。日本語の記事と組にするときは、両方の頭に `en:` と `ja:`)
+
 
 ## 出し方(2026-11-24〜、Cloudflare Workers)
 
@@ -42,7 +62,6 @@
 - やさしい言葉に言い換えても、題名・h1・h2 のどれかに、探される言葉(脆弱性・バージョンアップ・監視 など)を 1 回入れる
 - 出す前に、初めて来た人の役で、トップと直したページを頭から通して読む。頼まれた所だけを読まない
 - 足すだけにしない。1 段落が 5 文を超えたら、くわしいページへ移す
-- WordPress のページ(`noremamo/wordpress/`)と英語のページ(`en/`)は「当面そのまま」(本人 2026-12-14)。直す前に本人に聞く
 
 ## 記事を足すとき・リンクを貼るとき(2027-01-01 から)
 

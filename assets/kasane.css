@@ -1,0 +1,7 @@
+/* かさね日記の紹介ページの地と字(2027-01-01)。記事と規約は content/ の Markdown から作り、見た目は assets/doc.css。
+   ページの中の <style> には、そのページだけの形を書く。地と字は、ここだけで決める。頭・パンくず・足は assets/chrome.css(全ページ共通) */
+body.kasane { --bg:#fff; --ink:#15181c; --mute:#4b5259; --faint:#6a727a; --glass:#fff; --glass-line:#dfe3e6; --nav:#fff; --radius:0px; background:#fff; font-family:"Zen Kaku Gothic New", "Hiragino Sans", sans-serif; font-weight:500; }
+body.kasane h1, body.kasane h2 { font-weight:900; letter-spacing:-.02em; font-feature-settings:"palt"; }
+body.kasane :focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
+body.kasane .btn { background:var(--ink); color:#fff; border-radius:12px; box-shadow:none; font-size:16px; padding:14px 22px; white-space:nowrap; }
+body.kasane .btn:hover { transform:none; background:#000; }

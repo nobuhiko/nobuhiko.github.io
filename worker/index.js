@@ -97,7 +97,15 @@ export default {
     const counted = COUNTED.has(path) || path.startsWith(COUNTED_PREFIX);
     if (!counted) {
       const found = await serve(request, env, url);
-      const r = path.endsWith('.mp4') ? await videoRange(request, found) : found;
+      let r = path.endsWith('.mp4') ? await videoRange(request, found) : found;
+      // 記事と規約の Markdown 版 (AI が読む用。tools/build-pages.py が HTML と一緒に作る)。字の種類を言い、検索には HTML のページのほうを載せてもらう
+      if (path.endsWith('.md') && r.status === 200) {
+        const base = path.slice(0, -'.md'.length);
+        const dir = await env.ASSETS.fetch(new Request(new URL(base + '/index.html', url), { method: 'HEAD' })).catch(() => null);
+        r = new Response(r.body, r);
+        r.headers.set('content-type', 'text/markdown; charset=utf-8');
+        r.headers.set('link', `<https://umiushi-lab.com${base}${dir && dir.status === 200 ? '/' : '.html'}>; rel="canonical"`);
+      }
       // 仮の URL (workers.dev) は検索に載せない。本番と同じ中身が 2 か所に出るのを避ける
       if (url.hostname === 'umiushi-lab.com' || r.status >= 300) return r;
       const o = new Response(r.body, r);

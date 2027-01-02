@@ -1,0 +1,29 @@
+/* 全ページ共通の頭・パンくず・足(2027-01-01)。中身は parts/ の型から tools/build-parts.py が入れる。
+   ページの CSS に左右されないよう、字・色・幅・高さをここで決める。ページの側から .ul-* を上書きしない */
+.ul-head, .ul-foot, .ul-crumbs { font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif; font-weight:500; letter-spacing:0; color:#15181c; -webkit-font-smoothing:antialiased; }
+.ul-head *, .ul-foot *, .ul-crumbs * { box-sizing:border-box; }
+/* トップは、ページ全体に水面の絵が重なる。頭と足は、その上に出す */
+.ul-head { position:relative; z-index:10; background:#fff; border-bottom:1px solid #dfe3e6; }
+.ul-head .in, .ul-foot .in { max-width:1120px; margin:0 auto; padding:0 24px; }
+.ul-head .in { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:56px; }
+.ul-head .where { display:flex; align-items:center; gap:10px; min-width:0; font-size:15px; font-weight:700; white-space:nowrap; }
+.ul-head .where a { display:flex; align-items:center; gap:8px; color:#15181c; text-decoration:none; }
+.ul-head .where img { width:28px; height:28px; border-radius:8px; }
+.ul-head .where .sep { color:#9aa1a8; font-weight:500; }
+.ul-head nav { display:flex; gap:20px; font-size:14px; }
+.ul-head nav a { color:#15181c; text-decoration:none; white-space:nowrap; padding:6px 0; }
+.ul-head nav a:hover, .ul-foot a:hover { text-decoration:underline; text-underline-offset:4px; }
+.ul-foot { position:relative; z-index:10; margin-top:80px; background:#fff; border-top:1px solid #dfe3e6; padding:36px 0 48px; font-size:14px; line-height:1.9; color:#4b5259; }
+.ul-foot .row { display:flex; flex-wrap:wrap; gap:4px 20px; margin:0 0 10px; }
+.ul-foot .row b { color:#15181c; font-weight:700; margin-right:4px; }
+.ul-foot a { color:#4b5259; text-decoration:none; }
+.ul-foot .copy { margin:18px 0 0; color:#6a727a; font-size:13px; }
+.ul-head .where a, .ul-head nav a, .ul-foot a { line-height:1.6; }
+.ul-crumbs { margin:0 0 20px; font-size:14px; line-height:1.7; color:#4b5259; }
+/* ページの本文の箇条書きの形(字の大きさ・字下げ)が、パンくずに効かないように !important で決める */
+.ul-crumbs ol { display:flex; flex-wrap:wrap; margin:0 !important; padding:0 !important; list-style:none; max-width:none !important; }
+.ul-crumbs li { font-size:14px !important; line-height:1.7 !important; letter-spacing:0 !important; margin:0 !important; }
+.ul-crumbs li + li::before { content:"›"; margin:0 .6em; }
+.ul-crumbs a { color:#4b5259; text-underline-offset:3px; }
+/* スマホ: 頭は「うみうしラボ › 製品」と English だけ。プロダクト・読みもの・会社は、どのページでも足にある */
+@media (max-width:700px) { .ul-head nav a:not([hreflang]) { display:none; } .ul-head .in, .ul-foot .in { padding:0 16px; } .ul-head nav { gap:14px; font-size:13px; } .ul-head .where { font-size:14px; } }
